@@ -17,7 +17,7 @@ export class IdentificacionAcceso extends Component {
 
         onWillStart(async () => {
             await loadJS("/upoferia/static/lib/jsQR/jsQR.js");
-            this.state.puntos = await this.orm.searchRead("upoferia.control_accesos.punto_acceso", [["tipo_dispositivo", "=", "camara"]], ["name"]);
+            this.state.puntos = await this.orm.searchRead("upoferia.control_accesos.punto_acceso", [["sTipoDispositivo", "=", "camara"]], ["sNombre"]);
             if (this.state.puntos.length) this.state.puntoId = this.state.puntos[0].id;
         });
 

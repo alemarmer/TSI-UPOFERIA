@@ -6,5 +6,6 @@ class IncidenciaPuerta(models.Model):
     _inherits = {'upoferia.control_accesos.evento_puerta': 'evento_puerta_id'}
 
     evento_puerta_id = fields.Many2one('upoferia.control_accesos.evento_puerta', string='Evento de puerta', required=True, ondelete='cascade')
-    motivo = fields.Char("Motivo")
+    
+    sMotivo = fields.Char("Motivo")
     

@@ -6,10 +6,10 @@
         <field name="model">upoferia.control_accesos.punto_acceso</field>
         <field name="arch" type="xml">
             <list string="Punto de Acceso">
-                <field name="name"/>
-                <field name="ip_dispositivo"/>
-                <field name="tipo_dispositivo"/>
-                <field name="nombre_caseta"/>
+                <field name="sNombre"/>
+                <field name="sIpDispositivo"/>
+                <field name="sTipoDispositivo"/>
+                <field name="sNombreCaseta"/>
             </list>
         </field>
     </record>
@@ -22,10 +22,10 @@
             <form string="Punto de Acceso">
                 <sheet>
                     <group>
-                        <field name="name"/>
-                        <field name="ip_dispositivo"/>
-                        <field name="tipo_dispositivo"/>
-                        <field name="nombre_caseta"/>
+                        <field name="sNombre"/>
+                        <field name="sIpDispositivo"/>
+                        <field name="sTipoDispositivo"/>
+                        <field name="sNombreCaseta"/>
                     </group>
                 </sheet>
             </form>

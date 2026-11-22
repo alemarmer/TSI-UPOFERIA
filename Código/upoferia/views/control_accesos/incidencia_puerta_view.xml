@@ -6,8 +6,8 @@
         <field name="model">upoferia.control_accesos.incidencia_puerta</field>
         <field name="arch" type="xml">
             <list string="Incidencia de Puerta">
-                <field name="evento_puerta_num"/>
-                <field name="motivo"/>
+                <field name="iEventoPuertaNum"/>
+                <field name="sMotivo"/>
             </list>
         </field>
     </record>
@@ -20,8 +20,8 @@
             <form string="Incidencia de Puerta">
                 <sheet>
                     <group>
-                        <field name="evento_puerta_num" readonly="1"/>
-                        <field name="motivo"/>
+                        <field name="iEventoPuertaNum" readonly="1"/>
+                        <field name="sMotivo"/>
                     </group>
                 </sheet>
             </form>

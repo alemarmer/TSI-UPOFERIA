@@ -9,20 +9,20 @@
                 <sheet>
                     <group>
                         <group string="Datos Personales">
-                            <field name="dni"/>
-                            <field name="nombre"/>
-                            <field name="telefono"/>
-                            <field name="codigo_persona" readonly="1"/>
-                            <field name="email"/>
+                            <field name="sDNI"/>
+                            <field name="sNombre"/>
+                            <field name="sTelefono"/>
+                            <field name="sCodigoPersona" readonly="1"/>
+                            <field name="sEmail"/>
                         </group>
                         <group string="Dirección">
-                            <field name="direccion_calle"/>
-                            <field name="direccion_ciudad"/>
-                            <field name="direccion_cp"/>
+                            <field name="sDireccionCalle"/>
+                            <field name="sDireccionCiudad"/>
+                            <field name="sDireccionCP"/>
                         </group>
                         <group string="Código QR">
-                            <field name="qr_imagen" widget="binary" filename="qr_nombre"/>
-                            <field name="qr_nombre" invisible="1"/>
+                            <field name="binImagenQR" widget="binary" filename="sQrNombre"/>
+                            <field name="sQrNombre" invisible="1"/>
                         </group>
                     </group>
                 </sheet>

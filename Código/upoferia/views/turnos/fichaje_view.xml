@@ -6,9 +6,9 @@
         <field name="model">upoferia.turnos.fichaje</field>
         <field name="arch" type="xml">
             <list string="Fichajes">
-                <field name="evento_puerta_num"/>
-                <field name="fecha_turno"/>
-                <field name="referencia_nomina"/>
+                <field name="iEventoPuertaNum"/>
+                <field name="dFechaTurno"/>
+                <field name="sReferenciaNomina"/>
             </list>
         </field>
     </record>
@@ -21,9 +21,9 @@
             <form string="Fichajes">
                 <sheet>
                     <group>
-                        <field name="evento_puerta_num" readonly="1"/>
-                        <field name="fecha_turno"/>
-                        <field name="referencia_nomina"/>
+                        <field name="iEventoPuertaNum" readonly="1"/>
+                        <field name="dFechaTurno"/>
+                        <field name="sReferenciaNomina"/>
                     </group>
                 </sheet>
             </form>
@@ -35,7 +35,9 @@
         <field name="name">upoferia.turnos.fichaje.calendar</field>
         <field name="model">upoferia.turnos.fichaje</field>
         <field name="arch" type="xml">
-            <calendar string="Fichajes" date_start="fecha_turno" date_stop="fecha_turno">
+            <calendar string="Fichajes" date_start="dFechaTurno" date_stop="dFechaTurno" color="iEventoPuertaNum">
+                <field name="iEventoPuertaNum"/>
+                <field name="sReferenciaNomina"/>
             </calendar>
         </field>
     </record>

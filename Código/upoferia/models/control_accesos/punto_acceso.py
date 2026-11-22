@@ -4,16 +4,18 @@ from odoo import models, fields, api
 class PuntoAcceso(models.Model):
     _name = 'upoferia.control_accesos.punto_acceso'
     _description = 'Punto de acceso'
+    _rec_name = 'sNombre'
 
-    name = fields.Char("Nombre", required=True)
-    ip_dispositivo = fields.Char("IP del dispositivo")
-    tipo_dispositivo = fields.Selection(selection=[('camara', 'Cámara'), ('lector', 'Lector de tarjetas'), ('puerta', 'Puerta')], string="Tipo de dispositivo")
-    nombre_caseta = fields.Char("Nombre de la caseta", required=True)
+    sNombre = fields.Char("Nombre", required=True)
+    sIpDispositivo = fields.Char("IP del dispositivo")
+    sTipoDispositivo = fields.Selection(selection=[('camara', 'Cámara'), ('lector', 'Lector de tarjetas'), ('puerta', 'Puerta')], string="Tipo de dispositivo")
+    sNombreCaseta = fields.Char("Nombre de la caseta", required=True)
+    
     registro_accesos_ids = fields.One2many('upoferia.control_accesos.registro_accesos', 'punto_acceso_id', string="Registros de accesos")
     
-    @api.constrains('ip_dispositivo')
+    @api.constrains('sIpDispositivo')
     def _check_ip_dispositivo(self):
-        if re.match(r"^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$", self.ip_dispositivo) is None:
+        if re.match(r"^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$", self.sIpDispositivo) is None:
             raise models.ValidationError('La IP del dispositivo no es válida.')
         
     

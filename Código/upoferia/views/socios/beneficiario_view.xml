@@ -7,16 +7,16 @@
         <field name="arch" type="xml">
             <list string="Beneficiario">
                 <field name="beneficiario_id"/>
-                <field name="nombre"/>
-                <field name="telefono"/>
-                <field name="email"/>
-                <field name="codigo_persona"/>
-                <field name="direccion_calle"/>
-                <field name="direccion_ciudad"/>
-                <field name="direccion_cp"/>
+                <field name="sNombre"/>
+                <field name="sTelefono"/>
+                <field name="sEmail"/>
+                <field name="sCodigoPersona"/>
+                <field name="sDireccionCalle"/>
+                <field name="sDireccionCiudad"/>
+                <field name="sDireccionCP"/>
                 <field name="socio_id"/>
-                <field name="parentesco"/>
-                <field name="qr_imagen" widget="binary" filename="qr_nombre"/>
+                <field name="sParentesco"/>
+                <field name="binImagenQR" widget="binary" filename="sQrNombre"/>
             </list>
         </field>
     </record>
@@ -33,9 +33,9 @@
                             <field name="beneficiario_id" options="{'no_quick_create': True}"/>
                             <field name="socio_id" options="{'no_quick_create': True}"/>
                         </group>
-                        <field name="parentesco"/>
-                        <field name="qr_imagen" widget="binary" filename="qr_nombre"/>
-                        <field name="qr_nombre" invisible="1"/>
+                        <field name="sParentesco"/>
+                        <field name="binImagenQR" widget="binary" filename="sQrNombre"/>
+                        <field name="sQrNombre" invisible="1"/>
                     </group>
                 </sheet>
             </form>

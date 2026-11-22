@@ -6,9 +6,9 @@
         <field name="model">upoferia.control_accesos.control_aforo</field>
         <field name="arch" type="xml">
             <list string="Control de Aforo">
-                <field name="evento_puerta_num"/>
-                <field name="ocupacion_actual"/>
-                <field name="aforo_maximo"/>
+                <field name="iEventoPuertaNum"/>
+                <field name="iAforoActual"/>
+                <field name="iAforoMaximo"/>
             </list>
         </field>
     </record>
@@ -21,9 +21,9 @@
             <form string="Control de Aforo">
                 <sheet>
                     <group>
-                        <field name="evento_puerta_num" readonly="1"/>
-                        <field name="ocupacion_actual"/>
-                        <field name="aforo_maximo"/>
+                        <field name="iEventoPuertaNum" readonly="1"/>
+                        <field name="iAforoActual"/>
+                        <field name="iAforoMaximo"/>
                     </group>
                 </sheet>
             </form>

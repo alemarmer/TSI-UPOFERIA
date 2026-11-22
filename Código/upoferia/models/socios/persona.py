@@ -8,39 +8,40 @@ from odoo import models, fields, api
 class Persona(models.Model):
     _name = 'upoferia.socios.persona'
     _description = 'Persona'
-    _rec_name = 'dni'
+    _rec_name = 'sDni'
     
-    dni = fields.Char(string="DNI", size=9, required=True)
-    nombre = fields.Char("Nombre")
-    telefono = fields.Char("Teléfono", size=9)
-    codigo_persona = fields.Char("Código Persona", compute='_compute_codigo_persona', store=True, readonly=True)
-    qr_nombre = fields.Char("Nombre QR", readonly=True)
-    qr_imagen = fields.Binary("Código QR", attachment=True, readonly=True, store=False, compute='_compute_qr_imagen')
-    email = fields.Char("Correo")
-    direccion_calle = fields.Char("Calle")
-    direccion_ciudad = fields.Char("Ciudad")
-    direccion_cp = fields.Char("Código Postal")
+    sDni = fields.Char(string="DNI", size=9, required=True)
+    sNombre = fields.Char("Nombre")
+    sTelefono = fields.Char("Teléfono", size=9)
+    sCodigoPersona = fields.Char("Código Persona", compute='_compute_codigo_persona', store=True, readonly=True)
+    sQrNombre = fields.Char("Nombre QR", readonly=True)
+    binImagenQR = fields.Binary("Código QR", attachment=True, readonly=True, store=False, compute='_compute_qr_imagen')
+    sEmail = fields.Char("Correo")
+    sDireccionCalle = fields.Char("Calle")
+    sDireccionCiudad = fields.Char("Ciudad")
+    sDireccionCodigoPostal = fields.Char("Código Postal")
+    
     invitaciones_recibidas_ids = fields.One2many('upoferia.socios.invitacion_acceso', 'persona_id', string="Invitaciones recibidas")
     consentimiento_biometrico_ids = fields.One2many('upoferia.socios.consentimiento_biometrico', 'persona_id', string="Consentimientos biométricos")
     registro_accesos_ids = fields.One2many('upoferia.control_accesos.registro_accesos', 'persona_id', string='Registros de accesos')
     
-    @api.depends('dni')
+    @api.depends('sDni')
     def _compute_codigo_persona(self):
         for persona in self:
-            if persona.dni:
-                persona.codigo_persona = hashlib.md5(persona.dni.encode()).hexdigest()[:12]
+            if persona.sDni:
+                persona.sCodigoPersona = hashlib.md5(persona.sDni.encode()).hexdigest()[:12]
             else:
-                persona.codigo_persona = False
+                persona.sCodigoPersona = False
 
-    @api.depends('codigo_persona')
+    @api.depends('sCodigoPersona')
     def _compute_qr_imagen(self):
         for persona in self:
-            if not persona.codigo_persona:
-                persona.qr_imagen = False
-                persona.qr_nombre = False
+            if not persona.sCodigoPersona:
+                persona.binImagenQR = False
+                persona.sQrNombre = False
                 continue
 
-            png = self.env['ir.actions.report'].barcode('QR', persona.codigo_persona, width=300, height=300)
+            png = self.env['ir.actions.report'].barcode('QR', persona.sCodigoPersona, width=300, height=300)
 
             # Si no ponemos fondo y borde da fallo al escanear
             qr = Image.open(io.BytesIO(png)).convert('RGBA')
@@ -49,25 +50,25 @@ class Persona(models.Model):
             lienzo = ImageOps.expand(lienzo, border=40, fill='white')
             buffer = io.BytesIO()
             lienzo.save(buffer, format='PNG')
-            persona.qr_imagen = base64.b64encode(buffer.getvalue())
-            persona.qr_nombre = f"qr_{persona.codigo_persona}.png"
+            persona.binImagenQR = base64.b64encode(buffer.getvalue())
+            persona.sQrNombre = f"qr_{persona.sCodigoPersona}.png"
 
-    @api.constrains('dni')
+    @api.constrains('sDni')
     def _check_dni(self):
         LETRAS_DNI = "TRWAGMYFPDXBNJZSQVHLCKE"
-        if not re.match(r"^\d{8}[A-Z]$", self.dni):
+        if not re.match(r"^\d{8}[A-Z]$", self.sDni):
             raise models.ValidationError('El DNI debe tener 8 números y una letra.')
-        elif LETRAS_DNI[int(self.dni[:8]) % 23] != self.dni[8]:
+        elif LETRAS_DNI[int(self.sDni[:8]) % 23] != self.sDni[8]:
             raise models.ValidationError("La letra del DNI no es válida.")
             
-    @api.constrains('telefono')
+    @api.constrains('sTelefono')
     def _check_telefono(self):
-        if not self.telefono.isdigit():
+        if not self.sTelefono.isdigit():
             raise models.ValidationError('El teléfono solo debe contener números.')
             
-    @api.constrains('email')
+    @api.constrains('sEmail')
     def _check_email(self):
-        if self.email and not re.match(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$", self.email):
+        if self.sEmail and not re.match(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$", self.sEmail):
             raise models.ValidationError('El correo no es válido.')
             
-    _sql_constraints = [('dni_unique', 'UNIQUE(dni)', 'Ya existe un registro con este DNI.'),('codigo_persona_unique', 'UNIQUE(ccodigo_persona)', 'Ya existe un registro con este Código Persona.')]
+    _sql_constraints = [('dni_unique', 'UNIQUE(sDni)', 'Ya existe un registro con este DNI.'),('codigo_persona_unique', 'UNIQUE(sCodigoPersona)', 'Ya existe un registro con este Código Persona.')]

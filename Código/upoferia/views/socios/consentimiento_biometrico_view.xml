@@ -7,10 +7,10 @@
         <field name="arch" type="xml">
             <list string="Consentimiento biometrico">
                 <field name="persona_id"/>
-                <field name="estado"/>
-                <field name="fecha_firma"/>
-                <field name="fecha_renovacion"/>
-                <field name="datos_biometricos"/>
+                <field name="sEstado"/>
+                <field name="dFechaFirma"/>
+                <field name="dFechaRenovacion"/>
+                <field name="binDatosBiometricos"/>
             </list>
         </field>
     </record>
@@ -24,8 +24,8 @@
                 <sheet>
                     <group>
                         <field name="persona_id"/>
-                        <field name="fecha_firma"/>
-                        <field name="datos_biometricos"/>
+                        <field name="dFechaFirma"/>
+                        <field name="binDatosBiometricos"/>
                     </group>
                 </sheet>
             </form>
@@ -37,9 +37,9 @@
         <field name="name">upoferia.socios.consentimiento_biometrico.calendar</field>
         <field name="model">upoferia.socios.consentimiento_biometrico</field>
         <field name="arch" type="xml">
-            <calendar string="Consentimiento biometrico" date_start="fecha_firma" color="estado">
+            <calendar string="Consentimiento biometrico" date_start="dFechaFirma" color="sEstado">
                 <field name="persona_id"/>
-                <field name="fecha_renovacion"/>
+                <field name="dFechaRenovacion"/>
             </calendar>
         </field>
     </record>
@@ -49,12 +49,12 @@
     <field name="name">upoferia.socios.consentimiento_biometrico.kanban</field>
     <field name="model">upoferia.socios.consentimiento_biometrico</field>
     <field name="arch" type="xml">
-        <kanban string="Consentimientos Biométricos" default_group_by="estado" class="o_kanban_small_column">
+        <kanban string="Consentimientos Biométricos" default_group_by="sEstado" class="o_kanban_small_column">
             <field name="persona_id"/>
-            <field name="estado"/>
-            <field name="fecha_firma"/>
-            <field name="fecha_renovacion"/>
-            <field name="datos_biometricos"/>
+            <field name="sEstado"/>
+            <field name="dFechaFirma"/>
+            <field name="dFechaRenovacion"/>
+            <field name="binDatosBiometricos"/>
             
             <templates>
                 <t t-name="card">
@@ -64,13 +64,13 @@
                                 <strong><field name="persona_id"/></strong>
                             </div>
                             <div class="text-muted small mt-1">
-                                <span>Firma: </span><field name="fecha_firma"/>
+                                <span>Firma: </span><field name="dFechaFirma"/>
                             </div>
                             <div class="text-muted small">
-                                <span>Renovación: </span><field name="fecha_renovacion"/>
+                                <span>Renovación: </span><field name="dFechaRenovacion"/>
                             </div>
                             <div class="mt-2">
-                                <field name="estado" widget="badge"/>
+                                <field name="sEstado" widget="badge"/>
                             </div>
                         </div>
                     </div>

@@ -6,12 +6,12 @@
         <field name="model">upoferia.socios.tipo_socio</field>
         <field name="arch" type="xml">
             <list string="Tipo de socio">
-                <field name="name"/>
-                <field name="multiplicador_xp"/>
-                <field name="cuota"/>
-                <field name="num_beneficiarios"/>
-                <field name="num_invitciones"/>
-                <field name="limite_credito"/>
+                <field name="sNombre"/>
+                <field name="fMultiplicadorXp"/>
+                <field name="fCuota"/>
+                <field name="iNumBeneficiarios"/>
+                <field name="iNumInvitaciones"/>
+                <field name="fLimiteCredito"/>
             </list>
         </field>
     </record>
@@ -24,12 +24,12 @@
             <form string="Tipo de socio">
                 <sheet>
                     <group>
-                        <field name="name"/>
-                        <field name="multiplicador_xp"/>
-                        <field name="cuota"/>
-                        <field name="num_beneficiarios"/>
-                        <field name="num_invitciones"/>
-                        <field name="limite_credito"/>  
+                        <field name="sNombre"/>
+                        <field name="fMultiplicadorXp"/>
+                        <field name="fCuota"/>
+                        <field name="iNumBeneficiarios"/>
+                        <field name="iNumInvitaciones"/>
+                        <field name="fLimiteCredito"/>  
                     </group>
                 </sheet>
             </form>
