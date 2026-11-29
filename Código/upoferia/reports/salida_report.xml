@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="upoferia_salida_template">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="doc">
+        <t t-call="web.external_layout">
+          <div class="page">
+            <style>
+              .us-cab { border: 2px solid #1f4e5f; border-radius: 8px; padding: 14px 18px; margin-bottom: 16px; }
+              .us-cab h2 { margin: 0 0 4px 0; color: #1f4e5f; font-size: 24px; }
+              .us-cab .sub { color: #666; font-size: 12px; }
+              .us-badge { display: inline-block; padding: 3px 12px; border-radius: 12px; color: #fff; font-size: 12px; font-weight: bold; }
+              .us-programada { background: #2c7da0; }
+              .us-en_curso { background: #e08e0b; }
+              .us-finalizada { background: #3a8f4c; }
+              .us-cancelada { background: #b23a48; }
+              .us-grid { width: 100%; border-collapse: separate; border-spacing: 8px; margin: 0 -8px; }
+              .us-card { background: #eef5f8; border-radius: 6px; padding: 10px 12px; text-align: center; width: 25%; }
+              .us-card .n { font-size: 22px; font-weight: bold; color: #1f4e5f; }
+              .us-card .l { font-size: 11px; color: #555; text-transform: uppercase; }
+              .us-h3 { color: #1f4e5f; border-bottom: 2px solid #1f4e5f; padding-bottom: 3px; margin: 18px 0 8px 0; font-size: 16px; }
+              .us-tabla { width: 100%; border-collapse: collapse; font-size: 12px; }
+              .us-tabla th { background: #1f4e5f; color: #fff; text-align: left; padding: 5px 8px; }
+              .us-tabla td { padding: 5px 8px; border-bottom: 1px solid #d7e3e8; }
+              .us-vacio { color: #888; font-style: italic; font-size: 12px; }
+              .us-barra { background: #d7e3e8; border-radius: 6px; height: 14px; width: 100%; }
+              .us-barra div { background: #1f4e5f; height: 14px; border-radius: 6px; }
+            </style>
+
+            <div class="us-cab">
+              <h2>Salida del <t t-esc="doc.dFecha_hora_salida"/></h2>
+              <div class="sub">
+                Carruaje <strong t-esc="doc.carruaje_id.sNum_registro"/>
+                <t t-if="doc.carruaje_id.sModelo"> · <span t-esc="doc.carruaje_id.sModelo"/></t>
+                &#160;&#160;
+                <span t-attf-class="us-badge us-#{doc.sEstado}" t-esc="dict(doc._fields['sEstado'].selection).get(doc.sEstado)"/>
+              </div>
+            </div>
+
+            <table class="us-grid">
+              <tr>
+                <td class="us-card"><div class="n" t-esc="doc.iNum_pasajeros"/><div class="l">Pasajeros</div></td>
+                <td class="us-card"><div class="n" t-esc="doc.carruaje_id.iPlazas"/><div class="l">Plazas</div></td>
+                <td class="us-card"><div class="n" t-esc="doc.iPlazas_libres"/><div class="l">Plazas libres</div></td>
+                <td class="us-card"><div class="n" t-esc="len(doc.caballo_ids)"/><div class="l">Caballos</div></td>
+              </tr>
+            </table>
+
+            <t t-set="plazas" t-value="doc.carruaje_id.iPlazas or 1"/>
+            <t t-set="ocupacion" t-value="min(100, int(100.0 * doc.iNum_pasajeros / plazas))"/>
+            <p style="font-size:12px; margin:4px 0 2px 0;">Ocupación: <strong><t t-esc="ocupacion"/>%</strong></p>
+            <div class="us-barra"><div t-attf-style="width: #{ocupacion}%;"></div></div>
+
+            <h3 class="us-h3">Horario</h3>
+            <table class="us-tabla">
+              <tbody>
+                <tr><td><strong>Salida</strong></td><td><t t-esc="doc.dFecha_hora_salida"/></td></tr>
+                <tr>
+                  <td><strong>Vuelta</strong></td>
+                  <td>
+                    <t t-if="doc.dFecha_hora_vuelta"><t t-esc="doc.dFecha_hora_vuelta"/></t>
+                    <t t-else=""><span class="us-vacio">Sin vuelta registrada</span></t>
+                  </td>
+                </tr>
+                <tr t-if="doc.dFecha_hora_vuelta">
+                  <td><strong>Duración</strong></td>
+                  <td><t t-esc="'%.1f' % ((doc.dFecha_hora_vuelta - doc.dFecha_hora_salida).total_seconds() / 3600)"/> horas</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3 class="us-h3">Caballos del enganche</h3>
+            <table class="us-tabla" t-if="doc.caballo_ids">
+              <thead><tr><th>Nombre</th><th>Raza</th><th>Sexo</th><th>Microchip</th></tr></thead>
+              <tbody>
+                <t t-foreach="doc.caballo_ids" t-as="c">
+                  <tr>
+                    <td><t t-esc="c.sNombre"/></td>
+                    <td><t t-esc="c.sRaza"/></td>
+                    <td><t t-esc="c.sSexo"/></td>
+                    <td><t t-esc="c.sMicrochip"/></td>
+                  </tr>
+                </t>
+              </tbody>
+            </table>
+            <p t-else="" class="us-vacio">No hay caballos asignados a esta salida.</p>
+          </div>
+        </t>
+      </t>
+    </t>
+  </template>
+</odoo>

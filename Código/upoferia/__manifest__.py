@@ -34,6 +34,9 @@ Long description of module's purpose
         'views/carruaje_views.xml',
         'views/salida_views.xml',
         'views/menu.xml',
+        'reports/reports.xml',
+        'reports/concurso_report.xml',
+        'reports/salida_report.xml',
     ],
     # only loaded in demonstration mode
     'demo': [

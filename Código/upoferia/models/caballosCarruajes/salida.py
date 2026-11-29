@@ -43,6 +43,16 @@ class Salida(models.Model):
         for caballo in self.caballo_ids:
             self.write({'caballo_ids': [(3, caballo.id)]})
 
+    def action_print_salida(self):
+        self.ensure_one()
+        report = self.env.ref('upoferia.action_upoferia_salida_report', raise_if_not_found=False)
+        if not report:
+            report = self.env['ir.actions.report'].search(
+                [('report_name', '=', 'upoferia.upoferia_salida_template')], limit=1)
+        if not report:
+            raise UserError("No se encontró la acción del informe de salida.")
+        return report.report_action(self)
+
     @api.depends('carruaje_id.iPlazas', 'iNum_pasajeros')
     def _plazasLibres(self):
         for record in self:
