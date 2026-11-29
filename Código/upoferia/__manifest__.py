@@ -46,5 +46,12 @@
     # only loaded in demonstration mode
     'demo': [
     ],
+    'assets': {
+        'web.assets_backend': [
+            'upoferia/static/src/components/*/*.js',
+            'upoferia/static/src/components/*/*.xml',
+            'upoferia/static/src/components/*/*.scss',
+        ],
+    },
     'application': True,
 }
