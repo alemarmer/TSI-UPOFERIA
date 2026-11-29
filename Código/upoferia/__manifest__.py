@@ -22,6 +22,7 @@
     'data': [
         'security/security.xml',
         'security/ir.model.access.csv',
+        'reports/marca_report.xml'
         'views/tipo_transaccion_view.xml',
         'views/transaccion_view.xml',
         'views/linea_transaccion_view.xml',
