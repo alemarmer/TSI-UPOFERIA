@@ -5,6 +5,7 @@
     <field name="arch" type="xml">
       <form string="Marcas">
         <header>
+          <button name="action_print_marca" string="Imprimir (PDF)" type="object" class="btn-primary" />
           <button name="btn_eliminarPatrocinios" string="Eliminar patrocinios" type="object" />
         </header>
         <sheet layout="auto">

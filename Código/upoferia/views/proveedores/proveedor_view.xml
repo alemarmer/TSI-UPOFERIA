@@ -5,6 +5,7 @@
     <field name="arch" type="xml">
       <form string="Proveedores">
         <header>
+          <button name="action_print_proveedor" string="Imprimir (PDF)" type="object" class="btn-primary" />
           <button name="btn_eliminarTarifas" string="Eliminar tarifas" type="object" />
         </header>
         <sheet layout="auto">

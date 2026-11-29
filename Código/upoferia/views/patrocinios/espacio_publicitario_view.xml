@@ -4,6 +4,9 @@
     <field name="model">upoferia.espacio_publicitario</field>
     <field name="arch" type="xml">
       <form string="Espacios publicitarios">
+        <header>
+          <button name="action_print_espacio" string="Imprimir (PDF)" type="object" class="btn-primary" />
+        </header>
         <sheet layout="auto">
           <group>
             <group>
