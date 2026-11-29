@@ -22,7 +22,7 @@ class CategoriasComponent extends Component {
     }
 
     async getAllCategorias(){
-        this.state.categoriaList = await this.orm.searchRead(this.model, [], ["sNombre", "iColor", "proveedor_ids"])
+        this.state.categoriaList = await this.orm.searchRead(this.model, [], ["sNombre", "iColor"])
     }
 
     addCategoria(){
@@ -62,7 +62,7 @@ class CategoriasComponent extends Component {
 
     async searchCategorias(){
         const text = this.searchInput.el.value
-        this.state.categoriaList = await this.orm.searchRead(this.model, [['sNombre', 'ilike', text]], ["sNombre", "iColor", "proveedor_ids"])
+        this.state.categoriaList = await this.orm.searchRead(this.model, [['sNombre', 'ilike', text]], ["sNombre", "iColor"])
     }
 
     async updateColor(e, categoria){

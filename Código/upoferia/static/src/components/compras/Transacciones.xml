@@ -21,21 +21,15 @@
                 </div>
             </div>
 
-            <p class="mx-3 mt-3 text-muted">
-                <t t-esc="state.transacciones.length"/> transacciones encontradas
-            </p>
-
-            <div class="row mx-2">
+            <div class="row mx-2" style="margin-top: 50px;">
                 <t t-foreach="state.transacciones" t-as="transaccion" t-key="transaccion.id">
                     <div class="col-md-4 mb-3">
-                        <div class="card transaccion-card">
-                            <div class="card-header d-flex justify-content-between">
-                                <strong t-esc="transaccion.sIdTransaccion"/>
-                                <span t-att-class="'badge bg-' + colorEstado(transaccion.sEstado)">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title" t-esc="transaccion.sIdTransaccion"/>
+                                <span t-att-class="'badge bg-' + (transaccion.sEstado === 'hecho' || transaccion.sEstado === 'pagada' || transaccion.sEstado === 'recibido' || transaccion.sEstado === 'vigente' ? 'success' : transaccion.sEstado === 'cancelado' || transaccion.sEstado === 'vencida' || transaccion.sEstado === 'vencido' || transaccion.sEstado === 'rescindido' ? 'danger' : 'warning')">
                                     <t t-esc="transaccion.sEstado"/>
                                 </span>
-                            </div>
-                            <div class="card-body">
                                 <p class="card-text">
                                     <strong>Tipo:</strong> <span t-esc="transaccion.tipo_transaccion_id[1]"/><br/>
                                     <strong>Proveedor:</strong> <span t-esc="transaccion.proveedor_id[1]"/><br/>

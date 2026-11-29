@@ -35,16 +35,6 @@ class TransaccionesComponent extends Component {
             { order: "dFechaInicial desc" });
     }
 
-    colorEstado(estado) {
-        if (estado === "hecho" || estado === "recibido" || estado === "pagada" || estado === "vigente") {
-            return "success";
-        }
-        if (estado === "cancelado" || estado === "vencida" || estado === "vencido" || estado === "rescindido") {
-            return "danger";
-        }
-        return "warning";
-    }
-
     editTransaccion(transaccionId) {
         window.location.href = `/web#id=${transaccionId}&model=upoferia.transaccion&view_type=form`;
     }

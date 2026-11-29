@@ -13,7 +13,7 @@ class MarcasComponent extends Component {
         this.state = useState({
             marcas: [],
             search: "",
-            soloPatrocinadoras: false
+            patrocinioFilter: "all"
         });
 
         onWillStart(async () => {
@@ -26,12 +26,12 @@ class MarcasComponent extends Component {
         if (this.state.search) {
             domain.push(["sNombre", "ilike", this.state.search]);
         }
-        if (this.state.soloPatrocinadoras) {
+        if (this.state.patrocinioFilter === "con") {
             domain.push(["patrocinio_ids", "!=", false]);
         }
 
         this.state.marcas = await this.orm.searchRead(this.model, domain,
-            ["sNombre", "sColorCorporativo", "proveedor_id", "patrocinio_ids", "exhibicion_ids"],
+            ["sNombre", "sColorCorporativo", "proveedor_id"],
             { order: "sNombre asc" });
     }
 
@@ -49,8 +49,8 @@ class MarcasComponent extends Component {
         this.loadMarcas();
     }
 
-    onPatrocinadorasChange(ev) {
-        this.state.soloPatrocinadoras = ev.target.checked;
+    onPatrocinioFilterChange(ev) {
+        this.state.patrocinioFilter = ev.target.value;
         this.loadMarcas();
     }
 }
