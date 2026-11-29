@@ -17,6 +17,7 @@
 
   <!-- ========== EVENTOS (los de concurso y actuación se enlazan más abajo) ========== -->
   <record id="demo_evento_enganches" model="upoferia.evento">
+    <field name="caseta_id" eval="obj().env['upoferia.caseta'].search([], order='id', offset=0, limit=1).id"/>
     <field name="sNombre_evento">Concurso de enganches</field>
     <field name="tipo_evento_id" ref="demo_tipo_concurso"/>
     <field name="dFecha_hora_inicio">2027-04-22 10:00:00</field>
@@ -25,6 +26,7 @@
     <field name="sEstado">programado</field>
   </record>
   <record id="demo_evento_rebujito" model="upoferia.evento">
+    <field name="caseta_id" eval="obj().env['upoferia.caseta'].search([], order='id', offset=0, limit=1).id"/>
     <field name="sNombre_evento">Concurso del mejor rebujito</field>
     <field name="tipo_evento_id" ref="demo_tipo_concurso"/>
     <field name="dFecha_hora_inicio">2027-04-23 18:00:00</field>
@@ -33,6 +35,7 @@
     <field name="sEstado">en_curso</field>
   </record>
   <record id="demo_evento_sevillanas" model="upoferia.evento">
+    <field name="caseta_id" eval="obj().env['upoferia.caseta'].search([], order='id', offset=0, limit=1).id"/>
     <field name="sNombre_evento">Concurso de sevillanas</field>
     <field name="tipo_evento_id" ref="demo_tipo_concurso"/>
     <field name="dFecha_hora_inicio">2027-04-20 20:00:00</field>
@@ -41,6 +44,7 @@
     <field name="sEstado">finalizado</field>
   </record>
   <record id="demo_evento_flamenco" model="upoferia.evento">
+    <field name="caseta_id" eval="obj().env['upoferia.caseta'].search([], order='id', offset=0, limit=1).id"/>
     <field name="sNombre_evento">Noche flamenca</field>
     <field name="tipo_evento_id" ref="demo_tipo_actuacion"/>
     <field name="dFecha_hora_inicio">2027-04-21 22:00:00</field>
@@ -49,6 +53,7 @@
     <field name="sEstado">programado</field>
   </record>
   <record id="demo_evento_rumba" model="upoferia.evento">
+    <field name="caseta_id" eval="obj().env['upoferia.caseta'].search([], order='id', offset=0, limit=1).id"/>
     <field name="sNombre_evento">Fiesta de rumba</field>
     <field name="tipo_evento_id" ref="demo_tipo_actuacion"/>
     <field name="dFecha_hora_inicio">2027-04-24 21:00:00</field>
@@ -57,6 +62,7 @@
     <field name="sEstado">programado</field>
   </record>
   <record id="demo_evento_degustacion" model="upoferia.evento">
+    <field name="caseta_id" eval="obj().env['upoferia.caseta'].search([], order='id', offset=0, limit=1).id"/>
     <field name="sNombre_evento">Degustación de jamón</field>
     <field name="tipo_evento_id" ref="demo_tipo_degustacion"/>
     <field name="dFecha_hora_inicio">2027-04-21 13:00:00</field>
@@ -129,59 +135,71 @@
 
   <!-- Jurado -->
   <record id="demo_jurado_enganches_1" model="upoferia.jurado">
+    <field name="persona_id" eval="obj().env['upoferia.persona'].search([], order='id', offset=0, limit=1).id"/>
     <field name="concurso_id" ref="demo_concurso_enganches"/>
     <field name="sRol">presidente</field>
   </record>
   <record id="demo_jurado_enganches_2" model="upoferia.jurado">
+    <field name="persona_id" eval="obj().env['upoferia.persona'].search([], order='id', offset=1, limit=1).id"/>
     <field name="concurso_id" ref="demo_concurso_enganches"/>
     <field name="sRol">vocal</field>
   </record>
   <record id="demo_jurado_enganches_3" model="upoferia.jurado">
+    <field name="persona_id" eval="obj().env['upoferia.persona'].search([], order='id', offset=2, limit=1).id"/>
     <field name="concurso_id" ref="demo_concurso_enganches"/>
     <field name="sRol">secretario</field>
   </record>
   <record id="demo_jurado_rebujito_1" model="upoferia.jurado">
+    <field name="persona_id" eval="obj().env['upoferia.persona'].search([], order='id', offset=0, limit=1).id"/>
     <field name="concurso_id" ref="demo_concurso_rebujito"/>
     <field name="sRol">presidente</field>
   </record>
   <record id="demo_jurado_sevillanas_1" model="upoferia.jurado">
+    <field name="persona_id" eval="obj().env['upoferia.persona'].search([], order='id', offset=1, limit=1).id"/>
     <field name="concurso_id" ref="demo_concurso_sevillanas"/>
     <field name="sRol">presidente</field>
   </record>
   <record id="demo_jurado_sevillanas_2" model="upoferia.jurado">
+    <field name="persona_id" eval="obj().env['upoferia.persona'].search([], order='id', offset=2, limit=1).id"/>
     <field name="concurso_id" ref="demo_concurso_sevillanas"/>
     <field name="sRol">vocal</field>
   </record>
 
   <!-- Participaciones -->
   <record id="demo_part_enganches_1" model="upoferia.participacion_concurso">
+    <field name="socio_id" eval="obj().env['upoferia.socio'].search([], order='id', offset=0, limit=1).id"/>
     <field name="concurso_id" ref="demo_concurso_enganches"/>
     <field name="fecha">2027-04-10</field>
   </record>
   <record id="demo_part_enganches_2" model="upoferia.participacion_concurso">
+    <field name="socio_id" eval="obj().env['upoferia.socio'].search([], order='id', offset=1, limit=1).id"/>
     <field name="concurso_id" ref="demo_concurso_enganches"/>
     <field name="fecha">2027-04-12</field>
   </record>
   <record id="demo_part_rebujito_1" model="upoferia.participacion_concurso">
+    <field name="socio_id" eval="obj().env['upoferia.socio'].search([], order='id', offset=0, limit=1).id"/>
     <field name="concurso_id" ref="demo_concurso_rebujito"/>
     <field name="fecha">2027-04-15</field>
   </record>
   <record id="demo_part_rebujito_2" model="upoferia.participacion_concurso">
+    <field name="socio_id" eval="obj().env['upoferia.socio'].search([], order='id', offset=1, limit=1).id"/>
     <field name="concurso_id" ref="demo_concurso_rebujito"/>
     <field name="fecha">2027-04-16</field>
   </record>
   <record id="demo_part_rebujito_3" model="upoferia.participacion_concurso">
+    <field name="socio_id" eval="obj().env['upoferia.socio'].search([], order='id', offset=2, limit=1).id"/>
     <field name="concurso_id" ref="demo_concurso_rebujito"/>
     <field name="fecha">2027-04-16</field>
   </record>
   <record id="demo_part_sevillanas_1" model="upoferia.participacion_concurso">
+    <field name="socio_id" eval="obj().env['upoferia.socio'].search([], order='id', offset=0, limit=1).id"/>
     <field name="concurso_id" ref="demo_concurso_sevillanas"/>
     <field name="fecha">2027-04-05</field>
   </record>
 
   <!-- ========== ARTISTAS ========== -->
   <record id="demo_artista_1" model="upoferia.artista">
-    <field name="sDni">12345678A</field>
+    <field name="persona_id" eval="obj().env['upoferia.persona'].search([], order='id', offset=3, limit=1).id"/>
     <field name="fCache_base">800</field>
     <field name="sMontaje">Escenario pequeño con tablao</field>
     <field name="bIluminacion" eval="True"/>
@@ -190,7 +208,7 @@
     <field name="sEspacio">Carpa principal</field>
   </record>
   <record id="demo_artista_2" model="upoferia.artista">
-    <field name="sDni">23456789B</field>
+    <field name="persona_id" eval="obj().env['upoferia.persona'].search([], order='id', offset=4, limit=1).id"/>
     <field name="fCache_base">1200</field>
     <field name="sMontaje">Escenario grande</field>
     <field name="bIluminacion" eval="True"/>
@@ -199,7 +217,7 @@
     <field name="sEspacio">Escenario exterior</field>
   </record>
   <record id="demo_artista_3" model="upoferia.artista">
-    <field name="sDni">34567890C</field>
+    <field name="persona_id" eval="obj().env['upoferia.persona'].search([], order='id', offset=5, limit=1).id"/>
     <field name="fCache_base">500</field>
     <field name="sMontaje">Sin montaje</field>
     <field name="bIluminacion" eval="False"/>
@@ -239,21 +257,29 @@
 
   <!-- ========== RESERVAS ========== -->
   <record id="demo_reserva_1" model="upoferia.reserva">
+    <field name="mesa_id" eval="obj().env['upoferia.mesa'].search([], order='id', offset=0, limit=1).id"/>
+    <field name="socio_id" eval="obj().env['upoferia.socio'].search([], order='id', offset=0, limit=1).id"/>
     <field name="dHora_llegada">2027-04-22 21:30:00</field>
     <field name="iNum_personas">6</field>
     <field name="sEstado">confirmada</field>
   </record>
   <record id="demo_reserva_2" model="upoferia.reserva">
+    <field name="mesa_id" eval="obj().env['upoferia.mesa'].search([], order='id', offset=0, limit=1).id"/>
+    <field name="socio_id" eval="obj().env['upoferia.socio'].search([], order='id', offset=1, limit=1).id"/>
     <field name="dHora_llegada">2027-04-23 14:00:00</field>
     <field name="iNum_personas">10</field>
     <field name="sEstado">pendiente</field>
   </record>
   <record id="demo_reserva_3" model="upoferia.reserva">
+    <field name="mesa_id" eval="obj().env['upoferia.mesa'].search([], order='id', offset=0, limit=1).id"/>
+    <field name="socio_id" eval="obj().env['upoferia.socio'].search([], order='id', offset=2, limit=1).id"/>
     <field name="dHora_llegada">2027-04-24 20:00:00</field>
     <field name="iNum_personas">4</field>
     <field name="sEstado">cancelada</field>
   </record>
   <record id="demo_reserva_4" model="upoferia.reserva">
+    <field name="mesa_id" eval="obj().env['upoferia.mesa'].search([], order='id', offset=0, limit=1).id"/>
+    <field name="socio_id" eval="obj().env['upoferia.socio'].search([], order='id', offset=3, limit=1).id"/>
     <field name="dHora_llegada">2027-04-21 15:30:00</field>
     <field name="iNum_personas">8</field>
     <field name="sEstado">no_presentado</field>
