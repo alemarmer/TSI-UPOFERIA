@@ -124,4 +124,8 @@
       <p class="o_view_nocontent_smiling_face">Crea la primera transacción</p>
     </field>
   </record>
+  <record id="action_TransaccionesComponent_js" model="ir.actions.client">
+    <field name="name">Transacciones OWL</field>
+    <field name="tag">owl.action_TransaccionesComponent_js</field>
+  </record>
 </odoo>

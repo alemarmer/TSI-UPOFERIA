@@ -19,6 +19,9 @@ class Marca(models.Model):
      producto_ids = fields.One2many("upoferia.producto", 'marca_id', string="Productos")
 
      _sql_constraints = [('marca_nombre_unique', 'UNIQUE ("sNombre")', 'Ya existe una marca con ese nombre')]
+     
+     def action_print_marca(self):
+          return self.env.ref('upoferia.action_upoferia_marca_report').report_action(self)
 
 
      def btn_eliminarPatrocinios(self):

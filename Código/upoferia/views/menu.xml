@@ -9,9 +9,11 @@
   <menuitem name="Transacciones" id="transaccion_menu" parent="compras_menu" groups="group_upoferia_manager" action="transaccion_list_action" sequence="10" />
   <menuitem name="Líneas" id="linea_transaccion_menu" parent="compras_menu" groups="group_upoferia_manager" action="linea_transaccion_list_action" sequence="20" />
   <menuitem name="Tipos de transacción" id="tipo_transaccion_menu" parent="compras_menu" groups="group_upoferia_manager" action="tipo_transaccion_list_action" sequence="30" />
+  <menuitem name="Transacciones OWL" id="transaccion_owl_menu" parent="compras_menu" groups="group_upoferia_manager" action="action_TransaccionesComponent_js" sequence="40" />
 
   <menuitem name="Proveedores" id="proveedor_menu" parent="proveedores_menu" groups="group_upoferia_manager" action="proveedor_list_action" sequence="10" />
   <menuitem name="Categorías" id="categoria_proveedor_menu" parent="proveedores_menu" groups="group_upoferia_manager" action="categoria_proveedor_list_action" sequence="20" />
+  <menuitem name="Categorías OWL" id="categoria_proveedor_owl_menu" parent="proveedores_menu" groups="group_upoferia_manager" action="action_CategoriasComponent_js" sequence="30" />
 
   <menuitem name="Marcas" id="marca_menu" parent="patrocinios_menu" groups="group_upoferia_manager" action="marca_list_action" sequence="10" />
   <menuitem name="Patrocinios" id="patrocinio_menu" parent="patrocinios_menu" groups="group_upoferia_manager" action="patrocinio_list_action" sequence="20" />
@@ -20,4 +22,5 @@
   <menuitem name="Servicios" id="servicio_menu" parent="patrocinios_menu" groups="group_upoferia_manager" action="servicio_list_action" sequence="50" />
   <menuitem name="Tarifas" id="servicio_proveedor_menu" parent="patrocinios_menu" groups="group_upoferia_manager" action="servicio_proveedor_list_action" sequence="60" />
   <menuitem name="Técnicos" id="tecnico_menu" parent="patrocinios_menu" groups="group_upoferia_manager" action="tecnico_list_action" sequence="70" />
+  <menuitem name="Marcas OWL" id="marca_owl_menu" parent="patrocinios_menu" groups="group_upoferia_manager" action="action_MarcasComponent_js" sequence="80" />
 </odoo>

@@ -28,6 +28,9 @@ class EspacioPublicitario(models.Model):
 
      _sql_constraints = [('espacio_publicitario_codigo_unique', 'UNIQUE ("sCodigoLugar")', 'Ya existe un espacio publicitario con ese código')]
 
+     def action_print_espacio(self):
+          return self.env.ref('upoferia.action_upoferia_espacio_publicitario_report').report_action(self)
+
      @api.depends('fAltoM', 'fAnchoM')
      def _superficie(self):
           for record in self:

@@ -49,6 +49,9 @@ class Transaccion(models.Model):
 
      _sql_constraints = [('transaccion_id_unique', 'UNIQUE ("sIdTransaccion")', 'Ya existe una transacción con ese identificador')]
 
+     def action_print_transaccion(self):
+          return self.env.ref('upoferia.action_upoferia_transaccion_report').report_action(self)
+
      def btn_eliminarLineas(self):
           for linea in self.linea_ids:
                self.write({'linea_ids':[(2,linea.id)]})   

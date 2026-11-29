@@ -22,6 +22,10 @@ class Proveedor(models.Model):
 
      _sql_constraints = [('proveedor_cif_unique', 'UNIQUE ("sCif")', 'Ya existe un proveedor con ese CIF')]
 
+
+     def action_print_proveedor(self):
+          return self.env.ref('upoferia.action_upoferia_proveedor_report').report_action(self)
+
      def btn_eliminarTarifas(self):
           for tarifa in self.servicio_proveedor_ids:
                self.write({'servicio_proveedor_ids':[(2,tarifa.id)]})
