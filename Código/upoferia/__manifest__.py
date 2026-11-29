@@ -33,6 +33,7 @@ Long description of module's purpose
         'views/caballo_views.xml',
         'views/carruaje_views.xml',
         'views/salida_views.xml',
+        'views/owl_views.xml',
         'views/menu.xml',
         'reports/reports.xml',
         'reports/concurso_report.xml',
