@@ -12,6 +12,10 @@
             action="upoferia_concurso_abiertos_action" sequence="35"/>
   <menuitem id="upoferia_menu_reserva" name="Reservas" parent="upoferia_menu_eventos"
             action="upoferia_reserva_action" sequence="40"/>
+  <menuitem id="upoferia_menu_owl_contador" name="Contador OWL" parent="upoferia_menu_eventos"
+            action="action_ContadorComponente_js" sequence="50"/>
+  <menuitem id="upoferia_menu_owl_concursos" name="Concursos OWL" parent="upoferia_menu_eventos"
+            action="action_ConcursosComponente_js" sequence="60"/>
 
   <menuitem id="upoferia_menu_artista" name="Artistas" parent="upoferia_menu_root"
             action="upoferia_artista_action" sequence="20"/>
