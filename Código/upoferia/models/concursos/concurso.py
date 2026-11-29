@@ -33,6 +33,16 @@ class Concurso(models.Model):
     def btn_submit_to_resuelto(self):
         self.write({'sEstado': 'resuelto', 'dFecha_resultado': fields.Date.today()})
 
+    def action_print_concurso(self):
+        self.ensure_one()
+        report = self.env.ref('upoferia.action_upoferia_concurso_report', raise_if_not_found=False)
+        if not report:
+            report = self.env['ir.actions.report'].search(
+                [('report_name', '=', 'upoferia.upoferia_concurso_template')], limit=1)
+        if not report:
+            raise UserError("No se encontró la acción del informe de concurso.")
+        return report.report_action(self)
+
     @api.depends('participacion_ids')
     def _numParticipantes(self):
         for record in self:
