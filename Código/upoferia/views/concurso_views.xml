@@ -19,6 +19,7 @@
     <field name="arch" type="xml">
       <form string="Concurso">
         <header>
+          <button name="action_print_concurso" string="Imprimir concurso (PDF)" type="object" class="btn-primary"/>
           <field name="sEstado" widget="statusbar"/>
         </header>
         <sheet>
