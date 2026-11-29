@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api
-
+from odoo.exceptions import UserError
 
 class Transaccion(models.Model):
      _name = 'upoferia.transaccion'
@@ -50,8 +50,19 @@ class Transaccion(models.Model):
      _sql_constraints = [('transaccion_id_unique', 'UNIQUE ("sIdTransaccion")', 'Ya existe una transacción con ese identificador')]
 
      def action_print_transaccion(self):
-          return self.env.ref('upoferia.action_upoferia_transaccion_report').report_action(self)
-
+          self.ensure_one()
+          report = self.env.ref('upoferia.action_upoferia_transaccion_report', raise_if_not_found=False)
+          if not report:
+               report = self.env['ir.actions.report'].search(
+                    [('report_name', '=', 'upoferia.upoferia_transaccion_template')], limit=1
+               )
+          if not report:
+               raise UserError(
+                    "No se encontró la acción de informe 'upoferia.action_upoferia_transaccion_report' "
+                    "ni un reporte con report_name='upoferia.upoferia_transaccion_template'."
+               )
+          return report.report_action(self)
+     
      def btn_eliminarLineas(self):
           for linea in self.linea_ids:
                self.write({'linea_ids':[(2,linea.id)]})   

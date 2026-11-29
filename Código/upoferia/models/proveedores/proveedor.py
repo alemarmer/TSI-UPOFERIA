@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api
-
+from odoo.exceptions import UserError
 
 class Proveedor(models.Model):
      _name = 'upoferia.proveedor'
@@ -24,8 +24,20 @@ class Proveedor(models.Model):
 
 
      def action_print_proveedor(self):
-          return self.env.ref('upoferia.action_upoferia_proveedor_report').report_action(self)
+          self.ensure_one()
+          report = self.env.ref('upoferia.action_upoferia_proveedor_report', raise_if_not_found=False)
+          if not report:
+               report = self.env['ir.actions.report'].search(
+                    [('report_name', '=', 'upoferia.upoferia_proveedor_template')], limit=1
+               )
+          if not report:
+               raise UserError(
+                    "No se encontró la acción de informe 'upoferia.action_upoferia_proveedor_report' "
+                    "ni un reporte con report_name='upoferia.upoferia_proveedor_template'."
+               )
+          return report.report_action(self)
 
+     
      def btn_eliminarTarifas(self):
           for tarifa in self.servicio_proveedor_ids:
                self.write({'servicio_proveedor_ids':[(2,tarifa.id)]})

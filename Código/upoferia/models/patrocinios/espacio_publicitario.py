@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api
+from odoo.exceptions import UserError
 
 
 class EspacioPublicitario(models.Model):
@@ -29,8 +30,20 @@ class EspacioPublicitario(models.Model):
      _sql_constraints = [('espacio_publicitario_codigo_unique', 'UNIQUE ("sCodigoLugar")', 'Ya existe un espacio publicitario con ese código')]
 
      def action_print_espacio(self):
-          return self.env.ref('upoferia.action_upoferia_espacio_publicitario_report').report_action(self)
+          self.ensure_one()
+          report = self.env.ref('upoferia.action_upoferia_espacio_publicitario_report', raise_if_not_found=False)
+          if not report:
+               report = self.env['ir.actions.report'].search(
+                    [('report_name', '=', 'upoferia.upoferia_espacio_publicitario_template')], limit=1
+               )
+          if not report:
+               raise UserError(
+                    "No se encontró la acción de informe 'upoferia.action_upoferia_espacio_publicitario_report' "
+                    "ni un reporte con report_name='upoferia.upoferia_espacio_publicitario_template'."
+               )
+          return report.report_action(self)
 
+     
      @api.depends('fAltoM', 'fAnchoM')
      def _superficie(self):
           for record in self:
