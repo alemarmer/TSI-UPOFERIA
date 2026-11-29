@@ -86,3 +86,14 @@ class Salida(models.Model):
                 }
             }
         return resultado
+
+@api.constrains('carruaje_id', 'dFecha_hora_salida', 'dFecha_hora_vuelta')
+def _check_solapamiento(self):
+    for record in self:
+        if record.dFecha_hora_vuelta:
+            otras = self.search([('carruaje_id', '=', record.carruaje_id.id),
+                                 ('id', '!=', record.id),
+                                 ('dFecha_hora_salida', '<', record.dFecha_hora_vuelta),
+                                 ('dFecha_hora_vuelta', '>', record.dFecha_hora_salida)], limit=1)
+            if otras:
+                raise models.ValidationError('Ese carruaje ya tiene otra salida en ese horario.')
