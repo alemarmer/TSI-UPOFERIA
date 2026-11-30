@@ -20,7 +20,9 @@
                             <field name="sDireccionCiudad"/>
                             <field name="sDireccionCodigoPostal"/>
                         </group>
-                        <group string="Código QR">
+                        <group string="Acceso y Seguridad">
+                            <field name="bTieneRostro" readonly="1" widget="boolean"/>
+                            <field name="sDatosBiometricos" widget="descriptor_facial"/>
                             <field name="binImagenQR" widget="binary" filename="sQrNombre"/>
                             <field name="sQrNombre" invisible="1"/>
                         </group>

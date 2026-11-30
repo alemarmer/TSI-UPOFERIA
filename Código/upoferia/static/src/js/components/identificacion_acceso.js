@@ -7,17 +7,21 @@ export class IdentificacionAcceso extends Component {
     static props = ["*"];
 
     setup() {
-        this.state = useState({ error: "", puntos: [], puntoId: "", resultado: null, procesando: false, camaraActiva: false, iniciando: false});
+        this.state = useState({ error: "", puntos: [], puntoId: "", resultado: null, procesando: false, camaraActiva: false, iniciando: false, facialListo: false});
         this.videoRef = useRef("video");
         this.canvasRef = useRef("canvas");
         this.intervalo = null;
         this.ultimaLectura = 0;
-        
+        this.destruido = false; // Por posibles errores cuando se cierra antes de que se carge el face-api
+        this.matcher = null;
+        this.detectando = false;
+        this.ultimaDeteccion = 0;
 
         this.orm = useService("orm");
 
         onWillStart(async () => {
             await loadJS("/upoferia/static/lib/jsQR/jsQR.js");
+            this.cargarFaceApi(); // No uso await porque es un metodo pesado y no quiero bloquear la carga de la pagina
             this.state.puntos = await this.orm.searchRead("upoferia.control_accesos.punto_acceso", [["sTipoDispositivo", "=", "camara"]], ["sNombre"]);
             if (this.state.puntos.length) this.state.puntoId = this.state.puntos[0].id;
         });
@@ -28,6 +32,7 @@ export class IdentificacionAcceso extends Component {
 
         onWillUnmount(() => {
             this.apagarCamara();
+            this.destruido = true;
         });
     }
     leerFrame() {
@@ -49,29 +54,60 @@ export class IdentificacionAcceso extends Component {
         const ctx = canvas.getContext("2d", { willReadFrequently: true })
         ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
         const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        // Miramos si hay un código QR en la imagen usando jsQR y lo comprobamos. Si lo hay, procesamos el código QR.
         const code = jsQR(image.data, canvas.width, canvas.height, { inversionAttempts: "attemptBoth" });
         if (code && code.data) {
             this.ultimaLectura = ahora;
-            this.procesarCodigoQR(code.data)
-        } else return;
+            this.registrar("registrar_acceso_qr", code.data);
+        } else if (this.state.facialListo && this.matcher && !this.detectando && ahora - this.ultimaDeteccion > 600) {
+            // Si no hay código QR, miramos si hay una cara usando face-api.js y la comprobamos. Si la hay, procesamos la cara.
+            this.reconocerCara(canvas);
+            
+
+        } else {
+            return;
+        }
+    }
+    
+    async reconocerCara(canvas) {
+        this.detectando = true;
+        this.ultimaDeteccion = Date.now();
+        try {
+            const faceapi = window.faceapi;
+            const deteccion = await faceapi
+                .detectSingleFace(canvas, new faceapi.TinyFaceDetectorOptions())
+                .withFaceLandmarks()
+                .withFaceDescriptor();
+            if (!deteccion || this.destruido) return;
+
+            const mejor = this.matcher.findBestMatch(deteccion.descriptor);
+            if (mejor.label === "unknown") return;
+
+            this.ultimaLectura = Date.now();
+            await this.registrar("registrar_acceso_facial", Number(mejor.label));
+        } catch (error) {
+            console.error(error);
+        } finally {
+            this.detectando = false;
+        }
     }
 
-    async procesarCodigoQR(codigo) {
+    async registrar(metodoServidor, valor) {
         if (!this.state.puntoId) {
-            this.state.resultado = { ok: false, message: "No hay ninguna camara seleccionada." }
+            this.state.resultado = { ok: false, message: "No hay ninguna camara seleccionada." };
             return;
         }
         if (this.state.procesando) return;
         this.state.procesando = true;
-
         try {
-            this.state.resultado = await this.orm.call("upoferia.control_accesos.registro_accesos", "registrar_acceso_qr", [codigo, Number(this.state.puntoId)])
+            this.state.resultado = await this.orm.call(
+                "upoferia.control_accesos.registro_accesos", metodoServidor, [valor, Number(this.state.puntoId)]);
             if (!this.state.resultado.ok) {
                 this.ultimaLectura = Date.now() + 3000;
             }
         } catch (error) {
             console.error(error);
-            this.state.resultado = { ok: false, message: "Error al contactar con el servidor" }
+            this.state.resultado = { ok: false, message: "Error al contactar con el servidor" };
         } finally {
             this.state.procesando = false;
         }
@@ -106,6 +142,7 @@ export class IdentificacionAcceso extends Component {
         }
     }
 
+
     apagarCamara() {
         clearInterval(this.intervalo);
         this.intervalo = null;
@@ -119,4 +156,23 @@ export class IdentificacionAcceso extends Component {
         this.state.camaraActiva = false;
     }
     
+    async cargarFaceApi() {
+        try {
+            await loadJS(`/upoferia/static/lib/face-api/face-api.js`);
+            const faceapi = window.faceapi;
+            await Promise.all([
+                faceapi.nets.tinyFaceDetector.loadFromUri(`/upoferia/static/lib/face-api/models`),
+                faceapi.nets.faceLandmark68Net.loadFromUri(`/upoferia/static/lib/face-api/models`),
+                faceapi.nets.faceRecognitionNet.loadFromUri(`/upoferia/static/lib/face-api/models`),
+            ]);
+            
+            const lista = await this.orm.call("upoferia.socios.consentimiento_biometrico", "obtener_descriptores", []);
+            this.matcher = lista.length ? new faceapi.FaceMatcher( lista.map((d) => new faceapi.LabeledFaceDescriptors(String(d.persona_id), [new Float32Array(d.descriptor)])),0.5) : null;
+            if (this.destruido) return;
+            this.state.facialListo = true;
+        } catch (error) {
+            console.error("Error al cargar face-api.js:", error);
+            this.state.error = "Error al cargar la librería de reconocimiento facial.";
+        }
+    }
 }

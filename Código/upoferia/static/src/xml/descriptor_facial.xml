@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="upoferia.DescriptorFacial">
+        <div>
+            <t t-if="!state.capturando">
+                <span t-if="tieneDatos" class="text-success">
+                    <i class="fa fa-check"/> Datos faciales registrados
+                </span>
+                <span t-else="" class="text-muted">Sin datos faciales</span>
+
+                <div t-if="!props.readonly" class="mt-2">
+                    <button type="button" class="btn btn-primary"
+                            t-att-disabled="!consentido or state.cargando"
+                            t-on-click="iniciarCaptura">
+                        <t t-if="state.cargando">Cargando…</t>
+                        <t t-elif="tieneDatos">Volver a registrar cara</t>
+                        <t t-else="">Registrar cara</t>
+                    </button>
+                    <div t-if="!consentido" class="text-warning small mt-1">
+                        Marca el consentimiento como aprobado para registrar la cara.
+                    </div>
+                </div>
+            </t>
+
+            <t t-else="">
+                <video t-ref="video" autoplay="autoplay" playsinline="playsinline" muted="muted"
+                       width="320" height="240" style="background:#000;"/>
+                <div class="mt-2">
+                    <button type="button" class="btn btn-success me-2" t-on-click="capturar">Capturar</button>
+                    <button type="button" class="btn btn-secondary" t-on-click="cancelar">Cancelar</button>
+                </div>
+            </t>
+
+            <div t-if="state.error" class="text-danger small mt-1" t-esc="state.error"/>
+        </div>
+    </t>
+</templates>

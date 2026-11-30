@@ -25,6 +25,17 @@ class Persona(models.Model):
     consentimiento_biometrico_ids = fields.One2many('upoferia.socios.consentimiento_biometrico', 'persona_id', string="Consentimientos biométricos")
     registro_accesos_ids = fields.One2many('upoferia.control_accesos.registro_accesos', 'persona_id', string='Registros de accesos')
     
+    bTieneRostro = fields.Boolean("Cara registrada", compute="_compute_tiene_rostro")
+
+    @api.depends('consentimiento_biometrico_ids.sEstado', 'consentimiento_biometrico_ids.sDatosBiometricos')
+    def _compute_tiene_rostro(self):
+        for persona in self:
+            persona.bTieneRostro = False
+            for consentimiento in persona.consentimiento_biometrico_ids:
+                if consentimiento.sEstado == 'aceptado' and consentimiento.sDatosBiometricos:
+                    persona.bTieneRostro = True
+                    break
+            
     @api.depends('sDni')
     def _compute_codigo_persona(self):
         for persona in self:

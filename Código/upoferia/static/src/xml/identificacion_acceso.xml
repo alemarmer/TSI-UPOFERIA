@@ -32,12 +32,16 @@
 
             <button t-on-click="encenderCamara" t-if="!state.camaraActiva" class="btn btn-primary mb-2">Encender cámara</button>
             <button t-on-click="apagarCamara" t-if="state.camaraActiva" class="btn btn-danger mb-2">Apagar cámara</button>
+            <p t-if="state.facialListo" class="text-success">Reconocimiento facial listo</p>
+            <p t-else="" class="text-muted">Cargando reconocimiento facial...</p>
 
             <select t-model="state.puntoId" class="form-select w-auto mb-2">
                 <option t-foreach="state.puntos" t-as="punto" t-key="punto.id" t-att-value="punto.id">
                     <t t-esc="punto.name"/>
                 </option>
             </select>
+            <p class="text-muted">Aforo: <t t-esc="state.iAforoActual"/> / <t t-esc="state.iAforoMaximo"/></p>
+
         </div>
     </t>
 </templates>

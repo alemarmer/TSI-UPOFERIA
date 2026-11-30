@@ -1,4 +1,5 @@
 from odoo import models, fields, api
+import json
 
 class ConsentimientoBiometrico(models.Model):
     _name = 'upoferia.socios.consentimiento_biometrico'
@@ -9,8 +10,14 @@ class ConsentimientoBiometrico(models.Model):
     sEstado = fields.Boolean("Aprobado", default=False)
     dFechaFirma = fields.Date("Fecha de firma", default=fields.Datetime.now)
     dFechaRenovacion = fields.Date("Fecha de renovación")
-    binDatosBiometricos = fields.Binary(string="Datos Biométricos") #Dejo binary de momento, pero se este campo variará de tipo según las necesidades de la libreria usada para el reconocimiento facial.
-    
+    sDatosBiometricos = fields.Text(string="Datos Biométricos") # Uso text pero lo que va a almacenar es un JSON
+    bTieneDatosBiometricos = fields.Boolean("Tiene datos biométricos", compute="_compute_tiene_datos_biometricos", store=False)
+
+    @api.depends('sDatosBiometricos')
+    def _compute_tiene_datos_biometricos(self):
+        for record in self:
+            record.bTieneDatosBiometricos = bool(record.sDatosBiometricos)
+
     @api.constrains('dFechaFirma')
     def _check_fecha_firma(self):
         if self.dFechaFirma and self.dFechaFirma < fields.Date.today():
@@ -20,3 +27,19 @@ class ConsentimientoBiometrico(models.Model):
     def _check_fecha_renovacion(self):
         if self.dFechaRenovacion and self.dFechaRenovacion < fields.Date.today():
             raise models.ValidationError('La fecha de renovación no puede ser anterior a la fecha actual.')
+        
+    @api.model
+    def obtener_descriptores(self):
+        resultado = []
+        consentimientos = self.search([('sEstado', '=', True), ('sDatosBiometricos', '!=', False)])
+        for c in consentimientos:
+            try:
+                descriptor = json.loads(c.sDatosBiometricos)
+            except ValueError:
+                continue
+            resultado.append({
+                'persona_id': c.persona_id.id,
+                'sNombre': c.persona_id.sNombre,
+                'descriptor': descriptor,
+            })
+        return resultado

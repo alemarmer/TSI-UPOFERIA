@@ -48,6 +48,8 @@ Long description of module's purpose
             'upoferia/static/src/js/components/identificacion_acceso.js',
             'upoferia/static/src/xml/identificacion_acceso.xml',
             'upoferia/static/src/scss/identificacion_acceso.scss',
+            'upoferia/static/src/js/fields/descriptor_facial.js',
+            'upoferia/static/src/xml/descriptor_facial.xml',
         ],
     },
     'application': True,

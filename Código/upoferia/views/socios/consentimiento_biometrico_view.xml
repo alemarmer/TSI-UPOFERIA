@@ -10,7 +10,7 @@
                 <field name="sEstado"/>
                 <field name="dFechaFirma"/>
                 <field name="dFechaRenovacion"/>
-                <field name="binDatosBiometricos"/>
+                <field name="bTieneDatosBiometricos"/>
             </list>
         </field>
     </record>
@@ -25,7 +25,10 @@
                     <group>
                         <field name="persona_id"/>
                         <field name="dFechaFirma"/>
-                        <field name="binDatosBiometricos"/>
+                        <field name="dFechaRenovacion"/>
+                        <field name="sEstado"/>
+                        <field name="sDatosBiometricos" widget="descriptor_facial"/>
+                        <field name="bTieneDatosBiometricos" readonly="1"/>
                     </group>
                 </sheet>
             </form>
@@ -54,7 +57,6 @@
             <field name="sEstado"/>
             <field name="dFechaFirma"/>
             <field name="dFechaRenovacion"/>
-            <field name="binDatosBiometricos"/>
             
             <templates>
                 <t t-name="card">

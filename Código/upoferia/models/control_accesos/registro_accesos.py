@@ -15,7 +15,7 @@ class RegistroAccesos(models.Model):
     persona_id = fields.Many2one('upoferia.socios.persona', string='Persona', ondelete='cascade')
     evento_puerta_id = fields.Many2one('upoferia.control_accesos.evento_puerta', string='Evento de puerta', required=True, ondelete='cascade')
     
-    def _error_con_incidencia(self, motivo, punto_acceso_id,persona_id):
+    def _error_con_incidencia(self, motivo, punto_acceso_id,persona_id,metodo):
             incidencia = self.env['upoferia.control_accesos.incidencia_puerta'].create({ 
                 'sMotivo': motivo
             })
@@ -24,7 +24,7 @@ class RegistroAccesos(models.Model):
                         'persona_id': persona_id,
                         'evento_puerta_id': incidencia.evento_puerta_id.id,
                         'dtFechaHora': fields.Datetime.now(),
-                        'sMetodoAcceso': 'qr',
+                        'sMetodoAcceso': metodo,
                         'sTipoMovimiento': False,
                         'bExitoso': False
                     })
@@ -33,19 +33,37 @@ class RegistroAccesos(models.Model):
                 'message': motivo
             }
             
+        
+    @api.model
+    def registrar_acceso_facial(self,persona_id, punto_acceso_id):
+        punto_acceso = self.env['upoferia.control_accesos.punto_acceso'].browse(punto_acceso_id)
+        if not punto_acceso.exists() or not punto_acceso.sNombreCaseta:
+            return {'ok': False, 'message': 'El punto de acceso no existe o no tiene caseta configurada.'}
+        persona = self.env['upoferia.socios.persona'].browse(persona_id)
+        if not persona.exists():
+            return self._error_con_incidencia('No se encontró ninguna persona con el código proporcionado.',punto_acceso_id,False,'facial')
+        if persona.sConsentimientoBiometrico.sEstado == False or persona.sConsentimientoBiometrico.sDatosBiometricos == "":
+            return self._error_con_incidencia('La persona no tiene consentimiento biométrico o no tiene datos biométricos.', punto_acceso_id, persona_id, 'facial')
+        return self._registrar_acceso(persona, punto_acceso, 'facial')
+        
     @api.model
     def registrar_acceso_qr(self, codigo, punto_acceso_id):
-        
+
         punto_acceso = self.env['upoferia.control_accesos.punto_acceso'].browse(punto_acceso_id)
         if not punto_acceso.exists() or not punto_acceso.sNombreCaseta:
             return {'ok': False, 'message': 'El punto de acceso no existe o no tiene caseta configurada.'}
         persona = self.env['upoferia.socios.persona'].search([('sCodigoPersona', '=', codigo)], limit=1)
         if not persona.exists():
-            return self._error_con_incidencia('No se encontró ninguna persona con el código proporcionado.',punto_acceso_id,False)
+            return self._error_con_incidencia('No se encontró ninguna persona con el código proporcionado.',punto_acceso_id,False,'qr')
+        
+        return self._registrar_acceso(persona, punto_acceso, 'qr')
+
+
+    def _registrar_acceso(self, persona, punto_acceso, metodo):
         
         if not self.env['upoferia.socios.invitacion_acceso'].search([('persona_id', '=', persona.id),('dtFechaValidez', '=', fields.Date.today())], limit=1).exists() and not self.env['upoferia.socios.socio'].search([('persona_id', '=', persona.id)], limit=1).exists() and not self.env['upoferia.socios.beneficiario'].search([('beneficiario_id', '=', persona.id)], limit=1).exists():
-            return self._error_con_incidencia('La persona no tiene acceso a la caseta.', punto_acceso_id, persona.id)
-        
+            return self._error_con_incidencia('La persona no tiene acceso a la caseta.', punto_acceso.id, persona.id, metodo)
+                
         sTipoMovimiento = 'salida' if self.env['upoferia.control_accesos.registro_accesos'].search([
             ('punto_acceso_id.sNombreCaseta', '=', punto_acceso.sNombreCaseta), 
             ('persona_id', '=', persona.id),
@@ -55,25 +73,25 @@ class RegistroAccesos(models.Model):
         aforo = self.env['upoferia.control_accesos.control_aforo'].search([
             ('evento_puerta_id.registro_accesos_ids.punto_acceso_id.sNombreCaseta', '=', punto_acceso.sNombreCaseta)], order='id desc', limit=1)
         if not aforo.exists():
-            return self._error_con_incidencia('No se pueden registrar accesos. No hay registros de aforo para esta caseta.', punto_acceso_id, persona.id)
+            return self._error_con_incidencia('No se pueden registrar accesos. No hay registros de aforo para esta caseta.', punto_acceso.id, persona.id, metodo)
         
         if aforo.iAforoActual >= aforo.iAforoMaximo and sTipoMovimiento == 'entrada':
-            return self._error_con_incidencia('No se puede registrar la entrada. El aforo máximo de la caseta ha sido alcanzado.', punto_acceso_id, persona.id)
+            return self._error_con_incidencia('No se puede registrar la entrada. El aforo máximo de la caseta ha sido alcanzado.', punto_acceso.id, persona.id, metodo)
 
         if aforo.iAforoActual <= 0 and sTipoMovimiento == 'salida':
-            return self._error_con_incidencia('No se puede registrar la salida. La caseta está vacía.', punto_acceso_id, persona.id)
+            return self._error_con_incidencia('No se puede registrar la salida. La caseta está vacía.', punto_acceso.id, persona.id, metodo)
         
         aforo = self.env['upoferia.control_accesos.control_aforo'].create({
-            'sAforoActual': aforo.iAforoActual + 1 if sTipoMovimiento == 'entrada' else aforo.iAforoActual - 1,
+            'iAforoActual': aforo.iAforoActual + 1 if sTipoMovimiento == 'entrada' else aforo.iAforoActual - 1,
             'iAforoMaximo': aforo.iAforoMaximo
             })
         
         self.create({
-            'punto_acceso_id': punto_acceso_id,
+            'punto_acceso_id': punto_acceso.id,
             'persona_id': persona.id,
             'evento_puerta_id': aforo.evento_puerta_id.id,
             'dtFechaHora': fields.Datetime.now(),
-            'sMetodoAcceso': 'qr',
+            'sMetodoAcceso': metodo,
             'sTipoMovimiento': sTipoMovimiento
         })
         
@@ -85,5 +103,4 @@ class RegistroAccesos(models.Model):
             'iAforoMaximo': aforo.iAforoMaximo,
             'message': f'Acceso registrado correctamente para {persona.sNombre}. Aforo actual: {aforo.iAforoActual}/{aforo.iAforoMaximo}.'
         } 
-    
     
