@@ -6,10 +6,10 @@
 
             <video t-ref="video" autoplay="autoplay" playsinline="playsinline" muted="muted" style="width:640px; height:480px; background:black;"/>
             <canvas t-ref="canvas" class="d-none"/>
-
-            <div t-if="state.error" class="text-danger">
-                <t t-esc="state.error"/>
-            </div>
+            <p t-if="state.iniciando" class="text-info">Iniciando cámara...</p>
+            <p t-if="!state.camaraActiva and !state.error" class="text-muted">La cámara no está activa.</p>
+            <p t-if="state.error" class="text-danger">Error: <t t-esc="state.error"/></p>
+            <p t-else="" class="text-muted"></p><!-- Esta vacio para que no cambie de posición el boton. -->
 
             <div t-if="state.resultado"
                  class="pop_up_exterior"
@@ -29,6 +29,9 @@
                     </t>
                 </div>
             </div>
+
+            <button t-on-click="encenderCamara" t-if="!state.camaraActiva" class="btn btn-primary mb-2">Encender cámara</button>
+            <button t-on-click="apagarCamara" t-if="state.camaraActiva" class="btn btn-danger mb-2">Apagar cámara</button>
 
             <select t-model="state.puntoId" class="form-select w-auto mb-2">
                 <option t-foreach="state.puntos" t-as="punto" t-key="punto.id" t-att-value="punto.id">

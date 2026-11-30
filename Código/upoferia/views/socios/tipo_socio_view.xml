@@ -6,8 +6,8 @@
         <field name="model">upoferia.socios.tipo_socio</field>
         <field name="arch" type="xml">
             <list string="Tipo de socio">
-                <field name="sNombre"/>
-                <field name="fMultiplicadorXp"/>
+                <field name="sName"/>
+                <field name="fMultiplicadorXP"/>
                 <field name="fCuota"/>
                 <field name="iNumBeneficiarios"/>
                 <field name="iNumInvitaciones"/>
@@ -24,8 +24,8 @@
             <form string="Tipo de socio">
                 <sheet>
                     <group>
-                        <field name="sNombre"/>
-                        <field name="fMultiplicadorXp"/>
+                        <field name="sName"/>
+                        <field name="fMultiplicadorXP"/>
                         <field name="fCuota"/>
                         <field name="iNumBeneficiarios"/>
                         <field name="iNumInvitaciones"/>

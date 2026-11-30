@@ -13,7 +13,7 @@
                 <field name="sCodigoPersona"/>
                 <field name="sDireccionCalle"/>
                 <field name="sDireccionCiudad"/>
-                <field name="sDireccionCP"/>
+                <field name="sDireccionCodigoPostal"/>
                 <field name="socio_id"/>
                 <field name="sParentesco"/>
                 <field name="binImagenQR" widget="binary" filename="sQrNombre"/>

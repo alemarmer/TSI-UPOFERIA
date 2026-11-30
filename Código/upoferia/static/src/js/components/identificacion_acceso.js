@@ -7,11 +7,12 @@ export class IdentificacionAcceso extends Component {
     static props = ["*"];
 
     setup() {
-        this.state = useState({ error: "", puntos: [], puntoId: "", resultado: null, procesando: false });
+        this.state = useState({ error: "", puntos: [], puntoId: "", resultado: null, procesando: false, camaraActiva: false, iniciando: false});
         this.videoRef = useRef("video");
         this.canvasRef = useRef("canvas");
         this.intervalo = null;
         this.ultimaLectura = 0;
+        
 
         this.orm = useService("orm");
 
@@ -22,26 +23,11 @@ export class IdentificacionAcceso extends Component {
         });
 
         onMounted(async () => {
-            try {
-                this.stream = await navigator.mediaDevices.getUserMedia({ video: true });
-                if (this.videoRef.el) {
-                    this.videoRef.el.srcObject = this.stream;
-                } else {
-                    this.stream.getTracks().forEach((track) => track.stop());
-                    return;
-                }
-                this.intervalo = setInterval(() => this.leerFrame(), 200);
-            } catch (error) {
-                console.error(error);
-                this.state.error = "Error al acceder a la cámara. Por favor, asegúrate de que tu cámara esté conectada y que hayas otorgado los permisos necesarios.";
-            }
+            await this.encenderCamara();
         });
 
         onWillUnmount(() => {
-            clearInterval(this.intervalo)
-            if (this.stream) {
-                this.stream.getTracks().forEach((track) => track.stop());
-            }
+            this.apagarCamara();
         });
     }
     leerFrame() {
@@ -94,4 +80,43 @@ export class IdentificacionAcceso extends Component {
     cerrarResultado() {
         this.state.resultado = null;
     }
+
+    async encenderCamara() {
+        if (this.stream || this.state.iniciando) {
+            return;
+        }
+        this.state.iniciando = true;
+        try {
+            this.stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            if (this.videoRef.el) {
+                this.videoRef.el.srcObject = this.stream;
+            } else {
+                this.stream.getTracks().forEach((track) => track.stop());
+                return;
+            }
+            this.intervalo = clearInterval(this.intervalo);
+            this.intervalo = setInterval(() => this.leerFrame(), 200);
+            this.state.camaraActiva = true;
+        } catch (error) {
+            console.error(error);
+            this.state.error = "Error al acceder a la cámara. Por favor, asegúrate de que tu cámara esté conectada y que hayas otorgado los permisos necesarios.";
+        }
+        finally {
+            this.state.iniciando = false;
+        }
+    }
+
+    apagarCamara() {
+        clearInterval(this.intervalo);
+        this.intervalo = null;
+        if (this.stream) {
+            this.stream.getTracks().forEach((track) => track.stop());
+            this.stream = null;
+        }
+        if (this.videoRef.el) {
+            this.videoRef.el.srcObject = null;
+        }
+        this.state.camaraActiva = false;
+    }
+    
 }

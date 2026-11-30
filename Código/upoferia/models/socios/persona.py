@@ -12,11 +12,11 @@ class Persona(models.Model):
     
     sDni = fields.Char(string="DNI", size=9, required=True)
     sNombre = fields.Char("Nombre")
-    sTelefono = fields.Char("Teléfono", size=9)
+    sTelefono = fields.Char("Teléfono", size=9, required=True)
     sCodigoPersona = fields.Char("Código Persona", compute='_compute_codigo_persona', store=True, readonly=True)
     sQrNombre = fields.Char("Nombre QR", readonly=True)
     binImagenQR = fields.Binary("Código QR", attachment=True, readonly=True, store=False, compute='_compute_qr_imagen')
-    sEmail = fields.Char("Correo")
+    sEmail = fields.Char("Correo", required=True)
     sDireccionCalle = fields.Char("Calle")
     sDireccionCiudad = fields.Char("Ciudad")
     sDireccionCodigoPostal = fields.Char("Código Postal")
