@@ -34,8 +34,14 @@
                             <field name="socio_id" options="{'no_quick_create': True}"/>
                         </group>
                         <field name="sParentesco"/>
-                        <field name="binImagenQR" widget="binary" filename="sQrNombre"/>
-                        <field name="sQrNombre" invisible="1"/>
+                        <group string="Reconocimiento facial">
+                            <field name="bTieneRostro" readonly="1" widget="boolean"/>
+                            <button name="action_registrar_cara" type="object" class="btn btn-primary" string="Registrar cara" invisible="not id"/>
+                        </group>
+                        <group string="Código QR">
+                            <field name="binImagenQR" widget="binary" filename="sQrNombre"/>
+                            <field name="sQrNombre" invisible="1"/>
+                        </group>
                     </group>
                 </sheet>
             </form>

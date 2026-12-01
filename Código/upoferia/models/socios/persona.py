@@ -25,14 +25,14 @@ class Persona(models.Model):
     consentimiento_biometrico_ids = fields.One2many('upoferia.socios.consentimiento_biometrico', 'persona_id', string="Consentimientos biométricos")
     registro_accesos_ids = fields.One2many('upoferia.control_accesos.registro_accesos', 'persona_id', string='Registros de accesos')
     
-    bTieneRostro = fields.Boolean("Cara registrada", compute="_compute_tiene_rostro")
+    bTieneRostro = fields.Boolean("Cara registrada", compute="_compute_tiene_rostro", store=False, readonly=True)
 
     @api.depends('consentimiento_biometrico_ids.sEstado', 'consentimiento_biometrico_ids.sDatosBiometricos')
     def _compute_tiene_rostro(self):
         for persona in self:
             persona.bTieneRostro = False
             for consentimiento in persona.consentimiento_biometrico_ids:
-                if consentimiento.sEstado == 'aceptado' and consentimiento.sDatosBiometricos:
+                if consentimiento.sEstado == 'aceptado' and consentimiento.sDatosBiometricos and consentimiento.fecha_renovacion >= fields.Date.today():
                     persona.bTieneRostro = True
                     break
             
@@ -83,3 +83,16 @@ class Persona(models.Model):
             raise models.ValidationError('El correo no es válido.')
             
     _sql_constraints = [('dni_unique', 'UNIQUE(sDni)', 'Ya existe un registro con este DNI.'),('codigo_persona_unique', 'UNIQUE(sCodigoPersona)', 'Ya existe un registro con este Código Persona.')]
+    
+    def action_registrar_cara(self):
+        self.ensure_one()
+        consentimiento = self.consentimiento_biometrico_ids[:1]
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Registrar cara',
+            'res_model': 'upoferia.socios.consentimiento_biometrico',
+            'view_mode': 'form',
+            'res_id': consentimiento.id if consentimiento else False,
+            'target': 'new',
+            'context': {'default_persona_id': self.id},
+        }

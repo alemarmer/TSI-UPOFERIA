@@ -9,3 +9,7 @@ class Socio(models.Model):
     invitaciones_ids = fields.One2many('upoferia.socios.invitacion_acceso', 'socio_id', string="Invitaciones")
     beneficiarios_ids = fields.One2many('upoferia.socios.beneficiario', 'socio_id', string="Beneficiarios")
     sClan = fields.Char("Clan del socio")
+    
+    def action_registrar_cara(self):
+        self.ensure_one()
+        return self.persona_id.action_registrar_cara()

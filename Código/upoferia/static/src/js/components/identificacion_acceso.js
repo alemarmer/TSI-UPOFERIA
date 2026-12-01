@@ -7,7 +7,7 @@ export class IdentificacionAcceso extends Component {
     static props = ["*"];
 
     setup() {
-        this.state = useState({ error: "", puntos: [], puntoId: "", resultado: null, procesando: false, camaraActiva: false, iniciando: false, facialListo: false});
+        this.state = useState({ error: "", puntos: [], puntoId: "", resultado: null, procesando: false, camaraActiva: false, iniciando: false, facialListo: false });
         this.videoRef = useRef("video");
         this.canvasRef = useRef("canvas");
         this.intervalo = null;
@@ -62,7 +62,7 @@ export class IdentificacionAcceso extends Component {
         } else if (this.state.facialListo && this.matcher && !this.detectando && ahora - this.ultimaDeteccion > 600) {
             // Si no hay código QR, miramos si hay una cara usando face-api.js y la comprobamos. Si la hay, procesamos la cara.
             this.reconocerCara(canvas);
-            
+
 
         } else {
             return;
@@ -82,10 +82,21 @@ export class IdentificacionAcceso extends Component {
                 .detectSingleFace(copia, new faceapi.TinyFaceDetectorOptions())
                 .withFaceLandmarks()
                 .withFaceDescriptor();
-            if (!deteccion || this.destruido) return;
-
+            if (!deteccion || this.destruido) {
+                this.desconocidas = 0;
+                return;
+            }
             const mejor = this.matcher.findBestMatch(deteccion.descriptor);
-            if (mejor.label === "unknown") return;
+            if (mejor.label === "unknown") {
+                this.desconocidas += 1;
+                if (this.desconocidas >= 3) { //si lo intenta alguien no reconocido no aparece nada, asi al poco de que lo intente in poco salta un no registrada
+                    this.desconocidas = 0;
+                    this.ultimaLectura = Date.now() - 3000; // pausa corta de 2 s
+                    this.state.resultado = { ok: false, message: "Cara no reconocida o no registrada. Usa tu código QR o regístrate." };
+                }
+                return;
+            }
+            this.desconocidas = 0;
 
             this.ultimaLectura = Date.now();
             await this.registrar("registrar_acceso_facial", Number(mejor.label));
@@ -159,7 +170,7 @@ export class IdentificacionAcceso extends Component {
         }
         this.state.camaraActiva = false;
     }
-    
+
     async cargarFaceApi() {
         try {
             await loadJS(`/upoferia/static/lib/face-api/face-api.js`);
@@ -169,9 +180,9 @@ export class IdentificacionAcceso extends Component {
                 faceapi.nets.faceLandmark68Net.loadFromUri(`/upoferia/static/lib/face-api/models`),
                 faceapi.nets.faceRecognitionNet.loadFromUri(`/upoferia/static/lib/face-api/models`),
             ]);
-            
+
             const lista = await this.orm.call("upoferia.socios.consentimiento_biometrico", "obtener_descriptores", []);
-            this.matcher = lista.length ? new faceapi.FaceMatcher( lista.map((d) => new faceapi.LabeledFaceDescriptors(String(d.persona_id), [new Float32Array(d.descriptor)])),0.5) : null;
+            this.matcher = lista.length ? new faceapi.FaceMatcher(lista.map((d) => new faceapi.LabeledFaceDescriptors(String(d.persona_id), [new Float32Array(d.descriptor)])), 0.5) : null;
             if (this.destruido) return;
             this.state.facialListo = true;
         } catch (error) {

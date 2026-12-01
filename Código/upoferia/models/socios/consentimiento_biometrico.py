@@ -9,10 +9,18 @@ class ConsentimientoBiometrico(models.Model):
     
     sEstado = fields.Boolean("Aprobado", default=False)
     dFechaFirma = fields.Date("Fecha de firma", default=fields.Datetime.now)
-    dFechaRenovacion = fields.Date("Fecha de renovación")
+    dFechaRenovacion = fields.Date("Fecha de renovación", compute="_compute_fecha_renovacion", store=True)
     sDatosBiometricos = fields.Text(string="Datos Biométricos") # Uso text pero lo que va a almacenar es un JSON
     bTieneDatosBiometricos = fields.Boolean("Tiene datos biométricos", compute="_compute_tiene_datos_biometricos", store=False)
 
+    @api.depends('dFechaFirma')
+    def _compute_fecha_renovacion(self):
+        for record in self:
+            if record.dFechaFirma:
+                record.dFechaRenovacion = fields.Date.add(record.dFechaFirma, years=1)
+            else:
+                record.dFechaRenovacion = False
+            
     @api.depends('sDatosBiometricos')
     def _compute_tiene_datos_biometricos(self):
         for record in self:

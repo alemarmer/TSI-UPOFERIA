@@ -20,9 +20,12 @@
                             <field name="sDireccionCiudad"/>
                             <field name="sDireccionCodigoPostal"/>
                         </group>
-                        <group string="Acceso y Seguridad">
+                        <group string="Reconocimiento facial">
                             <field name="bTieneRostro" readonly="1" widget="boolean"/>
-                            <field name="sDatosBiometricos" widget="descriptor_facial"/>
+                            <button name="action_registrar_cara" type="object" class="btn btn-primary" string="Registrar cara"/>
+                        </group>
+                        </group>
+                        <group string="Código QR">
                             <field name="binImagenQR" widget="binary" filename="sQrNombre"/>
                             <field name="sQrNombre" invisible="1"/>
                         </group>
