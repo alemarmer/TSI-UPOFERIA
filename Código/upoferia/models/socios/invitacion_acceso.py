@@ -27,3 +27,18 @@ class InvitacionAcceso(models.Model):
                 if vigentes >= socio.tipo_socio_id.iNumInvitaciones:
                     raise models.ValidationError( f"El socio ya tiene {vigentes} invitaciones vigentes, el máximo de su tipo es {socio.tipo_socio_id.iNumInvitaciones}.")
         return super().create(vals_list)
+    
+    def action_eliminar_caducadas(self):
+        caducadas = self.search([('dFechaValidez', '<', fields.Date.today())])
+        total = len(caducadas)
+        caducadas.unlink()
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'title': 'Invitaciones',
+                'message': f'Se han eliminado {total} invitaciones caducadas.',
+                'type': 'success',
+            },
+            'next': {'type': 'ir.actions.client', 'tag': 'reload'},
+        }

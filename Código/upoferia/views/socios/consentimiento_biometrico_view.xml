@@ -23,7 +23,7 @@
             <form string="Consentimiento biometrico">
             <header>
                     <button name="btn_revocar_consentimiento" type="object" string="Revocar consentimiento" invisible="not bEstado"/>
-                    <button name="btn_aprovar_consentimiento" type="object" string="Aprovar consentimiento" invisible="bEstado"/>
+                    <button name="btn_aprobar_consentimiento" type="object" string="Aprobar consentimiento" invisible="bEstado"/>
                 </header>
                 <sheet>
                     <group>

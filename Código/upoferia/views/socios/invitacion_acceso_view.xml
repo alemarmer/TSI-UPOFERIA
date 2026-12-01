@@ -6,6 +6,9 @@
         <field name="model">upoferia.socios.invitacion_acceso</field>
         <field name="arch" type="xml">
             <list string="Invitación de acceso">
+                <header>
+                    <button name="action_eliminar_caducadas" type="object" string="Eliminar caducadas" display="always"/>
+                </header>
                 <field name="socio_id"/>
                 <field name="persona_id"/>
                 <field name="dFechaValidez"/>
