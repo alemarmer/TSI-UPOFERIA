@@ -28,6 +28,9 @@
         <field name="model">upoferia.socios.socio</field>
         <field name="arch" type="xml">
             <form string="Socio">
+                <header>
+                    <button name="btn_crear_invitacion" type="object" class="btn-primary" string="Crear invitación para hoy" invisible="not id"/>
+                </header>
                 <sheet>
                     <group>
                         <field name="persona_id" options="{'no_quick_create': True}"/>

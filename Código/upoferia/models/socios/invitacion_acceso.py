@@ -13,3 +13,17 @@ class InvitacionAcceso(models.Model):
     def _check_fecha_validez(self):
         if self.dFechaValidez and self.dFechaValidez < fields.Date.today():
             raise models.ValidationError('La fecha de validez no puede ser anterior a la fecha actual.')
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            socio = self.env['upoferia.socios.socio'].search(
+                [('persona_id', '=', vals.get('socio_id'))], limit=1)
+            if socio:
+                vigentes = len(self.search([
+                    ('socio_id', '=', vals['socio_id']),
+                    ('dFechaValidez', '>=', fields.Date.today()),
+                ]))
+                if vigentes >= socio.tipo_socio_id.iNumInvitaciones:
+                    raise models.ValidationError( f"El socio ya tiene {vigentes} invitaciones vigentes, el máximo de su tipo es {socio.tipo_socio_id.iNumInvitaciones}.")
+        return super().create(vals_list)

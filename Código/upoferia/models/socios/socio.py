@@ -13,3 +13,17 @@ class Socio(models.Model):
     def action_registrar_cara(self):
         self.ensure_one()
         return self.persona_id.action_registrar_cara()
+    
+    def btn_crear_invitacion(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Nueva invitación',
+            'res_model': 'upoferia.socios.invitacion_acceso',
+            'view_mode': 'form',
+            'target': 'new',
+            'context': {
+                'default_socio_id': self.persona_id.id,
+                'default_dFechaValidez': fields.Date.to_string(fields.Date.today()),
+            },
+        }
