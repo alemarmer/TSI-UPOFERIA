@@ -27,12 +27,12 @@ class Persona(models.Model):
     
     bTieneRostro = fields.Boolean("Cara registrada", compute="_compute_tiene_rostro", store=False, readonly=True)
 
-    @api.depends('consentimiento_biometrico_ids.sEstado', 'consentimiento_biometrico_ids.sDatosBiometricos')
+    @api.depends('consentimiento_biometrico_ids.bEstado', 'consentimiento_biometrico_ids.sDatosBiometricos')
     def _compute_tiene_rostro(self):
         for persona in self:
             persona.bTieneRostro = False
             for consentimiento in persona.consentimiento_biometrico_ids:
-                if consentimiento.sEstado == 'aceptado' and consentimiento.sDatosBiometricos and consentimiento.fecha_renovacion >= fields.Date.today():
+                if consentimiento.bEstado == True and consentimiento.sDatosBiometricos and consentimiento.dFechaRenovacion >= fields.Date.today():
                     persona.bTieneRostro = True
                     break
             

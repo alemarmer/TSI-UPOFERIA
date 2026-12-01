@@ -7,7 +7,7 @@ class ConsentimientoBiometrico(models.Model):
 
     persona_id = fields.Many2one('upoferia.socios.persona', string='Socio', required=True, ondelete='cascade')
     
-    sEstado = fields.Boolean("Aprobado", default=False)
+    bEstado = fields.Boolean("Aprobado", default=False)
     dFechaFirma = fields.Date("Fecha de firma", default=fields.Datetime.now)
     dFechaRenovacion = fields.Date("Fecha de renovación", compute="_compute_fecha_renovacion", store=True)
     sDatosBiometricos = fields.Text(string="Datos Biométricos") # Uso text pero lo que va a almacenar es un JSON
@@ -39,7 +39,7 @@ class ConsentimientoBiometrico(models.Model):
     @api.model
     def obtener_descriptores(self):
         resultado = []
-        consentimientos = self.search([('sEstado', '=', True), ('sDatosBiometricos', '!=', False)])
+        consentimientos = self.search([('bEstado', '=', True), ('sDatosBiometricos', '!=', False)])
         for c in consentimientos:
             try:
                 descriptor = json.loads(c.sDatosBiometricos)

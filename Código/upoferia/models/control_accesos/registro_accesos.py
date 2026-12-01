@@ -44,7 +44,7 @@ class RegistroAccesos(models.Model):
             return self._error_con_incidencia('No se encontró la persona identificada.',punto_acceso_id,False,'facial')
         tiene_rostro = False
         for consentimiento in persona.consentimiento_biometrico_ids:
-            if consentimiento.sEstado and consentimiento.sDatosBiometricos:
+            if consentimiento.bEstado and consentimiento.sDatosBiometricos:
                 tiene_rostro = True
                 break
         if not tiene_rostro:

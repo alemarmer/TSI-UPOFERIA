@@ -7,7 +7,7 @@
         <field name="arch" type="xml">
             <list string="Consentimiento biometrico">
                 <field name="persona_id"/>
-                <field name="sEstado"/>
+                <field name="bEstado"/>
                 <field name="dFechaFirma"/>
                 <field name="dFechaRenovacion"/>
                 <field name="bTieneDatosBiometricos"/>
@@ -26,7 +26,7 @@
                         <field name="persona_id"/>
                         <field name="dFechaFirma"/>
                         <field name="dFechaRenovacion"/>
-                        <field name="sEstado"/>
+                        <field name="bEstado"/>
                         <field name="sDatosBiometricos" widget="descriptor_facial"/>
                         <field name="bTieneDatosBiometricos" readonly="1"/>
                     </group>
@@ -40,7 +40,7 @@
         <field name="name">upoferia.socios.consentimiento_biometrico.calendar</field>
         <field name="model">upoferia.socios.consentimiento_biometrico</field>
         <field name="arch" type="xml">
-            <calendar string="Consentimiento biometrico" date_start="dFechaFirma" color="sEstado">
+            <calendar string="Consentimiento biometrico" date_start="dFechaFirma" color="bEstado">
                 <field name="persona_id"/>
                 <field name="dFechaRenovacion"/>
             </calendar>
@@ -52,9 +52,9 @@
     <field name="name">upoferia.socios.consentimiento_biometrico.kanban</field>
     <field name="model">upoferia.socios.consentimiento_biometrico</field>
     <field name="arch" type="xml">
-        <kanban string="Consentimientos Biométricos" default_group_by="sEstado" class="o_kanban_small_column">
+        <kanban string="Consentimientos Biométricos" default_group_by="bEstado" class="o_kanban_small_column">
             <field name="persona_id"/>
-            <field name="sEstado"/>
+            <field name="bEstado"/>
             <field name="dFechaFirma"/>
             <field name="dFechaRenovacion"/>
             
@@ -72,7 +72,7 @@
                                 <span>Renovación: </span><field name="dFechaRenovacion"/>
                             </div>
                             <div class="mt-2">
-                                <field name="sEstado" widget="badge"/>
+                                <field name="bEstado" widget="badge"/>
                             </div>
                         </div>
                     </div>

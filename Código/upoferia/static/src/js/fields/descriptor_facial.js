@@ -52,7 +52,7 @@ export class DescriptorFacial extends Component {
     }
 
     get consentido() {
-        return Boolean(this.props.record.data.sEstado);
+        return Boolean(this.props.record.data.bEstado);
     }
 
     async iniciarCaptura() {
