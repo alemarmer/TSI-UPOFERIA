@@ -21,6 +21,10 @@
         <field name="model">upoferia.socios.consentimiento_biometrico</field>
         <field name="arch" type="xml">
             <form string="Consentimiento biometrico">
+            <header>
+                    <button name="btn_revocar_consentimiento" type="object" string="Revocar consentimiento" invisible="not bEstado"/>
+                    <button name="btn_aprovar_consentimiento" type="object" string="Aprovar consentimiento" invisible="bEstado"/>
+                </header>
                 <sheet>
                     <group>
                         <field name="persona_id"/>

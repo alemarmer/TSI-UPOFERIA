@@ -47,3 +47,9 @@ class ConsentimientoBiometrico(models.Model):
                 'descriptor': descriptor,
             })
         return resultado
+    
+    def btn_revocar_consentimiento(self):
+            self.write({'bEstado': False}, {'sDatosBiometricos': False}, {'dFechaFirma': fields.Date.today()}, {'dFechaRenovacion': False})
+    
+    def btn_aprovar_consentimiento(self):
+        self.write({'bEstado': True}, {'sDatosBiometricos': False}, {'dFechaFirma': fields.Date.today()}, {'dFechaRenovacion': False})
