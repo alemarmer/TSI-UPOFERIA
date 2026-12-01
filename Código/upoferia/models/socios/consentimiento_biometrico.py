@@ -39,7 +39,7 @@ class ConsentimientoBiometrico(models.Model):
     @api.model
     def obtener_descriptores(self):
         resultado = []
-        consentimientos = self.search([('bEstado', '=', True), ('sDatosBiometricos', '!=', False)])
+        consentimientos = self.search([('bEstado', '=', True), ('sDatosBiometricos', '!=', False), ('dFechaRenovacion', '>=', fields.Date.today())])
         for c in consentimientos:
             try:
                 descriptor = json.loads(c.sDatosBiometricos)
