@@ -20,7 +20,7 @@ export class IdentificacionAcceso extends Component {
         this.orm = useService("orm");
 
         onWillStart(async () => {
-            await loadJS("/upoferia/static/lib/jsQR/jsQR.js");
+            await loadJS("/upoferia/static/lib/jsqr/jsQR.js");
             this.cargarFaceApi(); // No uso await porque es un metodo pesado y no quiero bloquear la carga de la pagina
             this.state.puntos = await this.orm.searchRead("upoferia.control_accesos.punto_acceso", [["sTipoDispositivo", "=", "camara"]], ["sNombre"]);
             if (this.state.puntos.length) this.state.puntoId = this.state.puntos[0].id;
@@ -68,14 +68,18 @@ export class IdentificacionAcceso extends Component {
             return;
         }
     }
-    
+
     async reconocerCara(canvas) {
         this.detectando = true;
         this.ultimaDeteccion = Date.now();
         try {
+            const copia = document.createElement("canvas"); // Se guarda una copia por se se sobreescribe a mitad
+            copia.width = canvas.width;
+            copia.height = canvas.height;
+            copia.getContext("2d").drawImage(canvas, 0, 0);
             const faceapi = window.faceapi;
             const deteccion = await faceapi
-                .detectSingleFace(canvas, new faceapi.TinyFaceDetectorOptions())
+                .detectSingleFace(copia, new faceapi.TinyFaceDetectorOptions())
                 .withFaceLandmarks()
                 .withFaceDescriptor();
             if (!deteccion || this.destruido) return;

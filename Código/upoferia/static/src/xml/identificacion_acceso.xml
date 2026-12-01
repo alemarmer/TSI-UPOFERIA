@@ -20,9 +20,6 @@
                     <t t-if="state.resultado.ok">
                         <h1 class="mt-3 mb-1"><t t-esc="state.resultado.sTipoMovimiento"/></h1>
                         <h3 class="mb-3"><t t-esc="state.resultado.sNombre"/></h3>
-                        <p class="fs-4 mb-0">
-                            Aforo: <t t-esc="state.resultado.iAforoActual"/> / <t t-esc="state.resultado.iAforoMaximo"/>
-                        </p>
                     </t>
                     <t t-else="">
                         <h3 class="mt-3 mb-0 text-danger"><t t-esc="state.resultado.message"/></h3>
@@ -37,7 +34,7 @@
 
             <select t-model="state.puntoId" class="form-select w-auto mb-2">
                 <option t-foreach="state.puntos" t-as="punto" t-key="punto.id" t-att-value="punto.id">
-                    <t t-esc="punto.name"/>
+                    <t t-esc="punto.sNombre"/>
                 </option>
             </select>
             <p class="text-muted">Aforo: <t t-esc="state.iAforoActual"/> / <t t-esc="state.iAforoMaximo"/></p>

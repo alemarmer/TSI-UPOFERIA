@@ -41,8 +41,13 @@ class RegistroAccesos(models.Model):
             return {'ok': False, 'message': 'El punto de acceso no existe o no tiene caseta configurada.'}
         persona = self.env['upoferia.socios.persona'].browse(persona_id)
         if not persona.exists():
-            return self._error_con_incidencia('No se encontró ninguna persona con el código proporcionado.',punto_acceso_id,False,'facial')
-        if persona.sConsentimientoBiometrico.sEstado == False or persona.sConsentimientoBiometrico.sDatosBiometricos == "":
+            return self._error_con_incidencia('No se encontró la persona identificada.',punto_acceso_id,False,'facial')
+        tiene_rostro = False
+        for consentimiento in persona.consentimiento_biometrico_ids:
+            if consentimiento.sEstado and consentimiento.sDatosBiometricos:
+                tiene_rostro = True
+                break
+        if not tiene_rostro:
             return self._error_con_incidencia('La persona no tiene consentimiento biométrico o no tiene datos biométricos.', punto_acceso_id, persona_id, 'facial')
         return self._registrar_acceso(persona, punto_acceso, 'facial')
         
@@ -61,7 +66,7 @@ class RegistroAccesos(models.Model):
 
     def _registrar_acceso(self, persona, punto_acceso, metodo):
         
-        if not self.env['upoferia.socios.invitacion_acceso'].search([('persona_id', '=', persona.id),('dtFechaValidez', '=', fields.Date.today())], limit=1).exists() and not self.env['upoferia.socios.socio'].search([('persona_id', '=', persona.id)], limit=1).exists() and not self.env['upoferia.socios.beneficiario'].search([('beneficiario_id', '=', persona.id)], limit=1).exists():
+        if not self.env['upoferia.socios.invitacion_acceso'].search([('persona_id', '=', persona.id),('dFechaValidez', '=', fields.Date.today())], limit=1).exists() and not self.env['upoferia.socios.socio'].search([('persona_id', '=', persona.id)], limit=1).exists() and not self.env['upoferia.socios.beneficiario'].search([('beneficiario_id', '=', persona.id)], limit=1).exists():
             return self._error_con_incidencia('La persona no tiene acceso a la caseta.', punto_acceso.id, persona.id, metodo)
                 
         sTipoMovimiento = 'salida' if self.env['upoferia.control_accesos.registro_accesos'].search([
