@@ -1,0 +1,9 @@
+id,sDni,sNombre,sTelefono,sEmail,sDireccionCalle,sDireccionCiudad,sDireccionCodigoPostal
+persona_1,12345678Z,Lucía Fernández Ruiz,600111222,lucia.fernandez@gmail.com,Calle Sierpes 12,Sevilla,41004
+persona_2,23456789D,Carlos Moreno Gil,600222333,carlos.moreno@hotmail.com,Avenida de la Constitución 5,Sevilla,41001
+persona_3,34567890V,Marta Jiménez Soto,600333444,marta.jimenez@gmail.com,Calle Betis 20,Sevilla,41010
+persona_4,45678901G,Pablo Ortega Díaz,600444555,pablo.ortega@outlook.es,Calle Feria 8,Dos Hermanas,41700
+persona_5,56789012B,Nuria Moreno Ruiz,600555666,nuria.moreno@gmail.com,Avenida de la Constitución 5,Sevilla,41001
+persona_6,67890123B,Hugo Fernández Ruiz,600666777,hugo.fernandez@gmail.com,Calle Sierpes 12,Sevilla,41004
+persona_7,78901234X,Elena Navarro Pérez,600777888,elena.navarro@hotmail.com,Calle Asunción 33,Sevilla,41011
+persona_8,89012345E,Sergio Vidal Martín,600888999,sergio.vidal@gmail.com,Calle Luis Montoto 1,Sevilla,41018

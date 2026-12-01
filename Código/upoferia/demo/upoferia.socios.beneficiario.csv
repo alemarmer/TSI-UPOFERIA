@@ -1,0 +1,3 @@
+id,beneficiario_id/id,socio_id/id,sParentesco
+beneficiario_1,persona_6,socio_1,hijo
+beneficiario_2,persona_5,socio_2,hermana
