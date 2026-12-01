@@ -16,6 +16,7 @@ export class IdentificacionAcceso extends Component {
         this.matcher = null;
         this.detectando = false;
         this.ultimaDeteccion = 0;
+        this.desconocidas = 0;
 
         this.orm = useService("orm");
 
