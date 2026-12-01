@@ -31,10 +31,6 @@ class ConsentimientoBiometrico(models.Model):
         if self.dFechaFirma and self.dFechaFirma < fields.Date.today():
             raise models.ValidationError('La fecha de firma no puede ser anterior a la fecha actual.')
 
-    @api.constrains('dFechaRenovacion')
-    def _check_fecha_renovacion(self):
-        if self.dFechaRenovacion and self.dFechaRenovacion < fields.Date.today():
-            raise models.ValidationError('La fecha de renovación no puede ser anterior a la fecha actual.')
         
     @api.model
     def obtener_descriptores(self):

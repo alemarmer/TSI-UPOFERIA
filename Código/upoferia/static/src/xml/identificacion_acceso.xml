@@ -37,8 +37,6 @@
                     <t t-esc="punto.sNombre"/>
                 </option>
             </select>
-            <p class="text-muted">Aforo: <t t-esc="state.iAforoActual"/> / <t t-esc="state.iAforoMaximo"/></p>
-
         </div>
     </t>
 </templates>
