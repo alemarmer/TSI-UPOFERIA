@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="upoferia_registro_acceso_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h1 style="color: #1a237e; border-bottom: 3px solid #1a237e; padding-bottom: 6px;">REGISTRO DE ACCESO</h1>
+                        <h3 style="font-size: 12px; color: #999999; padding-bottom: 5px;">Registro nº <span t-esc="o.id"/> · Evento de puerta nº <span t-esc="o.evento_puerta_id.iEventoPuertaId"/></h3>
+                        <div class="col-9" style="border-left: 5px solid #1a237e; padding-left: 15px; margin-bottom: 20px;">
+                            <h2 style="font-size: 22px; color: #1a237e; border-bottom: 1px solid #cccccc;"> <span t-esc="o.persona_id.sNombre or 'Persona no identificada'"/></h2>
+                            <p><strong>DNI: </strong><span t-esc="o.persona_id.sDni or 'No identificado'"/></p>
+                            <p><strong>Resultado: </strong>
+                                <span t-att-style="'color: green;' if o.bExitoso else 'color: red;'" t-esc="'Correcto' if o.bExitoso else 'Fallido'"/>
+                            </p>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 20px; margin-bottom: 15px; border: 1px solid #dee2e6; border-radius: 4px;">
+                            <h3 style="border-bottom: 3px solid blue;">DATOS DEL ACCESO</h3>
+                            <p><strong>Fecha y hora: </strong><span t-field="o.dtFechaHora"/></p>
+                            <p><strong>Método de acceso: </strong><span t-field="o.sMetodoAcceso"/></p>
+                            <p><strong>Tipo de movimiento: </strong><span t-field="o.sTipoMovimiento"/></p>
+                        </div>
+                        <div style="background: #e3f2fd; padding: 20px; border: 1px solid #bbdefb; border-radius: 4px;">
+                            <h3 style="border-bottom: 3px solid orange;">PUNTO DE ACCESO</h3>
+                            <p><strong>Nombre: </strong><span t-field="o.punto_acceso_id.sNombre"/></p>
+                            <p><strong>Caseta: </strong><span t-field="o.punto_acceso_id.sNombreCaseta"/></p>
+                            <p><strong>Tipo de dispositivo: </strong><span t-field="o.punto_acceso_id.sTipoDispositivo"/></p>
+                            <p><strong>IP del dispositivo: </strong><span t-field="o.punto_acceso_id.sIpDispositivo"/></p>
+                        </div>
+
+                        <div style="page-break-before: always;">
+
+                            <h3 style="border-bottom: 3px solid green;">
+                                REGISTROS DEL EVENTO DE PUERTA
+                                <span class="badge bg-success" t-esc="len(o.evento_puerta_id.registro_accesos_ids)"/>
+                            </h3>
+                            <div t-if="o.evento_puerta_id.registro_accesos_ids" class="row" style="margin-top: 10px;">
+                                <table class="table">
+                                    <thead style="background-color: #eef1f6;">
+                                        <tr>
+                                            <th>Nº</th>
+                                            <th>Fecha y hora</th>
+                                            <th>Persona</th>
+                                            <th>Método</th>
+                                            <th>Resultado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="o.evento_puerta_id.registro_accesos_ids" t-as="r">
+                                            <tr>
+                                                <td><span t-esc="r.id"/></td>
+                                                <td><span t-field="r.dtFechaHora"/></td>
+                                                <td><span t-esc="r.persona_id.sNombre or '-'"/></td>
+                                                <td><span t-field="r.sMetodoAcceso"/></td>
+                                                <td t-att-style="'color: green;' if r.bExitoso else 'color: red;'">
+                                                    <span t-esc="'Correcto' if r.bExitoso else 'Fallido'"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <h3 style="border-bottom: 3px solid red; margin-top: 30px;">
+                                INCIDENCIAS
+                                <span class="badge bg-danger" t-esc="len(o.evento_puerta_id.incidencia_ids)"/>
+                            </h3>
+                            <div t-if="o.evento_puerta_id.incidencia_ids" class="row" style="margin-top: 10px;">
+                                <table class="table">
+                                    <thead style="background-color: #eef1f6;">
+                                        <tr>
+                                            <th>Nº</th>
+                                            <th>Motivo</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="o.evento_puerta_id.incidencia_ids" t-as="i">
+                                            <tr>
+                                                <td><span t-esc="i.id"/></td>
+                                                <td><span t-field="i.sMotivo"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p t-if="not o.evento_puerta_id.incidencia_ids">Sin incidencias.</p>
+
+                            <h3 style="border-bottom: 3px solid orange; margin-top: 30px;">
+                                CONTROL DE AFORO
+                                <span class="badge bg-warning" t-esc="len(o.evento_puerta_id.aforo_ids)"/>
+                            </h3>
+                            <div t-if="o.evento_puerta_id.aforo_ids" class="row" style="margin-top: 10px;">
+                                <table class="table">
+                                    <thead style="background-color: #eef1f6;">
+                                        <tr>
+                                            <th>Nº</th>
+                                            <th>Aforo actual</th>
+                                            <th>Aforo máximo</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="o.evento_puerta_id.aforo_ids" t-as="a">
+                                            <tr>
+                                                <td><span t-esc="a.id"/></td>
+                                                <td><span t-field="a.iAforoActual"/></td>
+                                                <td><span t-field="a.iAforoMaximo"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p t-if="not o.evento_puerta_id.aforo_ids">Sin control de aforo.</p>
+
+                            <h3 style="border-bottom: 3px solid blue; margin-top: 30px;">
+                                FICHAJES
+                                <span class="badge bg-primary" t-esc="len(o.evento_puerta_id.fichaje_ids)"/>
+                            </h3>
+                            <div t-if="o.evento_puerta_id.fichaje_ids" class="row" style="margin-top: 10px;">
+                                <table class="table">
+                                    <thead style="background-color: #eef1f6;">
+                                        <tr>
+                                            <th>Nº</th>
+                                            <th>Fecha del turno</th>
+                                            <th>Referencia de nómina</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="o.evento_puerta_id.fichaje_ids" t-as="f">
+                                            <tr>
+                                                <td><span t-esc="f.id"/></td>
+                                                <td><span t-field="f.dFechaTurno"/></td>
+                                                <td><span t-field="f.sReferenciaNomina"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p t-if="not o.evento_puerta_id.fichaje_ids">Sin fichajes.</p>
+                        </div>
+
+                        <div style="page-break-before: always;" class="text-center">
+                            <h3 style="font-size: 18px; color: #333333; border-bottom: 3px solid violet;"> <strong>RESUMEN</strong> </h3>
+                            <h2 style="color: #1a237e; font-size: 34px;"><strong><span t-esc="len(o.evento_puerta_id.registro_accesos_ids)"/></strong></h2>
+                            <p>REGISTROS EN EL EVENTO</p>
+                            <h2 style="color: #1a237e; font-size: 34px;"><strong><span t-esc="len(o.evento_puerta_id.incidencia_ids)"/></strong></h2>
+                            <p>INCIDENCIAS</p>
+                            <h2 style="color: #1a237e; font-size: 34px;"><strong><span t-esc="len(o.evento_puerta_id.aforo_ids)"/></strong></h2>
+                            <p>CONTROLES DE AFORO</p>
+                            <h2 style="color: #1a237e; font-size: 34px;"><strong><span t-esc="len(o.evento_puerta_id.fichaje_ids)"/></strong></h2>
+                            <p>FICHAJES</p>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

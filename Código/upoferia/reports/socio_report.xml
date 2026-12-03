@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="upoferia_socio_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h1 style="color: #1a237e; border-bottom: 3px solid #1a237e; padding-bottom: 6px;">FICHA DE SOCIO</h1>
+                            <h3 style="font-size: 12px; color: #999999; padding-bottom: 5px;"> <span t-field="o.sCodigoPersona"/></h3>
+                            <div class="col-9" style="border-left: 5px solid #1a237e; padding-left: 15px; margin-bottom: 20px;">
+                                <h2 style="font-size: 22px; color: #1a237e; border-bottom: 1px solid #cccccc;"> <span t-field="o.sNombre"/></h2>
+                                <p><strong>DNI: </strong><span t-field="o.sDni"/></p>
+                                <p><strong>Tipo de socio: </strong><span t-field="o.tipo_socio_id.sName"/></p>
+                                <p><strong>Clan: </strong><span t-field="o.sClan"/></p>
+                            </div>
+                        <div style="background: #f8f9fa; padding: 20px; margin-bottom: 15px; border: 1px solid #dee2e6; border-radius: 4px;">
+                            <h3 style="border-bottom: 3px solid blue;">DATOS PERSONALES</h3>
+                            <p><strong>Teléfono: </strong><span t-field="o.sTelefono"/></p>
+                            <p><strong>Email: </strong><span t-field="o.sEmail"/></p>
+                            <p><strong>Dirección: </strong><span t-field="o.sDireccionCalle"/></p>
+                            <p><strong>Ciudad: </strong><span t-field="o.sDireccionCiudad"/></p>
+                            <p><strong>Código Postal: </strong><span t-field="o.sDireccionCodigoPostal"/></p>
+                        </div>
+                        <div style="background: #e3f2fd; padding: 20px; border: 1px solid #bbdefb; border-radius: 4px;">
+                            <h3 style="border-bottom: 3px solid orange;">CONDICIONES DEL TIPO DE SOCIO</h3>
+                            <t t-if="o.tipo_socio_id">
+                                <p><strong>Cuota: </strong>
+                                    <span t-esc="'%.2f' % o.tipo_socio_id.fCuota"/> €</p>
+                                <p><strong>Beneficiarios permitidos: </strong>
+                                    <span t-field="o.tipo_socio_id.iNumBeneficiarios"/></p>
+                                <p><strong>Invitaciones permitidas: </strong>
+                                    <span t-field="o.tipo_socio_id.iNumInvitaciones"/></p>
+                                <p><strong>Límite de crédito: </strong>
+                                    <span t-esc="'%.2f' % o.tipo_socio_id.fLimiteCredito"/> €</p>
+                                <p><strong>Multiplicador XP: </strong>
+                                    <span t-field="o.tipo_socio_id.fMultiplicadorXP"/></p>
+                            </t>
+                            <p t-if="not o.tipo_socio_id">Sin tipo de socio asignado.</p>
+                        </div>
+                        <div style="page-break-before: always;">
+
+                            <h3 style="border-bottom: 3px solid green;">
+                                BENEFICIARIOS
+                                <span class="badge bg-success" t-esc="len(o.beneficiarios_ids)"/>
+                            </h3>
+                            <div t-if="o.beneficiarios_ids" class="row" style="margin-top: 10px;">
+                                <table class="table">
+                                    <thead style="background-color: #eef1f6;">
+                                        <tr>
+                                            <th>Nombre</th>
+                                            <th>DNI</th>
+                                            <th>Parentesco</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="o.beneficiarios_ids" t-as="b">
+                                            <tr>
+                                                <td><span t-field="b.beneficiario_id.sNombre"/></td>
+                                                <td><span t-field="b.beneficiario_id.sDni"/></td>
+                                                <td><span t-field="b.sParentesco"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p t-if="not o.beneficiarios_ids">Sin beneficiarios.</p>
+
+                            <h3 style="border-bottom: 3px solid orange; margin-top: 30px;">
+                                INVITACIONES EMITIDAS
+                                <span class="badge bg-warning" t-esc="len(o.invitaciones_ids)"/>
+                            </h3>
+                            <div t-if="o.invitaciones_ids" class="row" style="margin-top: 10px;">
+                                <table class="table">
+                                    <thead style="background-color: #eef1f6;">
+                                        <tr>
+                                            <th>Invitado</th>
+                                            <th>DNI</th>
+                                            <th>Válida hasta</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="o.invitaciones_ids" t-as="inv">
+                                            <tr>
+                                                <td><span t-field="inv.persona_id.sNombre"/></td>
+                                                <td><span t-field="inv.persona_id.sDni"/></td>
+                                                <td><span t-field="inv.dFechaValidez"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p t-if="not o.invitaciones_ids">Sin invitaciones emitidas.</p>
+
+                            <h3 style="border-bottom: 3px solid blue; margin-top: 30px;">
+                                CONSENTIMIENTO BIOMÉTRICO
+                                <span class="badge bg-primary" t-esc="len(o.consentimiento_biometrico_ids)"/>
+                            </h3>
+                            <div t-if="o.consentimiento_biometrico_ids" class="row" style="margin-top: 10px;">
+                                <table class="table">
+                                    <thead style="background-color: #eef1f6;">
+                                        <tr>
+                                            <th>Estado</th>
+                                            <th>Fecha de firma</th>
+                                            <th>Renovación</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="o.consentimiento_biometrico_ids" t-as="c">
+                                            <tr>
+                                                <td t-att-style="'color: green;' if c.bEstado else 'color: red;'">
+                                                    <span t-esc="'Aprobado' if c.bEstado else 'Revocado'"/>
+                                                </td>
+                                                <td><span t-field="c.dFechaFirma"/></td>
+                                                <td><span t-field="c.dFechaRenovacion"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p t-if="not o.consentimiento_biometrico_ids">Sin consentimientos registrados.</p>
+                        </div>
+                        <div style="page-break-before: always;" class="text-center">
+                            <h3 style="font-size: 18px; color: #333333; border-bottom: 3px solid violet;"> <strong>RESUMEN EJECUTIVO</strong> </h3>
+                            <h2 style="color: #1a237e; font-size: 34px;"><strong><span t-esc="len(o.beneficiarios_ids)"/></strong></h2>
+                            <p>BENEFICIARIOS</p>
+                            <h2 style="color: #1a237e; font-size: 34px;"><strong><span t-esc="len(o.invitaciones_ids)"/></strong></h2>
+                            <p>INVITACIONES EMITIDAS</p>
+                            <h2 style="color: #1a237e; font-size: 34px;"><strong><span t-esc="'Sí' if o.bTieneRostro else 'No'"/></strong></h2>
+                            <p>ROSTRO REGISTRADO Y CONSENTIMIENTO VIGENTE</p>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
