@@ -6,6 +6,9 @@
         <field name="model">upoferia.control_accesos.registro_accesos</field>
         <field name="arch" type="xml">
             <list string="Registros de Accesos">
+                <header>
+                    <button name="action_print_registro_acceso" type="object" class="btn-primary" string="Informe Registros de Accesos - PDF" invisible="not id"/>
+                </header>
                 <field name="punto_acceso_id"/>
                 <field name="dtFechaHora"/>
                 <field name="sMetodoAcceso"/>
@@ -22,6 +25,9 @@
         <field name="model">upoferia.control_accesos.registro_accesos</field>
         <field name="arch" type="xml">
             <form string="Registros de Accesos">
+                <header>
+                    <button name="action_print_registro_acceso" type="object" class="btn-primary" string="Informe Registros de Accesos - PDF" invisible="not id"/>
+                </header>
                 <sheet>
                     <group>
                         <field name="punto_acceso_id"/>
