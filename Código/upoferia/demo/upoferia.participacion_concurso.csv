@@ -1,0 +1,7 @@
+id,concurso_id/id,socio_id/id,fecha
+participacion_1,concurso_1,socio_1,2027-04-10
+participacion_2,concurso_1,socio_2,2027-04-12
+participacion_3,concurso_2,socio_1,2027-04-15
+participacion_4,concurso_2,socio_2,2027-04-16
+participacion_5,concurso_2,socio_3,2027-04-16
+participacion_6,concurso_3,socio_1,2027-04-05

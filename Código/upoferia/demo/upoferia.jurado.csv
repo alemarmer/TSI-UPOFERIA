@@ -1,0 +1,7 @@
+id,concurso_id/id,persona_id/id,sRol
+jurado_1,concurso_1,persona_1,presidente
+jurado_2,concurso_1,persona_2,vocal
+jurado_3,concurso_1,persona_3,secretario
+jurado_4,concurso_2,persona_1,presidente
+jurado_5,concurso_3,persona_2,presidente
+jurado_6,concurso_3,persona_3,vocal
