@@ -5,6 +5,10 @@
         <field name="name">upoferia.socios.socio.list</field>
         <field name="model">upoferia.socios.socio</field>
         <field name="arch" type="xml">
+            <header>
+                <button name="action_print_socio" type="object" class="btn-primary" string="Informe Socios - PDF" invisible="not id"/>
+                <button name="btn_crear_invitacion" type="object" class="btn-primary" string="Crear invitación para hoy" invisible="not id"/>
+            </header>
             <list string="Socio">
                 <field name="persona_id" />
                 <field name="sNombre"/>
@@ -29,6 +33,7 @@
         <field name="arch" type="xml">
             <form string="Socio">
                 <header>
+                    <button name="action_print_socio" type="object" class="btn-primary" string="Informe Socios - PDF" invisible="not id"/>
                     <button name="btn_crear_invitacion" type="object" class="btn-primary" string="Crear invitación para hoy" invisible="not id"/>
                 </header>
                 <sheet>
