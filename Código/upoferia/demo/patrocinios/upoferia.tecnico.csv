@@ -1,0 +1,4 @@
+id,sNombre,sDni,sTelefono,sEmail,sDireccionCiudad,sEspecialidad,sCodCarnetProfesional,dFechaCaducidadCarnet
+tecnico_1,"Manuel Ortega Ruiz",28741036Y,611222333,manuel.ortega@gmail.com,Sevilla,electricidad,ELEC-41-0021,2028-03-31
+tecnico_2,"Rocío Vargas León",28366914W,622333444,rocio.vargas@gmail.com,Camas,sonido,SON-41-0457,2027-06-30
+tecnico_3,"Antonio Ruiz Mena",28150893C,633444555,antonio.ruiz@hotmail.com,Dos Hermanas,montaje,MON-41-0198,2027-04-15

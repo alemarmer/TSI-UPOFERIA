@@ -1,0 +1,7 @@
+id,sIdExhibicion,marca_id/id,espacio_publicitario_id/id,tecnico_id/id,dFechaMontaje,dFechaRetirada,sArteFinal
+exhibicion_marca_1,EXH-001,marca_1,espacio_publicitario_1,tecnico_3,2027-04-10,2027-04-18,lona_cervezas_sur.pdf
+exhibicion_marca_2,EXH-002,marca_2,espacio_publicitario_1,tecnico_3,2027-04-19,2027-04-25,lona_giralda.pdf
+exhibicion_marca_3,EXH-003,marca_3,espacio_publicitario_2,,2027-04-10,2027-04-25,
+exhibicion_marca_4,EXH-004,marca_4,espacio_publicitario_3,tecnico_2,2027-04-17,2027-04-25,video_dehesa_15s.mp4
+exhibicion_marca_5,EXH-005,marca_2,espacio_publicitario_4,tecnico_1,2027-04-17,2027-04-25,photocall_giralda.pdf
+exhibicion_marca_6,EXH-006,marca_1,espacio_publicitario_4,,,,
