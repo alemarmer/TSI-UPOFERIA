@@ -41,7 +41,23 @@ Long description of module's purpose
     ],
     # only loaded in demonstration mode
     'demo': [
-        'demo/demo.xml',
+        'demo/upoferia.persona.csv',
+        'demo/upoferia.socio.csv',
+        'demo/upoferia.caseta.csv',
+        'demo/upoferia.mesa.csv',
+        'demo/upoferia.tipo_evento.csv',
+        'demo/upoferia.evento.csv',
+        'demo/upoferia.concurso.csv',
+        'demo/upoferia.premio.csv',
+        'demo/upoferia.jurado.csv',
+        'demo/upoferia.participacion_concurso.csv',
+        'demo/upoferia.artista.csv',
+        'demo/upoferia.artista_disciplina.csv',
+        'demo/upoferia.actuacion.csv',
+        'demo/upoferia.reserva.csv',
+        'demo/upoferia.caballo.csv',
+        'demo/upoferia.carruaje.csv',
+        'demo/upoferia.salida.csv',
     ],
     'assets': {
         'web.assets_backend': [
