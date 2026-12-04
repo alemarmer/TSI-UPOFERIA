@@ -10,7 +10,7 @@
     <menuitem name="Mision" id="misiones_mision_menu" parent="upoferia_gamificacion_menu" groups="group_upoferia_manager" action="upoferia_gamificacion_mision_action"/>
     <menuitem name="Racha" id="misiones_racha_menu" parent="upoferia_gamificacion_menu" groups="group_upoferia_manager" action="upoferia_gamificacion_racha_action"/>
     <menuitem name="Recompensas" id="misiones_recompensas_menu" parent="upoferia_gamificacion_menu" groups="group_upoferia_manager" action="upoferia_gamificacion_recompensa_action"/>
-    <menuitem name="Registros" id="misiones_registros_menu" parent="upoferia_gamificacion_menu" groups="group_upoferia_manager" action="upoferia_gamificacion_mision_registros_action"/>
+    <menuitem name="Registros" id="misiones_registros_menu" parent="upoferia_gamificacion_menu" groups="group_upoferia_manager" action="upoferia_gamificacion_registro_xp_action"/>
     <menuitem name="Clanes" id="upoferia_gamificacion_clan_menu" parent="upoferia_gamificacion_menu"groups="group_upoferia_manager" action="upoferia_gamificacion_clan_action"/>
     
 </odoo>
