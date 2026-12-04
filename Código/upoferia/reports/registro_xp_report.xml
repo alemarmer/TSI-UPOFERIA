@@ -6,7 +6,6 @@
                 <t t-call="web.external_layout">
                     <div class="page">
                         <h2>Informe de gamificación</h2>
-
                         <p>
                             <strong>Socio:</strong>
                             <span t-field="o.socio_id"/>
@@ -27,6 +26,27 @@
                             <strong>Experiencia acumulada:</strong>
                             <span t-field="o.experiencia_acumulada"/>
                         </p>
+                        <h3>Misiones de la temporada</h3>
+                        <table t-if="o.mision_ids" class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Misión</th>
+                                    <th>XP base</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.mision_ids" t-as="mision">
+                                    <td><span t-field="mision.titulo"/></td>
+                                    <td><span t-field="mision.exp_adquirida"/></td>
+                                    <td>
+                                        <span t-if="mision.completada">Completada</span>
+                                        <span t-else="">Pendiente</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-else="">Este registro todavía no tiene misiones.</p>
                     </div>
                 </t>
             </t>
