@@ -44,3 +44,6 @@ class PlanMontaje(models.Model):
     def onchange_fecha_inicio(self):
         if self.dFechaInicio and not self.dFechaFin:
             self.dFechaFin = self.dFechaInicio + timedelta(days=7)
+
+    def action_imprimir(self):
+        return self.env.ref('upoferia.action_upoferia_plan_montaje_report').report_action(self)

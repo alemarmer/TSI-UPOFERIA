@@ -61,3 +61,6 @@ class Material(models.Model):
                     'message': 'El material tiene una cantidad total de 0. Comprueba que es correcto.',
                 }
             }
+
+    def action_imprimir(self):
+        return self.env.ref('upoferia.action_upoferia_material_report').report_action(self)

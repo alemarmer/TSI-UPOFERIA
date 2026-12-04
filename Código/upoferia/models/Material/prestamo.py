@@ -65,3 +65,17 @@ class Prestamo(models.Model):
 
     def btn_submit_to_devuelto(self):
         self.write({'selEstado': 'devuelto'})
+
+    def btn_devolver_todo(self):
+        for linea in self.prestamo_linea_ids:
+            linea.write({'iCantidadDevuelta': linea.iCantidad})
+        self.write({'selEstado': 'devuelto', 'dFechaDevolucion': fields.Date.today()})
+
+    def unlink(self):
+        for record in self:
+            if record.selEstado == 'en_curso':
+                raise models.ValidationError('No se puede borrar un préstamo en curso.')
+        return super().unlink()
+
+    def action_imprimir(self):
+        return self.env.ref('upoferia.action_upoferia_prestamo_report').report_action(self)
