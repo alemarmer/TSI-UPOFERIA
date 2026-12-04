@@ -5,4 +5,29 @@
         <field name="descripcion">Recompensa de prueba para el nivel 2.</field>
         <field name="nivel_requerido">2</field>
     </record>
+    <!-- Temporada de prueba -->
+    <record id="demo_gamificacion_temporada" model="upoferia.temporada_pase">
+        <field name="nombre">Feria de prueba 2026</field>
+        <field name="fecha_inicio">2026-12-01</field>
+        <field name="fecha_fin">2026-12-31</field>
+    </record>
+
+    <!-- Registro de XP de prueba -->
+    <record id="demo_gamificacion_registro_ana" model="upoferia.registro_xp">
+        <field name="socio_id">Ana</field>
+        <field name="temporada_pase_id" ref="demo_gamificacion_temporada"/>
+    </record>
+    <!-- Misión de prueba -->
+    <record id="demo_gamificacion_mision_ana" model="upoferia.mision">
+        <field name="titulo">Visitar la caseta</field>
+        <field name="exp_adquirida">100</field>
+        <field name="registro_xp_id" ref="demo_gamificacion_registro_ana"/>
+    </record>
+    <!-- Datos de descubrimiento de la misión de Ana -->
+    <record id="demo_gamificacion_descubrimiento_ana"
+            model="upoferia.mision_descubrimiento">
+        <field name="mision_id" ref="demo_gamificacion_mision_ana"/>
+        <field name="tipo_busqueda">lugar</field>
+        <field name="arsenal">Pista: busca la caseta junto a la entrada principal.</field>
+    </record>
 </odoo>
