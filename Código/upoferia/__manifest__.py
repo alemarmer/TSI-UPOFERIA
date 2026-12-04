@@ -24,6 +24,8 @@ Long description of module's purpose
         'data': [
         'security/security.xml',
         'security/ir.model.access.csv',
+        'reports/registro_xp_report.xml',
+        'reports/reports.xml',
         'views/views.xml',
         'views/gamificacion/mision_view.xml',
         'views/gamificacion/mision_descubrimiento_view.xml',
