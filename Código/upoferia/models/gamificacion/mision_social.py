@@ -26,8 +26,10 @@ class MisionSocial(models.Model):
     @api.constrains('tipo_reto', 'mision_id')
     def _check_reto_clan(self):
         for record in self:
-            if record.tipo_reto == 'clan' and not record.registro_xp_id.socio_id.clan_id:
-                raise models.ValidationError('El socio no pertenece a ningún clan: no puede tener un reto de clan.')
+            if record.tipo_reto == 'clan' and not record.registro_xp_id.clan_id:
+                raise models.ValidationError(
+                    'Para asignar este reto, el registro de experiencia debe tener un clan.'
+                )
 
     def action_completar(self):
         return self.mision_id.action_completar()
