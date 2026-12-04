@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="upoferia_registro_xp_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Informe de gamificación</h2>
+
+                        <p>
+                            <strong>Socio:</strong>
+                            <span t-field="o.socio_id"/>
+                        </p>
+                        <p>
+                            <strong>Temporada:</strong>
+                            <span t-field="o.temporada_pase_id.nombre"/>
+                        </p>
+                        <p>
+                            <strong>Nivel alcanzado:</strong>
+                            <span t-field="o.nivel"/>
+                        </p>
+                        <p>
+                            <strong>XP ganada en esta temporada:</strong>
+                            <span t-field="o.xp_ganada"/>
+                        </p>
+                        <p>
+                            <strong>Experiencia acumulada:</strong>
+                            <span t-field="o.experiencia_acumulada"/>
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
