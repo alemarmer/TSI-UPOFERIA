@@ -3,7 +3,7 @@
     <!-- Vista Lista -->
     <record id="upoferia_gamificacion_mision_descubrimiento_list_view" model="ir.ui.view">
         <field name="name">upoferia.gamificacion.mision_descubrimiento.list</field>
-        <field name="model">upoferia.gamificacion.mision_descubrimiento</field>
+        <field name="model">upoferia.mision_descubrimiento</field>
         <field name="arch" type="xml">
             <list string="Misiones de Descubrimiento">
                 <field name="mision_id"/>
@@ -16,25 +16,56 @@
     <!-- Vista Formulario -->
     <record id="upoferia_gamificacion_mision_descubrimiento_form_view" model="ir.ui.view">
         <field name="name">upoferia.gamificacion.mision_descubrimiento.form</field>
-        <field name="model">upoferia.gamificacion.mision_descubrimiento</field>
+        <field name="model">upoferia.mision_descubrimiento</field>
         <field name="arch" type="xml">
             <form string="Misiones de Descubrimiento">
                 <sheet>
+                    <header>
+                        <button name="action_completar"
+                                string="Completar misión"
+                                type="object"
+                                class="oe_highlight"
+                                invisible="completada"/>
+                    </header>
                     <group>
-                        <field name="mision_id"/>
-                        <field name="tipo_busqueda"/>
-                        <field name="arsenal"/>
+                        <field name="completada" readonly="1"/>
                     </group>
                 </sheet>
             </form>     
         </field>
     </record>
 
+    <!-- Vista de búsqueda -->
+    <record id="upoferia_gamificacion_mision_descubrimiento_search_view" model="ir.ui.view">
+        <field name="name">upoferia.gamificacion.mision_descubrimiento.search</field>
+        <field name="model">upoferia.mision_descubrimiento</field>
+        <field name="arch" type="xml">
+            <search string="Buscar misiones de descubrimiento">
+                <field name="titulo"/>
+                <field name="tipo_busqueda"/>
+                <filter name="pendientes" string="Pendientes"
+                        domain="[('completada', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Vista Gráfico -->
+    <record id="upoferia_gamificacion_mision_descubrimiento_graph_view" model="ir.ui.view">
+        <field name="name">upoferia.gamificacion.mision_descubrimiento.graph</field>
+        <field name="model">upoferia.mision_descubrimiento</field>
+        <field name="arch" type="xml">
+            <graph string="Misiones por tipo de búsqueda" type="bar">
+                <field name="tipo_busqueda" type="row"/>
+            </graph>
+        </field>
+    </record>
+
     <!-- Acción de Ventana -->
     <record id="upoferia_gamificacion_mision_descubrimiento_action" model="ir.actions.act_window">
         <field name="name">Misiones de Descubrimiento</field>
-        <field name="res_model">upoferia.gamificacion.mision_descubrimiento</field>
-        <field name="view_mode">list,form</field>
+        <field name="res_model">upoferia.mision_descubrimiento</field>
+        <field name="view_mode">list,form,graph</field>
+        <field name="search_view_id" ref="upoferia_gamificacion_mision_descubrimiento_search_view"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 Crea la primera misión para comenzar a gestionar la gamificación.
