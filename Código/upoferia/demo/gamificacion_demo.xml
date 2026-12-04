@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="demo_gamificacion_recompensa_nivel_2" model="upoferia.recompensa">
+        <field name="nombre">Insignia de feria</field>
+        <field name="descripcion">Recompensa de prueba para el nivel 2.</field>
+        <field name="nivel_requerido">2</field>
+    </record>
+</odoo>
