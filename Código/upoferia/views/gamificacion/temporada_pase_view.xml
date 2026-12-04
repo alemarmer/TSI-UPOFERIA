@@ -3,7 +3,7 @@
     <!-- Vista Lista -->
     <record id="upoferia_gamificacion_temporada_pase_list_view" model="ir.ui.view">
         <field name="name">upoferia.gamificacion.temporada_pase.list</field>
-        <field name="model">upoferia.gamificacion.temporada_pase</field>
+        <field name="model">upoferia.temporada_pase</field>
         <field name="arch" type="xml">
             <list string="Temporadas de Pase">
                 <field name="nombre" />
@@ -18,7 +18,7 @@
     <!-- Vista Formulario -->
     <record id="upoferia_gamificacion_temporada_pase_form_view" model="ir.ui.view">
         <field name="name">upoferia.gamificacion.temporada_pase.form</field>
-        <field name="model">upoferia.gamificacion.temporada_pase</field>
+        <field name="model">upoferia.temporada_pase</field>
         <field name="arch" type="xml">
             <form string="Temporadas de Pase">
                 <sheet>
@@ -37,7 +37,7 @@
         <!-- Vistas Gantt -->
     <record id="upoferia_gamificacion_temporada_pase_gantt_view" model="ir.ui.view">
         <field name="name">upoferia.gamificacion.temporada_pase.gantt</field>
-        <field name="model">upoferia.gamificacion.temporada_pase</field>
+        <field name="model">upoferia.temporada_pase</field>
         <field name="arch" type="xml">
             <gantt string="Temporadas de Pase" date_start="fecha_inicio" date_stop="fecha_fin">
                 <field name="nombre"/>
@@ -45,12 +45,27 @@
         </field>
     </record>
 
+    <!-- Vista de búsqueda -->
+    <record id="upoferia_gamificacion_temporada_pase_search_view" model="ir.ui.view">
+        <field name="name">upoferia.gamificacion.temporada_pase.search</field>
+        <field name="model">upoferia.temporada_pase</field>
+        <field name="arch" type="xml">
+            <search string="Buscar temporadas">
+                <field name="nombre"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="agrupar_por_anio" string="Año de inicio"
+                            context="{'group_by': 'fecha_inicio:year'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
 
     <!-- Acción de Ventana -->
     <record id="upoferia_gamificacion_temporada_pase_action" model="ir.actions.act_window">
         <field name="name">Temporadas de Pase</field>
-        <field name="res_model">upoferia.gamificacion.temporada_pase</field>
-        <field name="view_mode">list,form</field>
+        <field name="res_model">upoferia.temporada_pase</field>
+        <field name="view_mode">list,form,gantt</field>
+        <field name="search_view_id" ref="upoferia_gamificacion_temporada_pase_search_view"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 Crea la primera temporada de pase para comenzar a gestionar la gamificación.
