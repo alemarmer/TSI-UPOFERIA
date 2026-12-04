@@ -41,6 +41,7 @@
                             page-break-inside: avoid;
                         }
                     </style>
+                    
                         <h2>Informe de gamificación</h2>
                         <p>
                             <strong>Socio:</strong>
@@ -84,6 +85,15 @@
                             </tbody>
                         </table>
                         <p t-else="">Este registro todavía no tiene misiones.</p>
+
+                        <h3>Recompensas pendientes de canjear</h3>
+                        <ul t-if="o.recompensa_ids">
+                            <li t-foreach="o.recompensa_ids" t-as="recompensa">
+                                <span t-field="recompensa.nombre"/>
+                                (nivel <span t-field="recompensa.nivel_requerido"/>)
+                            </li>
+                        </ul>
+                        <p t-else="">No hay recompensas pendientes de canjear.</p>
                     </div>
                 </t>
             </t>
