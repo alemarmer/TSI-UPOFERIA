@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="upoferia_plan_montaje_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <!-- Variables con todo lo del plan, para no repetirlas -->
+                        <t t-set="tareas" t-value="o.fase_montaje_ids.tarea_montaje_ids" />
+                        <t t-set="usos" t-value="tareas.uso_material_ids" />
+                        <t t-set="hechas" t-value="len(tareas.filtered_domain([('selEstado', '=', 'hecha')]))" />
+                        <t t-set="en_curso" t-value="len(tareas.filtered_domain([('selEstado', '=', 'en_curso')]))" />
+                        <t t-set="pendientes" t-value="len(tareas.filtered_domain([('selEstado', '=', 'pendiente')]))" />
+
+                        <h2>Plan de montaje: <span t-field="o.sNombre" /></h2>
+                        <table class="table table-sm" style="margin-top: 20px;">
+                            <tr>
+                                <td><strong>Edición: </strong> <span t-field="o.sEdicion" /></td>
+                                <td><strong>Responsable: </strong> <span t-field="o.sResponsable" /></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fechas: </strong> <span t-field="o.dFechaInicio" /> - <span t-field="o.dFechaFin" /></td>
+                                <td><strong>Estado: </strong> <span t-field="o.selEstado" /></td>
+                            </tr>
+                        </table>
+
+                        <!-- Resumen del plan -->
+                        <h4 style="margin-top: 20px;">Resumen</h4>
+                        <table class="table table-bordered text-center">
+                            <thead>
+                                <tr>
+                                    <th>Fases</th>
+                                    <th>Tareas</th>
+                                    <th>Horas previstas</th>
+                                    <th>Hechas</th>
+                                    <th>En curso</th>
+                                    <th>Pendientes</th>
+                                    <th>Progreso</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span t-esc="len(o.fase_montaje_ids)" /></td>
+                                    <td><span t-esc="len(tareas)" /></td>
+                                    <td><span t-esc="sum(tareas.mapped('fHorasPrevistas'))" /> h</td>
+                                    <td><span t-esc="hechas" /></td>
+                                    <td><span t-esc="en_curso" /></td>
+                                    <td><span t-esc="pendientes" /></td>
+                                    <td><strong><span t-esc="round(hechas * 100 / len(tareas)) if tareas else 0" /> %</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Fases con sus tareas -->
+                        <p t-if="not o.fase_montaje_ids">Este plan todavía no tiene fases.</p>
+                        <t t-foreach="o.fase_montaje_ids" t-as="fase">
+                            <h4 style="margin-top: 30px;">Fase <span t-field="fase.iSecuencia" />: <span t-field="fase.sNombre" /></h4>
+                            <p t-if="fase.sDescripcion" t-field="fase.sDescripcion" />
+                            <p t-if="not fase.tarea_montaje_ids">Sin tareas.</p>
+                            <table t-if="fase.tarea_montaje_ids" class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Tarea</th>
+                                        <th>Cuadrilla</th>
+                                        <th>Fechas</th>
+                                        <th>Horas</th>
+                                        <th>Prioridad</th>
+                                        <th>Estado</th>
+                                        <th>Material usado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="fase.tarea_montaje_ids" t-as="tarea">
+                                        <tr>
+                                            <td><span t-field="tarea.sNombre" /></td>
+                                            <td><span t-field="tarea.cuadrilla_id" /></td>
+                                            <td><span t-field="tarea.dFechaInicio" /> - <span t-field="tarea.dFechaLimite" /></td>
+                                            <td><span t-field="tarea.fHorasPrevistas" /></td>
+                                            <td><span t-field="tarea.selPrioridad" /></td>
+                                            <td><span t-field="tarea.selEstado" /></td>
+                                            <td>
+                                                <t t-foreach="tarea.uso_material_ids" t-as="uso">
+                                                    <div><span t-field="uso.material_id.sNombre" /> (<span t-field="uso.iCantidad" />)</div>
+                                                </t>
+                                                <span t-if="not tarea.uso_material_ids">-</span>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                    <tr>
+                                        <td colspan="3" class="text-end"><strong>Total de la fase</strong></td>
+                                        <td colspan="4"><strong><span t-esc="sum(fase.tarea_montaje_ids.mapped('fHorasPrevistas'))" /> h</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+
+                        <!-- Material necesario para todo el plan, sumado por material -->
+                        <h4 style="margin-top: 30px;">Material necesario</h4>
+                        <p t-if="not usos">Ninguna tarea tiene material asignado.</p>
+                        <table t-if="usos" class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Material</th>
+                                    <th>Categoría</th>
+                                    <th>Necesario</th>
+                                    <th>Disponible</th>
+                                    <th>Situación</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="usos.material_id" t-as="material">
+                                    <t t-set="necesario" t-value="sum(usos.filtered_domain([('material_id', '=', material.id)]).mapped('iCantidad'))" />
+                                    <tr>
+                                        <td>[<span t-field="material.sCodigoInterno" />] <span t-field="material.sNombre" /></td>
+                                        <td><span t-field="material.categoria_material_id" /></td>
+                                        <td><span t-esc="necesario" /></td>
+                                        <td><span t-field="material.iCantidadTotal" /></td>
+                                        <td>
+                                            <strong t-if="necesario &gt; material.iCantidadTotal" style="color: #c0392b;">Faltan <span t-esc="necesario - material.iCantidadTotal" /></strong>
+                                            <span t-else="">Suficiente</span>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <!-- Reparto del trabajo entre cuadrillas -->
+                        <h4 style="margin-top: 30px;">Cuadrillas</h4>
+                        <p t-if="not tareas.cuadrilla_id">Ninguna tarea tiene cuadrilla asignada.</p>
+                        <table t-if="tareas.cuadrilla_id" class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Cuadrilla</th>
+                                    <th>Especialidad</th>
+                                    <th>Tareas</th>
+                                    <th>Horas</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="tareas.cuadrilla_id" t-as="cuadrilla">
+                                    <t t-set="suyas" t-value="tareas.filtered_domain([('cuadrilla_id', '=', cuadrilla.id)])" />
+                                    <tr>
+                                        <td><span t-field="cuadrilla.sNombre" /></td>
+                                        <td><span t-field="cuadrilla.sEspecialidad" /></td>
+                                        <td><span t-esc="len(suyas)" /></td>
+                                        <td><span t-esc="sum(suyas.mapped('fHorasPrevistas'))" /> h</td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <!-- Transportes de las tareas del plan -->
+                        <h4 style="margin-top: 30px;">Transportes</h4>
+                        <p t-if="not tareas.transporte_ids">No hay transportes para este plan.</p>
+                        <table t-if="tareas.transporte_ids" class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Número</th>
+                                    <th>Tarea</th>
+                                    <th>Fecha prevista</th>
+                                    <th>Fecha realizada</th>
+                                    <th>Origen</th>
+                                    <th>Destino</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="tareas.transporte_ids" t-as="transporte">
+                                    <tr>
+                                        <td><span t-field="transporte.sNumero" /></td>
+                                        <td><span t-field="transporte.tarea_montaje_id" /></td>
+                                        <td><span t-field="transporte.dtFechaPrevista" /></td>
+                                        <td><span t-field="transporte.dtFechaRealizada" /></td>
+                                        <td><span t-field="transporte.sUbicacionOrigen" /></td>
+                                        <td><span t-field="transporte.sUbicacionDestino" /></td>
+                                        <td><span t-field="transporte.selEstado" /></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

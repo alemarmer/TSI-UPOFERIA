@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="upoferia_prestamo_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Préstamo <span t-field="o.sReferencia" /></h2>
+                        <table class="table table-sm" style="margin-top: 20px;">
+                            <tr>
+                                <td><strong>Responsable: </strong> <span t-field="o.sResponsable" /></td>
+                                <td><strong>Estado: </strong> <span t-field="o.selEstado" /></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fecha de inicio: </strong> <span t-field="o.dFechaInicio" /></td>
+                                <td><strong>Fecha fin prevista: </strong> <span t-field="o.dFechaFinPrevista" /></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fecha de devolución: </strong> <span t-field="o.dFechaDevolucion" /></td>
+                                <td><strong>Importe: </strong> <span t-field="o.fImporte" /> €</td>
+                            </tr>
+                        </table>
+
+                        <h4 style="margin-top: 30px;">Material prestado</h4>
+                        <p t-if="not o.prestamo_linea_ids">Este préstamo no tiene líneas.</p>
+                        <table t-if="o.prestamo_linea_ids" class="table">
+                            <thead>
+                                <tr>
+                                    <th>Material</th>
+                                    <th>Cantidad</th>
+                                    <th>Devuelta</th>
+                                    <th>Estado de devolución</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.prestamo_linea_ids" t-as="linea">
+                                    <tr>
+                                        <td><span t-field="linea.material_id" /></td>
+                                        <td><span t-field="linea.iCantidad" /></td>
+                                        <td><span t-field="linea.iCantidadDevuelta" /></td>
+                                        <td><span t-field="linea.selEstadoDevolucion" /></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
