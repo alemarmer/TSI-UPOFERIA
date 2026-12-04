@@ -10,6 +10,7 @@ class Racha(models.Model):
     multiplicador_exp = fields.Float(string="Multiplicador de experiencia", digits=(5, 2), default=1.25,
                                      help="Factor por el que se multiplica la XP de las misiones completadas")
     duracion = fields.Integer(string="Duración (días)", default=7, help="Días que dura la racha")
+    fecha_inicio = fields.Date(string="Fecha de inicio", required=True, default=fields.Date.context_today)
 
     # Relaciones
     registro_xp_id = fields.Many2one('upoferia.registro_xp', string="Registro de experiencia", required=True,
