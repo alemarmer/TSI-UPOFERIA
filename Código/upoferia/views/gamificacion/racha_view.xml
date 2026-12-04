@@ -3,7 +3,7 @@
     <!-- Vista Lista -->
     <record id="upoferia_gamificacion_racha_list_view" model="ir.ui.view">
         <field name="name">upoferia.gamificacion.racha.list</field>
-        <field name="model">upoferia.gamificacion.racha</field>
+        <field name="model">upoferia.racha</field>
         <field name="arch" type="xml">
             <list string="Rachas">
                 <field name="multiplicador_exp"/>
@@ -16,7 +16,7 @@
     <!-- Vista Formulario -->
     <record id="upoferia_gamificacion_racha_form_view" model="ir.ui.view">
         <field name="name">upoferia.gamificacion.racha.form</field>
-        <field name="model">upoferia.gamificacion.racha</field>
+        <field name="model">upoferia.racha</field>
         <field name="arch" type="xml">
             <form string="Rachas">
                 <sheet>
@@ -33,8 +33,8 @@
     <!-- Acción de Ventana -->
     <record id="upoferia_gamificacion_racha_action" model="ir.actions.act_window">
         <field name="name">Rachas</field>
-        <field name="res_model">upoferia.gamificacion.racha</field>
-        <field name="view_mode">list,form</field>
+        <field name="res_model">upoferia.racha</field>
+        <field name="view_mode">list,form,graph</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 Crea la primera racha para comenzar a gestionar la gamificación.
