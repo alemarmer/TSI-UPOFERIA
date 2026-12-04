@@ -57,6 +57,10 @@ class Mision(models.Model):
             if record.fecha_max and hoy > record.fecha_max:
                 raise models.UserError('La misión «%s» venció el %s.' % (record.titulo, record.fecha_max))
             racha = record.registro_xp_id.racha_ids[:1]
-            xp = int(round(record.exp_adquirida * (racha.multiplicador_exp if racha else 1.0)))
-            record.completada = True
-            record.registro_xp_id.sumar_xp(xp)
+            xp = record.exp_adquirida
+            if racha:
+                dias_transcurridos = (hoy - racha.fecha_inicio).days
+                if 0 <= dias_transcurridos < racha.duracion:
+                    xp = int(round(record.exp_adquirida * racha.multiplicador_exp))
+        record.completada = True
+        record.registro_xp_id.sumar_xp(xp)
