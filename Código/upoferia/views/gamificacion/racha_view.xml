@@ -30,11 +30,36 @@
         </field>
     </record>
 
+    <!-- Vista de búsqueda -->
+    <record id="upoferia_gamificacion_racha_search_view" model="ir.ui.view">
+        <field name="name">upoferia.gamificacion.racha.search</field>
+        <field name="model">upoferia.racha</field>
+        <field name="arch" type="xml">
+            <search string="Buscar rachas">
+                <field name="registro_xp_id"/>
+                <filter name="con_bonificacion" string="Con bonificación de XP"
+                        domain="[('multiplicador_exp', '>', 1)]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Vista Gráfico -->
+    <record id="upoferia_gamificacion_racha_graph_view" model="ir.ui.view">
+        <field name="name">upoferia.gamificacion.racha.graph</field>
+        <field name="model">upoferia.racha</field>
+        <field name="arch" type="xml">
+            <graph string="Rachas por multiplicador" type="bar">
+                <field name="multiplicador_exp" type="row"/>
+            </graph>
+        </field>
+    </record>
+
     <!-- Acción de Ventana -->
     <record id="upoferia_gamificacion_racha_action" model="ir.actions.act_window">
         <field name="name">Rachas</field>
         <field name="res_model">upoferia.racha</field>
         <field name="view_mode">list,form,graph</field>
+        <field name="search_view_id" ref="upoferia_gamificacion_racha_search_view"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 Crea la primera racha para comenzar a gestionar la gamificación.
