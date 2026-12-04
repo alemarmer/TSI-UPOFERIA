@@ -4,7 +4,43 @@
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="o">
                 <t t-call="web.external_layout">
-                    <div class="page">
+                    <div class="page informe_gamificacion">
+                    <style>
+                        .informe_gamificacion h2 {
+                            color: #23465a;
+                            border-bottom: 2px solid #23465a;
+                            padding-bottom: 6px;
+                        }
+
+                        .informe_gamificacion p {
+                            margin: 4px 0;
+                        }
+
+                        .informe_gamificacion h3 {
+                            margin-top: 20px;
+                            page-break-after: avoid;
+                        }
+
+                        .informe_gamificacion table {
+                            width: 100%;
+                            border-collapse: collapse;
+                        }
+
+                        .informe_gamificacion th,
+                        .informe_gamificacion td {
+                            padding: 6px 8px;
+                            border: 1px solid #9aa8af;
+                            text-align: left;
+                        }
+
+                        .informe_gamificacion th {
+                            background-color: #e5edf1;
+                        }
+
+                        .informe_gamificacion tr {
+                            page-break-inside: avoid;
+                        }
+                    </style>
                         <h2>Informe de gamificación</h2>
                         <p>
                             <strong>Socio:</strong>
@@ -26,6 +62,7 @@
                             <strong>Experiencia acumulada:</strong>
                             <span t-field="o.experiencia_acumulada"/>
                         </p>
+
                         <h3>Misiones de la temporada</h3>
                         <table t-if="o.mision_ids" class="table table-sm">
                             <thead>
