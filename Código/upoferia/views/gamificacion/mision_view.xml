@@ -21,16 +21,25 @@
         <field name="model">upoferia.mision</field>
         <field name="arch" type="xml">
             <form string="Misiones">
+                <header>
+                    <button name="action_completar"
+                            string="Completar misión"
+                            type="object"
+                            class="oe_highlight"
+                            invisible="completada"/>
+                </header>
+
                 <sheet>
                     <group>
                         <field name="titulo"/>
                         <field name="descripcion"/>
+                        <field name="registro_xp_id"/>
                         <field name="fecha_max"/>
                         <field name="exp_adquirida"/>
-                        <field name="completada"/>  
+                        <field name="completada" readonly="1"/>
                     </group>
                 </sheet>
-            </form>     
+            </form>    
         </field>
     </record>
 
