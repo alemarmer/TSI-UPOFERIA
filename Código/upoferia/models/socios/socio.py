@@ -27,11 +27,6 @@ class Socio(models.Model):
                 'default_dFechaValidez': fields.Date.to_string(fields.Date.today()),
             },
         }
-        
-    def action_print_socio(self):
-        socios = self or self.search([]) # con este cambio si en el list no esta ninguno seleccionado se seleccionan todos en vez de petar
-        report = self.env.ref('upoferia.action_upoferia_socio_report')
-        return report.report_action(socios)
 
     def action_print_socio(self):
         socios = self or self.search([])

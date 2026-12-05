@@ -24,6 +24,9 @@ Long description of module's purpose
     'data': [
         'security/security.xml',
         'security/ir.model.access.csv',
+        'reports/reports.xml',
+        'reports/socio_report.xml',
+        'reports/registro_accesos_report.xml',
         'views/socios/persona_view.xml',
         'views/socios/socio_view.xml',
         'views/socios/beneficiario_view.xml',

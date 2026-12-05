@@ -13,15 +13,37 @@
                                 <p><strong>Tipo de socio: </strong><span t-field="o.tipo_socio_id.sName"/></p>
                                 <p><strong>Clan: </strong><span t-field="o.sClan"/></p>
                             </div>
-                        <div style="background: #f8f9fa; padding: 20px; margin-bottom: 15px; border: 1px solid #dee2e6; border-radius: 4px;">
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 15px;">
+                            <tr>
+                                <td style="width: 33%; text-align: center; padding: 10px; background-color: #eef1f6; border: 1px solid #dee2e6;">
+                                    <div style="font-size: 24px; font-weight: bold; color: #1a237e;">
+                                        <span t-esc="len(o.beneficiarios_ids)"/> / <span t-esc="o.tipo_socio_id.iNumBeneficiarios"/>
+                                    </div>
+                                    <div style="font-size: 11px; color: #6c757d;">BENEFICIARIOS</div>
+                                </td>
+                                <td style="width: 33%; text-align: center; padding: 10px; background-color: #eef1f6; border: 1px solid #dee2e6;">
+                                    <div style="font-size: 24px; font-weight: bold; color: #1a237e;">
+                                        <span t-esc="len(o.invitaciones_ids)"/> / <span t-esc="o.tipo_socio_id.iNumInvitaciones"/>
+                                    </div>
+                                    <div style="font-size: 11px; color: #6c757d;">INVITACIONES EMITIDAS</div>
+                                </td>
+                                <td style="width: 33%; text-align: center; padding: 10px; background-color: #eef1f6; border: 1px solid #dee2e6;">
+                                    <div t-att-style="'font-size: 24px; font-weight: bold; color: ' + ('green' if o.bTieneRostro else 'red') + ';'">
+                                        <span t-esc="'Sí' if o.bTieneRostro else 'No'"/>
+                                    </div>
+                                    <div style="font-size: 11px; color: #6c757d;">ROSTRO REGISTRADO</div>
+                                </td>
+                            </tr>
+                        </table>
+                        <div style="background: #f8f9fa; padding: 20px; margin-bottom: 15px; border: 1px solid #dee2e6; border-radius: 4px; page-break-inside: avoid;">
                             <h3 style="border-bottom: 3px solid blue;">DATOS PERSONALES</h3>
                             <p><strong>Teléfono: </strong><span t-field="o.sTelefono"/></p>
                             <p><strong>Email: </strong><span t-field="o.sEmail"/></p>
-                            <p><strong>Dirección: </strong><span t-field="o.sDireccionCalle"/></p>
-                            <p><strong>Ciudad: </strong><span t-field="o.sDireccionCiudad"/></p>
-                            <p><strong>Código Postal: </strong><span t-field="o.sDireccionCodigoPostal"/></p>
+                            <p><strong>Dirección: </strong><span t-esc="o.sDireccionCalle or '-'"/></p>
+                            <p><strong>Ciudad: </strong><span t-esc="o.sDireccionCiudad or '-'"/></p>
+                            <p><strong>Código Postal: </strong><span t-esc="o.sDireccionCodigoPostal or '-'"/></p>
                         </div>
-                        <div style="background: #e3f2fd; padding: 20px; border: 1px solid #bbdefb; border-radius: 4px;">
+                        <div style="background: #e3f2fd; padding: 20px; border: 1px solid #bbdefb; border-radius: 4px; page-break-inside: avoid;">
                             <h3 style="border-bottom: 3px solid orange;">CONDICIONES DEL TIPO DE SOCIO</h3>
                             <t t-if="o.tipo_socio_id">
                                 <p><strong>Cuota: </strong>
@@ -37,16 +59,16 @@
                             </t>
                             <p t-if="not o.tipo_socio_id">Sin tipo de socio asignado.</p>
                         </div>
-                        <div style="page-break-before: always;">
+                        <div style="margin-top: 20px;">
 
                             <h3 style="border-bottom: 3px solid green;">
                                 BENEFICIARIOS
-                                <span class="badge bg-success" t-esc="len(o.beneficiarios_ids)"/>
+                                <span class="badge bg-success" style="color: white; padding: 2px 8px; border-radius: 10px; font-size: 12px; background-color: #198754;" t-esc="len(o.beneficiarios_ids)"/>
                             </h3>
-                            <div t-if="o.beneficiarios_ids" class="row" style="margin-top: 10px;">
-                                <table class="table">
+                            <div t-if="o.beneficiarios_ids" style="margin-top: 10px;">
+                                <table class="table" style="width: 100%;">
                                     <thead style="background-color: #eef1f6;">
-                                        <tr>
+                                        <tr style="text-align: left;">
                                             <th>Nombre</th>
                                             <th>DNI</th>
                                             <th>Parentesco</th>
@@ -67,12 +89,12 @@
 
                             <h3 style="border-bottom: 3px solid orange; margin-top: 30px;">
                                 INVITACIONES EMITIDAS
-                                <span class="badge bg-warning" t-esc="len(o.invitaciones_ids)"/>
+                                <span class="badge bg-warning" style="color: white; padding: 2px 8px; border-radius: 10px; font-size: 12px; background-color: #f0a500;" t-esc="len(o.invitaciones_ids)"/>
                             </h3>
-                            <div t-if="o.invitaciones_ids" class="row" style="margin-top: 10px;">
-                                <table class="table">
+                            <div t-if="o.invitaciones_ids" style="margin-top: 10px;">
+                                <table class="table" style="width: 100%;">
                                     <thead style="background-color: #eef1f6;">
-                                        <tr>
+                                        <tr style="text-align: left;">
                                             <th>Invitado</th>
                                             <th>DNI</th>
                                             <th>Válida hasta</th>
@@ -93,12 +115,12 @@
 
                             <h3 style="border-bottom: 3px solid blue; margin-top: 30px;">
                                 CONSENTIMIENTO BIOMÉTRICO
-                                <span class="badge bg-primary" t-esc="len(o.consentimiento_biometrico_ids)"/>
+                                <span class="badge bg-primary" style="color: white; padding: 2px 8px; border-radius: 10px; font-size: 12px; background-color: #0d6efd;" t-esc="len(o.consentimiento_biometrico_ids)"/>
                             </h3>
-                            <div t-if="o.consentimiento_biometrico_ids" class="row" style="margin-top: 10px;">
-                                <table class="table">
+                            <div t-if="o.consentimiento_biometrico_ids" style="margin-top: 10px;">
+                                <table class="table" style="width: 100%;">
                                     <thead style="background-color: #eef1f6;">
-                                        <tr>
+                                        <tr style="text-align: left;">
                                             <th>Estado</th>
                                             <th>Fecha de firma</th>
                                             <th>Renovación</th>
@@ -118,15 +140,6 @@
                                 </table>
                             </div>
                             <p t-if="not o.consentimiento_biometrico_ids">Sin consentimientos registrados.</p>
-                        </div>
-                        <div style="page-break-before: always;" class="text-center">
-                            <h3 style="font-size: 18px; color: #333333; border-bottom: 3px solid violet;"> <strong>RESUMEN EJECUTIVO</strong> </h3>
-                            <h2 style="color: #1a237e; font-size: 34px;"><strong><span t-esc="len(o.beneficiarios_ids)"/></strong></h2>
-                            <p>BENEFICIARIOS</p>
-                            <h2 style="color: #1a237e; font-size: 34px;"><strong><span t-esc="len(o.invitaciones_ids)"/></strong></h2>
-                            <p>INVITACIONES EMITIDAS</p>
-                            <h2 style="color: #1a237e; font-size: 34px;"><strong><span t-esc="'Sí' if o.bTieneRostro else 'No'"/></strong></h2>
-                            <p>ROSTRO REGISTRADO Y CONSENTIMIENTO VIGENTE</p>
                         </div>
 
                     </div>
