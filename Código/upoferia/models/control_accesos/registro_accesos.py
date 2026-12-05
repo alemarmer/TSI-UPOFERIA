@@ -111,7 +111,7 @@ class RegistroAccesos(models.Model):
 
         
     def action_print_registro_acceso(self):
-            self.ensure_one()
+            resgistros = self or self.search([]) # con este cambio si en el list no esta ninguno seleccionado se seleccionan todos en vez de petar
             report = self.env.ref('upoferia.action_upoferia_registro_acceso_report',raise_if_not_found=False)
             if not report:
                 report = self.env['ir.actions.report'].search(
@@ -125,4 +125,4 @@ class RegistroAccesos(models.Model):
                     "ni un reporte con report_name='upoferia.upoferia_registro_acceso_template'."
                 )
             
-            return report.report_action(self)
+            return report.report_action(resgistros)

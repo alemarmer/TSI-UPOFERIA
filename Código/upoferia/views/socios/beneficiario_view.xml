@@ -36,7 +36,7 @@
                         <field name="sParentesco"/>
                         <group string="Reconocimiento facial">
                             <field name="bTieneRostro" readonly="1" widget="boolean"/>
-                            <button name="action_registrar_cara" type="object" class="btn btn-primary" string="Registrar cara" invisible="not id"/>
+                            <button name="action_registrar_cara" type="object" class="btn btn-primary" string="Registrar cara" invisible="not beneficiario_id"/>
                         </group>
                         <group string="Código QR">
                             <field name="binImagenQR" widget="binary" filename="sQrNombre"/>
