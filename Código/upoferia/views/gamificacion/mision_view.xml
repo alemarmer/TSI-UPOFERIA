@@ -5,13 +5,12 @@
         <field name="name">upoferia.gamificacion.mision.list</field>
         <field name="model">upoferia.mision</field>
         <field name="arch" type="xml">
-            <field name="descripcion" widget="upoferia_detalle_mision"/>
-                <field name="completada" string="Estado" widget="upoferia_estado_mision"/>
+            <list string="Misiones">
                 <field name="titulo"/>
-                <field name="descripcion"/>
+                <field name="descripcion" widget="upoferia_detalle_mision"/>
                 <field name="fecha_max"/>
                 <field name="exp_adquirida"/>
-                <field name="completada"/>
+                <field name="completada" string="Estado" widget="upoferia_estado_mision"/>
             </list>
         </field>
     </record>
