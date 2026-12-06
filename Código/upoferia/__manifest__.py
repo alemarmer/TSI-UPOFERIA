@@ -51,6 +51,8 @@ Long description of module's purpose
         'upoferia/static/src/gamificacion/nivel_socio.xml',
         'upoferia/static/src/gamificacion/estado_mision.js',
         'upoferia/static/src/gamificacion/estado_mision.xml',
+        'upoferia/static/src/gamificacion/bonificacion_racha.js',
+        'upoferia/static/src/gamificacion/bonificacion_racha.xml',
     ],
 },
 }
