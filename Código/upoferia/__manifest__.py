@@ -18,7 +18,8 @@ Long description of module's purpose
     'version': '0.1',
 
     # any module necessary for this one to work correctly
-    'depends': ['base'],
+    'depends': ['base',
+                'web',],
 
     # always loaded
     'data': [
@@ -39,7 +40,18 @@ Long description of module's purpose
         'views/incidencia_view.xml',
         'views/mantenimiento_view.xml',
         'views/menuCasetasEIncidencias.xml',
+        'views/acciones_owl_casetas.xml',
+        'report/informe_inspeccion.xml',
     ],
+
+    'assets': {
+        'web.assets_backend': [
+            'upoferia/static/src/components/**/*',
+        ],
+        'web.report_assets_common': [
+            'upoferia/static/src/reports/**/*',
+        ],
+    },
     # only loaded in demonstration mode
     'demo': [
         'demo/demo.xml',
