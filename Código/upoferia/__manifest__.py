@@ -45,6 +45,11 @@ Long description of module's purpose
         'demo/gamificacion_demo.xml',
     ],
     'application': True,    
-    
+    'assets': {
+    'web.assets_backend': [
+        'upoferia/static/src/gamificacion/nivel_socio.js',
+        'upoferia/static/src/gamificacion/nivel_socio.xml',
+    ],
+},
 }
 
