@@ -9,6 +9,7 @@ class Persona(models.Model):
     _name = 'upoferia.socios.persona'
     _description = 'Persona'
     _rec_name = 'sDni'
+    _rec_names_search = 'sNombre'
     
     sDni = fields.Char(string="DNI", size=9, required=True)
     sNombre = fields.Char("Nombre")
