@@ -1,0 +1,9 @@
+id,sReferencia,dFecha,sPrioridad,sEstado,punto_control_id/id,mobiliario_id/id,servicio_id/id
+incidencia_1,INC-2026-001,2026-11-28,urgente,en_curso,punto_control_4,mobiliario_caseta_2,
+incidencia_2,INC-2026-002,2026-11-28,alta,resuelta,punto_control_1,,
+incidencia_3,INC-2026-003,2026-11-30,alta,abierta,punto_control_6,,
+incidencia_4,INC-2026-004,2026-11-30,media,en_curso,punto_control_9,,
+incidencia_5,INC-2026-005,2026-12-02,media,abierta,,,servicio_1
+incidencia_6,INC-2026-006,2026-12-03,baja,abierta,,mobiliario_caseta_5,
+incidencia_7,INC-2026-007,2026-11-25,baja,resuelta,,mobiliario_caseta_1,
+incidencia_8,INC-2026-008,2026-12-04,alta,abierta,,,servicio_2

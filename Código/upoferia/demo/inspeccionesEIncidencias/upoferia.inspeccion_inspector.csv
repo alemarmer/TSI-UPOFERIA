@@ -1,0 +1,7 @@
+id,inspeccion_id/id,inspector_id/id,sRol
+inspeccion_inspector_1,inspeccion_1,inspector_1,"Responsable"
+inspeccion_inspector_2,inspeccion_1,inspector_2,"Apoyo técnico"
+inspeccion_inspector_3,inspeccion_2,inspector_3,"Responsable"
+inspeccion_inspector_4,inspeccion_3,inspector_1,"Responsable"
+inspeccion_inspector_5,inspeccion_5,inspector_2,"Responsable"
+inspeccion_inspector_6,inspeccion_7,inspector_1,"Responsable"

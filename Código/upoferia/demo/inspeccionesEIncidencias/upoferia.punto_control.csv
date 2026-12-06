@@ -1,0 +1,15 @@
+id,inspeccion_id/id,iNumeroPunto,sDescripcion,elemento_seguridad_id/id,sResultado,sObservaciones
+punto_control_1,inspeccion_1,1,"Extintor con la revisión al día",elemento_seguridad_1,no_superado,"La revisión caducó en octubre de 2026."
+punto_control_2,inspeccion_1,2,"Botiquín completo y accesible",elemento_seguridad_2,superado,
+punto_control_3,inspeccion_1,3,"Salidas de emergencia libres",,superado,
+punto_control_4,inspeccion_1,4,"Cableado del cuadro eléctrico protegido",,no_superado,"Cables sin canaleta junto a la barra. Hay que protegerlos antes de la apertura."
+punto_control_5,inspeccion_1,5,"Instalación de gas",,no_aplica,"La caseta no tiene cocina de gas."
+punto_control_6,inspeccion_2,1,"Carné de manipulador de alimentos del personal",,no_superado,"Dos trabajadores de cocina sin carné."
+punto_control_7,inspeccion_2,2,"Temperatura de la cámara frigorífica",,superado,
+punto_control_8,inspeccion_2,3,"Detector de humo en la cocina",elemento_seguridad_5,superado,
+punto_control_9,inspeccion_2,4,"Luz de emergencia de la salida",elemento_seguridad_4,no_superado,"No enciende y la revisión está caducada."
+punto_control_10,inspeccion_3,1,"Cartel de aforo visible en la entrada",,superado,
+punto_control_11,inspeccion_3,2,"Recuento de aforo en hora punta",,superado,
+punto_control_12,inspeccion_3,3,"Extintor accesible",elemento_seguridad_6,superado,
+punto_control_13,inspeccion_5,1,"Cuadro eléctrico con interruptor diferencial",,,
+punto_control_14,inspeccion_5,2,"Toma de tierra de la instalación",,,

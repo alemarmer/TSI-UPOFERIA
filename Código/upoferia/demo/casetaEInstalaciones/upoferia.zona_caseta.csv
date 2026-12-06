@@ -1,0 +1,8 @@
+id,caseta_id/id,sNombre,sTipo,fSuperficieM2
+zona_caseta_1,caseta_1,"Comedor",comedor,60.0
+zona_caseta_2,caseta_1,"Barra",barra,18.0
+zona_caseta_3,caseta_1,"Pista de baile",baile,25.0
+zona_caseta_4,caseta_2,"Comedor",comedor,45.0
+zona_caseta_5,caseta_2,"Cocina",cocina,12.0
+zona_caseta_6,caseta_3,"Comedor",comedor,40.0
+zona_caseta_7,caseta_4,"Barra",barra,15.0

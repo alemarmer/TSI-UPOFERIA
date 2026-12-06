@@ -55,6 +55,19 @@ Long description of module's purpose
     # only loaded in demonstration mode
     'demo': [
         'demo/demo.xml',
+        'demo/casetaEInstalaciones/upoferia.caseta.csv',
+        'demo/casetaEInstalaciones/upoferia.zona_caseta.csv',
+        'demo/casetaEInstalaciones/upoferia.mesa.csv',
+        'demo/casetaEInstalaciones/upoferia.mobiliario_caseta.csv',
+        'demo/casetaEInstalaciones/upoferia.elemento_seguridad.csv',
+        'demo/casetaEInstalaciones/upoferia.licencia.csv',
+        'demo/casetaEInstalaciones/upoferia.llave.csv',
+        'demo/inspeccionesEIncidencias/upoferia.inspector.csv',
+        'demo/inspeccionesEIncidencias/upoferia.inspeccion.csv',
+        'demo/inspeccionesEIncidencias/upoferia.inspeccion_inspector.csv',
+        'demo/inspeccionesEIncidencias/upoferia.punto_control.csv',
+        'demo/inspeccionesEIncidencias/upoferia.incidencia.csv',
+        'demo/inspeccionesEIncidencias/upoferia.mantenimiento.csv',
     ],
 }
 
