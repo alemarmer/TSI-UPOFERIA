@@ -5,12 +5,17 @@
             <t t-foreach="docs" t-as="o">
                 <t t-call="web.external_layout">
                     <div class="page informe_clan">
-
                         <style>
                             .informe_clan h2 {
                                 color: #23465a;
                                 border-bottom: 2px solid #23465a;
                                 padding-bottom: 6px;
+                            }
+
+                            .informe_clan h3 {
+                                color: #23465a;
+                                margin-top: 20px;
+                                page-break-after: avoid;
                             }
 
                             .informe_clan table {
@@ -26,47 +31,42 @@
                             }
 
                             .informe_clan th {
+                                width: 30%;
                                 background-color: #e5edf1;
                             }
                         </style>
 
                         <h2>Informe de clan</h2>
-
-                        <p>
-                            <strong>Clan:</strong>
-                            <span t-field="o.nombre"/>
-                        </p>
-                        <p>
-                            <strong>Fecha de creación:</strong>
-                            <span t-field="o.fecha_creacion"/>
-                        </p>
-                        <p t-if="o.lider_id">
-                            <strong>Líder:</strong>
-                            <span t-field="o.lider_id"/>
-                        </p>
-                        <p>
-                            <strong>Experiencia total:</strong>
-                            <span t-field="o.experiencia_total"/> XP
-                        </p>
-
-                        <h3>Miembros del clan</h3>
-
-                        <table t-if="o.socio_ids">
-                            <thead>
-                                <tr>
-                                    <th>Nombre</th>
-                                    <th>DNI</th>
-                                </tr>
-                            </thead>
+                        <table>
                             <tbody>
-                                <tr t-foreach="o.socio_ids" t-as="socio">
-                                    <td><span t-field="socio.nombre"/></td>
-                                    <td><span t-field="socio.dni"/></td>
+                                <tr>
+                                    <th>Nombre del clan</th>
+                                    <td><span t-field="o.nombre"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Fecha de creación</th>
+                                    <td><span t-field="o.fecha_creacion"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Líder</th>
+                                    <td>
+                                        <span t-if="o.lider_id"
+                                              t-field="o.lider_id"/>
+                                        <span t-else="">Sin asignar</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Experiencia total</th>
+                                    <td><span t-field="o.experiencia_total"/> XP</td>
                                 </tr>
                             </tbody>
                         </table>
-                        <p t-else="">Este clan todavía no tiene miembros.</p>
 
+                        <h3>Miembros del clan</h3>
+                        <p t-if="o.socio_ids">
+                            <span t-field="o.socio_ids"/>
+                        </p>
+                        <p t-else="">Todavía no hay miembros registrados en este clan.</p>
                     </div>
                 </t>
             </t>
