@@ -6,7 +6,7 @@
         <field name="model">upoferia.clan</field>
         <field name="arch" type="xml">
             <list string="Clanes">
-                <field name="nombre "/>
+                <field name="nombre"/>
                 <field name="fecha_creacion"/>
                 <field name="experiencia_total"/>
             </list>
@@ -21,7 +21,7 @@
             <form string="Clanes">
                 <sheet>
                     <group>
-                        <field name="nombre "/>
+                        <field name="nombre"/>
                         <field name="fecha_creacion"/>
                         <field name="experiencia_total"/>
                     </group>
