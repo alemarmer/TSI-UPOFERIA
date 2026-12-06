@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="upoferia_temporada_pase_template">
+        <t t-call="web.html_container">
+
+            <t t-set="recompensas"
+               t-value="docs.env['upoferia.recompensa'].search([], order='nivel_requerido, nombre')"/>
+
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page informe_temporada">
+
+                        <style>
+                            .informe_temporada h2 {
+                                color: #23465a;
+                                border-bottom: 2px solid #23465a;
+                                padding-bottom: 6px;
+                            }
+
+                            .informe_temporada h3 {
+                                margin-top: 20px;
+                                page-break-after: avoid;
+                            }
+
+                            .informe_temporada table {
+                                width: 100%;
+                                border-collapse: collapse;
+                            }
+
+                            .informe_temporada th,
+                            .informe_temporada td {
+                                border: 1px solid #9aa8af;
+                                padding: 6px 8px;
+                                text-align: left;
+                            }
+
+                            .informe_temporada th {
+                                background-color: #e5edf1;
+                            }
+
+                            .informe_temporada tr {
+                                page-break-inside: avoid;
+                            }
+                        </style>
+
+                        <h2>Informe de temporada de pase</h2>
+
+                        <p>
+                            <strong>Temporada:</strong>
+                            <span t-field="o.nombre"/>
+                        </p>
+                        <p>
+                            <strong>Fecha de inicio:</strong>
+                            <span t-field="o.fecha_inicio"/>
+                        </p>
+                        <p>
+                            <strong>Fecha de fin:</strong>
+                            <span t-field="o.fecha_fin"/>
+                        </p>
+
+                        <h3>Participantes de la temporada</h3>
+
+                        <table t-if="o.registro_xp_ids">
+                            <thead>
+                                <tr>
+                                    <th>Socio</th>
+                                    <th>XP ganada en la temporada</th>
+                                    <th>Nivel del socio</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.registro_xp_ids" t-as="registro">
+                                    <td><span t-field="registro.socio_id"/></td>
+                                    <td><span t-field="registro.xp_ganada"/></td>
+                                    <td><span t-field="registro.nivel"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-else="">Esta temporada todavía no tiene participantes.</p>
+
+                        <h3>Catálogo de recompensas por nivel</h3>
+
+                        <table t-if="recompensas">
+                            <thead>
+                                <tr>
+                                    <th>Nivel requerido</th>
+                                    <th>Recompensa</th>
+                                    <th>Descripción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="recompensas" t-as="recompensa">
+                                    <td><span t-field="recompensa.nivel_requerido"/></td>
+                                    <td><span t-field="recompensa.nombre"/></td>
+                                    <td><span t-field="recompensa.descripcion"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-else="">Todavía no hay recompensas en el catálogo.</p>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
