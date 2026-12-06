@@ -27,6 +27,8 @@ Long description of module's purpose
         'reports/reports.xml',
         'reports/socio_report.xml',
         'reports/registro_accesos_report.xml',
+        'reports/consentimiento_biometrico_report.xml',
+        'reports/tipo_socio_report.xml',
         'views/socios/persona_view.xml',
         'views/socios/socio_view.xml',
         'views/socios/beneficiario_view.xml',

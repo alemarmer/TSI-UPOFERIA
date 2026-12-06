@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="upoferia_consentimiento_biometrico_template">
+        <t t-call="web.html_container">
+            <t t-set="o" t-value="docs[0]"/>
+            <t t-set="hoy" t-value="time.strftime('%Y-%m-%d')"/>
+            <t t-set="consentimientos" t-value="docs.sorted('dFechaRenovacion')"/>
+            <t t-set="revocados" t-value="docs.filtered(lambda c: not c.bEstado)"/>
+            <t t-set="caducados" t-value="docs.filtered(lambda c: c.bEstado and c.dFechaRenovacion and str(c.dFechaRenovacion) &lt; hoy)"/>
+            <t t-set="vigentes" t-value="docs.filtered(lambda c: c.bEstado and (not c.dFechaRenovacion or str(c.dFechaRenovacion) &gt;= hoy))"/>
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h1 style="color: #1a237e; border-bottom: 3px solid #1a237e; padding-bottom: 6px;">INFORME DE CONSENTIMIENTOS BIOMÉTRICOS</h1>
+                    <h3 style="font-size: 12px; color: #999999; padding-bottom: 5px;">Generado el <span t-esc="time.strftime('%d/%m/%Y %H:%M')"/></h3>
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 15px;">
+                            <tr>
+                                <td style="width: 25%; text-align: center; padding: 10px; background-color: #eef1f6; border: 1px solid #dee2e6;">
+                                    <div style="font-size: 22px; font-weight: bold; color: #1a237e;"><span t-esc="len(consentimientos)"/></div>
+                                    <div style="font-size: 11px; color: #6c757d;">CONSENTIMIENTOS</div>
+                                </td>
+                                <td style="width: 25%; text-align: center; padding: 10px; background-color: #eef1f6; border: 1px solid #dee2e6;">
+                                    <div style="font-size: 22px; font-weight: bold; color: green;"><span t-esc="len(vigentes)"/></div>
+                                    <div style="font-size: 11px; color: #6c757d;">VIGENTES</div>
+                                </td>
+                                <td style="width: 25%; text-align: center; padding: 10px; background-color: #eef1f6; border: 1px solid #dee2e6;">
+                                    <div style="font-size: 22px; font-weight: bold; color: #f0a500;"><span t-esc="len(caducados)"/></div>
+                                    <div style="font-size: 11px; color: #6c757d;">CADUCADOS</div>
+                                </td>
+                                <td style="width: 25%; text-align: center; padding: 10px; background-color: #eef1f6; border: 1px solid #dee2e6;">
+                                    <div style="font-size: 22px; font-weight: bold; color: red;"><span t-esc="len(revocados)"/></div>
+                                    <div style="font-size: 11px; color: #6c757d;">REVOCADOS</div>
+                                </td>
+                            </tr>
+                        </table>
+                    <h3 style="border-bottom: 3px solid blue; font-size: 15px; text-transform: uppercase; letter-spacing: 1px; padding-bottom: 5px; margin-bottom: 12px;">
+                        DETALLE <span class="badge" style="color: white; padding: 2px 8px; border-radius: 10px; font-size: 12px; background-color: #0d6efd;" t-esc="len(consentimientos)"/>
+                    </h3>
+                    <table class="table" style="width: 100%; font-size: 12px;">
+                        <thead style="background-color: #eef1f6;">
+                                <tr style="text-align: left;">
+                                    <th>Persona</th>
+                                    <th>DNI</th>
+                                    <th>Fecha de firma</th>
+                                    <th>Renovación</th>
+                                    <th>Datos biométricos</th>
+                                    <th>Situación</th>
+                                </tr>
+                            </thead>
+                        <tbody>
+                            <t t-foreach="consentimientos" t-as="c">
+                                <t t-set="situacion" t-value="'Revocado' if not c.bEstado else ('Caducado' if c.dFechaRenovacion and str(c.dFechaRenovacion) &lt; hoy else 'Vigente')"/>
+                                <tr style="page-break-inside: avoid;">
+                                    <td><span t-esc="c.persona_id.sNombre or '-'"/></td>
+                                    <td><span t-esc="c.persona_id.sDni or '-'"/></td>
+                                    <td><span t-if="c.dFechaFirma" t-field="c.dFechaFirma"/><span t-else="">-</span></td>
+                                    <td><span t-if="c.dFechaRenovacion" t-field="c.dFechaRenovacion"/><span t-else="">-</span></td>
+                                    <td><span t-esc="'Sí' if c.sDatosBiometricos else 'No'"/></td>
+                                    <td t-att-style="'color: green;' if situacion == 'Vigente' else ('color: #f0a500;' if situacion == 'Caducado' else 'color: red;')"><span t-esc="situacion"/></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

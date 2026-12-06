@@ -36,3 +36,20 @@ class TipoSocio(models.Model):
     def _check_limite_credito(self):
         if self.fLimiteCredito < 0:
             raise models.ValidationError('El límite de crédito no puede ser negativo.')
+        
+    def action_print_tipo_socio(self):
+            TipoSocio = self or self.search([])
+            report = self.env.ref('upoferia.action_upoferia_socio_report',raise_if_not_found=False)
+            if not report:
+                report = self.env['ir.actions.report'].search(
+                    [('report_name','=','upoferia.upoferia_socio_template')], limit=1
+                )
+            
+            if not report:
+                from odoo.exceptions import UserError
+                raise UserError(
+                    "No se encontró la accion del informe 'upoferia.action_upoferia_socio_report' "
+                    "ni un reporte con report_name='upoferia.upoferia_socio_template'."
+                )
+            
+            return report.report_action(TipoSocio)

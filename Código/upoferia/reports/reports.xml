@@ -9,7 +9,7 @@
     <field name="binding_model_id" ref="model_upoferia_socios_socio"/>
     <field name="binding_type">report</field>
   </record>
-  
+
   <record id="action_upoferia_registro_acceso_report" model="ir.actions.report">
     <field name="name">Informe de Registro de Acceso</field>
     <field name="model">upoferia.control_accesos.registro_accesos</field>
@@ -17,6 +17,26 @@
     <field name="report_name">upoferia.upoferia_registro_acceso_template</field>
     <field name="print_report_name">'Registro de Acceso - %s' % (object.id)</field>
     <field name="binding_model_id" ref="model_upoferia_control_accesos_registro_accesos"/>
+    <field name="binding_type">report</field>
+  </record>
+
+  <record id="action_upoferia_consentimiento_biometrico_report" model="ir.actions.report">
+    <field name="name">Informe de Consentimientos Biométricos</field>
+    <field name="model">upoferia.socios.consentimiento_biometrico</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">upoferia.upoferia_consentimiento_biometrico_template</field>
+    <field name="print_report_name">'Consentimientos biométricos'</field>
+    <field name="binding_model_id" ref="model_upoferia_socios_consentimiento_biometrico"/>
+    <field name="binding_type">report</field>
+  </record>
+
+  <record id="action_upoferia_tipo_socio_report" model="ir.actions.report">
+    <field name="name">Informe de Tipo de Socio</field>
+    <field name="model">upoferia.socios.tipo_socio</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">upoferia.upoferia_tipo_socio_template</field>
+    <field name="print_report_name">'Tipo de socio - %s' % (object.sName)</field>
+    <field name="binding_model_id" ref="model_upoferia_socios_tipo_socio"/>
     <field name="binding_type">report</field>
   </record>
 </odoo>

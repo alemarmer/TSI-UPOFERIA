@@ -6,6 +6,9 @@
         <field name="model">upoferia.socios.consentimiento_biometrico</field>
         <field name="arch" type="xml">
             <list string="Consentimiento biometrico">
+                <header>
+                    <button name="action_print_consentimiento_biometrico" type="object" class="btn-primary" string="Informe Consentimiento Biometrico - PDF" display="always"/>
+                </header>
                 <field name="persona_id"/>
                 <field name="bEstado"/>
                 <field name="dFechaFirma"/>
@@ -21,9 +24,10 @@
         <field name="model">upoferia.socios.consentimiento_biometrico</field>
         <field name="arch" type="xml">
             <form string="Consentimiento biometrico">
-            <header>
+                <header>
                     <button name="btn_revocar_consentimiento" type="object" string="Revocar consentimiento" invisible="not bEstado"/>
                     <button name="btn_aprobar_consentimiento" type="object" string="Aprobar consentimiento" invisible="bEstado"/>
+                    <button name="action_print_consentimiento_biometrico" type="object" class="btn-primary" string="Informe Consentimiento Biometrico - PDF"/>
                 </header>
                 <sheet>
                     <group>

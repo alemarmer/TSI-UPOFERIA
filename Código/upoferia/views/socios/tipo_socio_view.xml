@@ -6,6 +6,9 @@
         <field name="model">upoferia.socios.tipo_socio</field>
         <field name="arch" type="xml">
             <list string="Tipo de socio">
+                <header>
+                    <button name="action_print_tipo_socio" type="object" class="btn-primary" string="Informe Tipos de Socio - PDF" display="always"/>
+                </header>
                 <field name="sName"/>
                 <field name="fMultiplicadorXP"/>
                 <field name="fCuota"/>
@@ -22,6 +25,9 @@
         <field name="model">upoferia.socios.tipo_socio</field>
         <field name="arch" type="xml">
             <form string="Tipo de socio">
+                <header>
+                    <button name="action_print_tipo_socio" type="object" class="btn-primary" string="Informe Tipos de Socio - PDF"/>
+                </header>
                 <sheet>
                     <group>
                         <field name="sName"/>
