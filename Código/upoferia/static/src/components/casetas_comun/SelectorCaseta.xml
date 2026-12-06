@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.SelectorCaseta" owl="1">
+        <div class="o_upo_selector">
+            <label class="o_upo_selector_etiqueta">
+                <i class="fa fa-home me-1"/> Caseta
+            </label>
+            <select class="form-select o_upo_selector_lista" t-on-change="onCambio">
+                <option value="0" t-att-selected="!props.casetaId">Todas las casetas</option>
+                <t t-foreach="props.casetas" t-as="oCaseta" t-key="oCaseta.id">
+                    <option t-att-value="oCaseta.id" t-att-selected="oCaseta.id === props.casetaId" t-esc="oCaseta.sNombre"/>
+                </t>
+            </select>
+        </div>
+    </t>
+</templates>

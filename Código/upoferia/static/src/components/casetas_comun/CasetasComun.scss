@@ -1,0 +1,169 @@
+
+$casetas-granate: #7a1f2b;
+$casetas-oro: #e8b04a;
+$casetas-verde: #2e7d4f;
+$casetas-rojo: #c0392b;
+$casetas-ambar: #c98a0b;
+$casetas-azul: #2f80c2;
+$casetas-gris: #7b8794;
+
+.o_upo_clicable {
+    cursor: pointer;
+}
+
+.o_upo_pantalla {
+    padding: 24px 32px 40px;
+    overflow: auto;
+    background-color: #f6f4f1;
+}
+
+.o_upo_cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 3px solid $casetas-oro;
+}
+
+.o_upo_antetitulo {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: $casetas-ambar;
+}
+
+.o_upo_titulo {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: $casetas-granate;
+}
+
+.o_upo_bloque {
+    padding: 18px 20px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.o_upo_bloque_titulo {
+    margin: 0 0 14px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: $casetas-granate;
+}
+
+.o_upo_vacio {
+    padding: 12px;
+    font-style: italic;
+    color: $casetas-gris;
+    background-color: #f5f7fa;
+    border-radius: 6px;
+}
+
+.o_upo_vacio_ok {
+    font-style: normal;
+    color: $casetas-verde;
+    background-color: #eaf6ee;
+}
+
+.o_upo_tabla {
+    margin: 0;
+
+    thead th {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #52606d;
+    }
+
+    tbody tr:hover td {
+        background-color: #fdf6e7;
+    }
+}
+
+.o_upo_selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.o_upo_selector_etiqueta {
+    margin: 0;
+    font-weight: 600;
+    color: #3e4c59;
+    white-space: nowrap;
+}
+
+.o_upo_selector_lista {
+    min-width: 220px;
+}
+
+.o_upo_kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.o_upo_kpi {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    border-left: 5px solid $casetas-gris;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+    &.o_upo_clicable:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
+}
+
+.o_upo_kpi_icono {
+    flex: 0 0 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: #ffffff;
+    background-color: $casetas-gris;
+}
+
+.o_upo_kpi_valor {
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1;
+    color: #1f2933;
+}
+
+.o_upo_kpi_titulo {
+    margin-top: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #52606d;
+}
+
+.o_upo_kpi_detalle {
+    margin-top: 2px;
+    font-size: 0.75rem;
+    color: $casetas-gris;
+}
+
+@each $sNombre, $sColor in (granate: $casetas-granate, verde: $casetas-verde, rojo: $casetas-rojo, ambar: $casetas-ambar, azul: $casetas-azul) {
+    .o_upo_kpi_#{$sNombre} {
+        border-left-color: $sColor;
+
+        .o_upo_kpi_icono {
+            background-color: $sColor;
+        }
+    }
+}

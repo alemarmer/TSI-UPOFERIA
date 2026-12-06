@@ -1,0 +1,49 @@
+
+$casetas-azul: #2f80c2;
+$casetas-gris: #7b8794;
+
+.o_upo_prioridad {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+    margin: 0 -8px;
+    border-radius: 6px;
+
+    &:hover {
+        background-color: #fdf6e7;
+    }
+}
+
+.o_upo_prioridad_nombre {
+    width: 70px;
+    font-weight: 600;
+    color: #3e4c59;
+}
+
+.o_upo_prioridad_pista {
+    flex: 1;
+    height: 22px;
+    background-color: #f0f2f5;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.o_upo_prioridad_barra {
+    height: 100%;
+    min-width: 2px;
+    border-radius: 4px;
+    transition: width 0.4s ease;
+}
+
+.o_upo_prioridad_urgente { background-color: #b91c1c; }
+.o_upo_prioridad_alta { background-color: #d97706; }
+.o_upo_prioridad_media { background-color: $casetas-azul; }
+.o_upo_prioridad_baja { background-color: $casetas-gris; }
+
+.o_upo_prioridad_valor {
+    width: 28px;
+    text-align: right;
+    font-weight: 800;
+    color: #1f2933;
+}

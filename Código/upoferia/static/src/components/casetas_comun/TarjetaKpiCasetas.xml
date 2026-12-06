@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.TarjetaKpiCasetas" owl="1">
+        <div t-attf-class="o_upo_kpi o_upo_kpi_{{ props.color }} {{ props.onClick ? 'o_upo_clicable' : '' }}"
+             t-on-click="onClickTarjeta">
+            <div class="o_upo_kpi_icono">
+                <i t-attf-class="fa {{ props.icono }}"/>
+            </div>
+            <div>
+                <div class="o_upo_kpi_valor" t-esc="props.valor"/>
+                <div class="o_upo_kpi_titulo" t-esc="props.titulo"/>
+                <div t-if="props.detalle" class="o_upo_kpi_detalle" t-esc="props.detalle"/>
+            </div>
+        </div>
+    </t>
+</templates>
