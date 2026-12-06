@@ -1,0 +1,4 @@
+id,numero_y_fecha_inicio/id,iNumeroCopia,sEstado,dFechaEntrega,dFechaBaja
+copia_llave_1,asignacion_taquilla_1,1,activa,2026-11-20,
+copia_llave_2,asignacion_taquilla_1,2,perdida,2026-11-20,2026-11-28
+copia_llave_3,asignacion_taquilla_2,1,activa,2026-11-22,

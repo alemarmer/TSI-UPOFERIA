@@ -41,6 +41,30 @@
             'views/patrocinios/servicio_proveedor_view.xml',
             'views/patrocinios/tecnico_view.xml',
             'views/menu.xml',
+            'views/casetaEInstalaciones/caseta_view.xml',
+            'views/casetaEInstalaciones/zona_caseta_view.xml',
+            'views/casetaEInstalaciones/mesa_view.xml',
+            'views/casetaEInstalaciones/mobiliario_caseta_view.xml',
+            'views/casetaEInstalaciones/elemento_seguridad_view.xml',
+            'views/casetaEInstalaciones/licencia_view.xml',
+            'views/casetaEInstalaciones/llave_view.xml',
+            'views/casetaEInstalaciones/copia_llave_view.xml',
+            'views/inspeccionesEIncidencias/inspector_view.xml',
+            'views/inspeccionesEIncidencias/inspeccion_view.xml',
+            'views/inspeccionesEIncidencias/inspeccion_inspector_view.xml',
+            'views/inspeccionesEIncidencias/punto_control_view.xml',
+            'views/inspeccionesEIncidencias/incidencia_view.xml',
+            'views/inspeccionesEIncidencias/mantenimiento_view.xml',
+            'views/menuCasetasEIncidencias.xml',
+            'views/acciones_owl_casetas.xml',
+            'reports/inspeccionesEIncidencias/informe_inspeccion.xml',
+            'demo/casetaEInstalaciones/upoferia.caseta.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
+            'demo/casetaEInstalaciones/upoferia.zona_caseta.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
+            'demo/casetaEInstalaciones/upoferia.mesa.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
+            'demo/casetaEInstalaciones/upoferia.mobiliario_caseta.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
+            'demo/casetaEInstalaciones/upoferia.elemento_seguridad.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
+            'demo/casetaEInstalaciones/upoferia.licencia.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
+            'demo/casetaEInstalaciones/upoferia.llave.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
             'demo/compras/upoferia.tipo_transaccion.csv', # Los tipos de transaccion (PED, ALB, FAC, ABO, CON) se cargan siempre porque los necesita el modulo.
             'demo/proveedores/upoferia.categoria_proveedor.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
             'demo/proveedores/upoferia.proveedor.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
@@ -53,15 +77,22 @@
             'demo/patrocinios/upoferia.patrocinio.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
             'demo/compras/upoferia.transaccion.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
             'demo/compras/upoferia.linea_transaccion.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
+            'demo/inspeccionesEIncidencias/upoferia.inspector.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
+            'demo/inspeccionesEIncidencias/upoferia.inspeccion.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
+            'demo/inspeccionesEIncidencias/upoferia.inspeccion_inspector.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
+            'demo/inspeccionesEIncidencias/upoferia.punto_control.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
+            'demo/inspeccionesEIncidencias/upoferia.incidencia.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
+            'demo/inspeccionesEIncidencias/upoferia.mantenimiento.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
         ],
     # only loaded in demonstration mode
     'demo': [
     ],
     'assets': {
         'web.assets_backend': [
-            'upoferia/static/src/components/*/*.js',
-            'upoferia/static/src/components/*/*.xml',
-            'upoferia/static/src/components/*/*.scss',
+            'upoferia/static/src/components/**/*',
+        ],
+        'web.report_assets_common': [
+            'upoferia/static/src/reports/**/*',
         ],
     },
     'application': True,
