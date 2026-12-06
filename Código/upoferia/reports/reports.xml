@@ -17,5 +17,14 @@
     <field name="report_name">upoferia.upoferia_temporada_pase_template</field>
     <field name="binding_model_id" ref="model_upoferia_temporada_pase"/>
     <field name="binding_type">report</field>
-</record>
+    </record>
+    <!-- Reporte de clan -->
+    <record id="action_report_clan" model="ir.actions.report">
+        <field name="name">Informe de clan</field>
+        <field name="model">upoferia.clan</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">upoferia.upoferia_clan_template</field>
+        <field name="binding_model_id" ref="model_upoferia_clan"/>
+        <field name="binding_type">report</field>
+    </record>
 </odoo>
