@@ -4,11 +4,27 @@
     <field name="model">upoferia.bonificacion</field>
     <field name="arch" type="xml">
       <form string="Bonificaciones">
+        <header>
+          <button name="btn_desactivar" type="object" string="Desactivar" invisible="not bActiva" />
+          <button name="btn_activar" type="object" string="Activar" invisible="bActiva" />
+        </header>
         <sheet layout="auto">
           <group>
-            <field name="sNombre" placeholder="Socio de honor" />
-            <field name="fPorcentajeDescuento" />
+            <group>
+              <field name="sNombre" placeholder="Socio de honor" />
+              <field name="fPorcentajeDescuento" />
+              <field name="bActiva" widget="boolean_toggle" />
+            </group>
+            <group>
+              <field name="iNumCuotas" />
+              <field name="fTotalDescontado" />
+            </group>
           </group>
+          <notebook>
+            <page name="cuotas" string="Cuotas">
+              <field name="cuota_ids" readonly="1" />
+            </page>
+          </notebook>
         </sheet>
       </form>
     </field>
@@ -18,9 +34,12 @@
     <field name="name">upoferia.bonificacion.list</field>
     <field name="model">upoferia.bonificacion</field>
     <field name="arch" type="xml">
-      <list string="Bonificaciones">
+      <list string="Bonificaciones" decoration-muted="not bActiva">
         <field name="sNombre" />
         <field name="fPorcentajeDescuento" />
+        <field name="iNumCuotas" />
+        <field name="fTotalDescontado" sum="Total" />
+        <field name="bActiva" widget="boolean_toggle" />
       </list>
     </field>
   </record>

@@ -4,14 +4,21 @@
     <field name="model">upoferia.metodo_pago</field>
     <field name="arch" type="xml">
       <form string="Métodos de pago">
+        <header>
+          <button name="btn_desactivar" type="object" string="Desactivar" invisible="not bActivo" />
+          <button name="btn_activar" type="object" string="Activar" invisible="bActivo" />
+        </header>
         <sheet layout="auto">
           <group>
             <group>
               <field name="sNombre" placeholder="Tarjeta" />
               <field name="fComisionPorcentaje" />
+              <field name="bActivo" widget="boolean_toggle" />
             </group>
             <group>
-              <field name="bActivo" />
+              <field name="iNumMovimientos" />
+              <field name="fTotalMovido" />
+              <field name="fTotalComisiones" />
             </group>
           </group>
         </sheet>
@@ -23,10 +30,13 @@
     <field name="name">upoferia.metodo_pago.list</field>
     <field name="model">upoferia.metodo_pago</field>
     <field name="arch" type="xml">
-      <list string="Métodos de pago">
+      <list string="Métodos de pago" decoration-muted="not bActivo">
         <field name="sNombre" />
         <field name="fComisionPorcentaje" />
-        <field name="bActivo" />
+        <field name="iNumMovimientos" />
+        <field name="fTotalMovido" sum="Total" />
+        <field name="fTotalComisiones" sum="Total" />
+        <field name="bActivo" widget="boolean_toggle" />
       </list>
     </field>
   </record>

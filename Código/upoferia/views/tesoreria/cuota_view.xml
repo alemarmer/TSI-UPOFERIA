@@ -4,11 +4,18 @@
     <field name="model">upoferia.cuota</field>
     <field name="arch" type="xml">
       <form string="Cuotas">
+        <header>
+          <button name="btn_registrar_pago" type="object" string="Registrar pago" class="oe_highlight" invisible="fImportePendiente &lt;= 0" />
+          <button name="btn_actualizar_importe" type="object" string="Actualizar importe" invisible="fImportePagado &gt; 0" />
+          <button name="btn_renovar" type="object" string="Renovar" />
+          <field name="selEstadoPago" widget="statusbar" />
+        </header>
         <sheet layout="auto">
           <group>
             <group>
               <field name="sReferencia" placeholder="CUO-2026-001" />
               <field name="iEjercicio" />
+              <field name="socio_id" />
               <field name="tipo_cuota_id" />
               <field name="bonificacion_id" />
             </group>
@@ -16,6 +23,17 @@
               <field name="dFechaEmision" />
               <field name="dFechaVencimiento" />
               <field name="selPeriodicidad" />
+            </group>
+          </group>
+          <group string="Importes">
+            <group>
+              <field name="fImporteBase" />
+              <field name="fDescuento" />
+              <field name="fImporteFinal" />
+            </group>
+            <group>
+              <field name="fImportePagado" />
+              <field name="fImportePendiente" />
             </group>
           </group>
           <notebook>
@@ -40,6 +58,9 @@
         <field name="dFechaEmision" />
         <field name="dFechaVencimiento" />
         <field name="selPeriodicidad" />
+        <field name="fImporteFinal" sum="Total" />
+        <field name="fImportePendiente" sum="Pendiente" />
+        <field name="selEstadoPago" widget="badge" decoration-success="selEstadoPago == 'pagada'" decoration-warning="selEstadoPago == 'parcial'" decoration-danger="selEstadoPago == 'vencida'" />
       </list>
     </field>
   </record>

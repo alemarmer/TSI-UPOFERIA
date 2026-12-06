@@ -4,19 +4,42 @@
     <field name="model">upoferia.ticket</field>
     <field name="arch" type="xml">
       <form string="Tickets">
+        <header>
+          <button name="btn_cobrar" type="object" string="Cobrar" class="oe_highlight" invisible="selEstado != 'abierto'" />
+          <button name="btn_aplicar_tarifa" type="object" string="Recalcular precios" invisible="selEstado != 'abierto'" />
+          <button name="btn_reabrir" type="object" string="Reabrir" invisible="selEstado == 'abierto' or bCobrado" />
+          <button name="btn_anular" type="object" string="Anular" invisible="selEstado == 'anulado' or bCobrado" />
+          <field name="selEstado" widget="statusbar" />
+        </header>
         <sheet layout="auto">
           <group>
             <group>
-              <field name="sReferencia" placeholder="TCK-2026-001" />
+              <field name="sReferencia" placeholder="TCK-2026-0001" />
               <field name="dtFecha" />
+              <field name="tarifa_id" />
             </group>
             <group>
-              <field name="tarifa_id" />
+              <field name="fTotal" />
+              <field name="iNumUnidades" />
+              <field name="iXpTotal" />
+              <field name="bCobrado" />
             </group>
           </group>
           <notebook>
             <page name="lineas" string="Líneas">
-              <field name="linea_ids" />
+              <field name="linea_ids" readonly="selEstado != 'abierto'">
+                <list editable="bottom">
+                  <field name="iNumeroLinea" readonly="1" />
+                  <field name="producto_id" />
+                  <field name="iCantidad" />
+                  <field name="fPrecioUnitario" />
+                  <field name="fSubtotal" sum="Total" />
+                  <field name="iXp" />
+                </list>
+              </field>
+            </page>
+            <page name="movimientos" string="Cobro">
+              <field name="movimiento_ids" readonly="1" />
             </page>
           </notebook>
         </sheet>
@@ -32,6 +55,9 @@
         <field name="sReferencia" />
         <field name="dtFecha" />
         <field name="tarifa_id" />
+        <field name="iNumUnidades" />
+        <field name="fTotal" sum="Total" />
+        <field name="selEstado" widget="badge" decoration-info="selEstado == 'abierto'" decoration-success="selEstado == 'cobrado'" decoration-danger="selEstado == 'anulado'" />
       </list>
     </field>
   </record>
@@ -54,6 +80,9 @@
       <search>
         <field name="sReferencia" />
         <field name="tarifa_id" />
+        <filter name="search_abiertos" string="Abiertos" domain="[('selEstado','=','abierto')]" />
+        <filter name="search_cobrados" string="Cobrados" domain="[('selEstado','=','cobrado')]" />
+        <filter name="search_anulados" string="Anulados" domain="[('selEstado','=','anulado')]" />
         <separator orientation="vertical" />
         <group expand="0" string="Agrupar por...">
           <filter name="group_by_tarifa" string="Tarifa" context="{'group_by':'tarifa_id'}" />

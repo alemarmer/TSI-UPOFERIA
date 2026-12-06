@@ -4,17 +4,24 @@
     <field name="model">upoferia.producto</field>
     <field name="arch" type="xml">
       <form string="Productos">
+        <header>
+          <button name="btn_desactivar" type="object" string="Retirar de la venta" invisible="not bActivo" />
+          <button name="btn_activar" type="object" string="Poner a la venta" invisible="bActivo" />
+        </header>
         <sheet layout="auto">
           <group>
             <group>
-              <field name="sCodigoInterno" placeholder="CERV-01" />
               <field name="sNombre" />
+              <field name="sCodigoInterno" placeholder="CERV-01" />
               <field name="tipo_producto_id" />
-              <field name="sAlergenos" />
+              <field name="sAlergenos" placeholder="gluten, lacteos" />
+              <field name="bActivo" widget="boolean_toggle" />
             </group>
             <group>
               <field name="fPrecioSocio" />
               <field name="iXpOtorgada" />
+              <field name="iUnidadesVendidas" />
+              <field name="fTotalVendido" />
             </group>
           </group>
         </sheet>
@@ -26,12 +33,15 @@
     <field name="name">upoferia.producto.list</field>
     <field name="model">upoferia.producto</field>
     <field name="arch" type="xml">
-      <list string="Productos">
+      <list string="Productos" decoration-muted="not bActivo">
         <field name="sCodigoInterno" />
         <field name="sNombre" />
         <field name="tipo_producto_id" />
         <field name="fPrecioSocio" />
         <field name="iXpOtorgada" />
+        <field name="iUnidadesVendidas" sum="Total" />
+        <field name="fTotalVendido" sum="Total" />
+        <field name="bActivo" widget="boolean_toggle" />
       </list>
     </field>
   </record>

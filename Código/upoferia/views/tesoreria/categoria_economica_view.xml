@@ -4,11 +4,29 @@
     <field name="model">upoferia.categoria_economica</field>
     <field name="arch" type="xml">
       <form string="Categorías económicas">
+        <header>
+          <button name="btn_clasificar_movimientos" type="object" string="Clasificar movimientos sin categoría" class="oe_highlight" />
+        </header>
         <sheet layout="auto">
           <group>
-            <field name="sNombre" placeholder="Suministros" />
-            <field name="selTipo" />
+            <group>
+              <field name="sNombre" placeholder="Suministros" />
+              <field name="selTipo" />
+            </group>
+            <group>
+              <field name="fTotalPrevisto" />
+              <field name="fTotalRealizado" />
+              <field name="iNumMovimientos" />
+            </group>
           </group>
+          <notebook>
+            <page name="lineas" string="Líneas de presupuesto">
+              <field name="linea_presupuesto_ids" readonly="1" />
+            </page>
+            <page name="movimientos" string="Movimientos">
+              <field name="movimiento_ids" readonly="1" />
+            </page>
+          </notebook>
         </sheet>
       </form>
     </field>
@@ -21,6 +39,8 @@
       <list string="Categorías económicas">
         <field name="sNombre" />
         <field name="selTipo" />
+        <field name="fTotalPrevisto" sum="Total" />
+        <field name="fTotalRealizado" sum="Total" />
       </list>
     </field>
   </record>

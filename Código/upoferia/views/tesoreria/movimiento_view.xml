@@ -5,7 +5,10 @@
     <field name="arch" type="xml">
       <form string="Movimientos">
         <header>
-          <field name="selEstado" widget="statusbar" options="{'clickable': '1'}" />
+          <button name="btn_cargar_importe" type="object" string="Cargar importe" invisible="selEstado != 'borrador'" />
+          <button name="btn_confirmar" type="object" string="Confirmar" class="oe_highlight" invisible="selEstado != 'borrador'" />
+          <button name="btn_anular" type="object" string="Anular" invisible="selEstado == 'anulado'" />
+          <field name="selEstado" widget="statusbar" />
         </header>
         <sheet layout="auto">
           <group>
@@ -13,22 +16,37 @@
               <field name="sReferencia" placeholder="MOV-2026-001" />
               <field name="dFecha" />
               <field name="selTipo" />
+              <field name="selNaturaleza" />
               <field name="fImporte" />
               <field name="sConcepto" />
-              <field name="sPeriodo" />
+              <field name="sPeriodo" invisible="selTipo not in ('liquidacion_cuenta', 'nomina')" />
             </group>
             <group>
               <field name="metodo_pago_id" />
-              <field name="caja_id" />
-              <field name="cuenta_bancaria_id" />
+              <field name="caja_id" invisible="cuenta_bancaria_id" />
+              <field name="cuenta_bancaria_id" invisible="caja_id" />
               <field name="categoria_economica_id" />
+              <field name="fComision" />
+              <field name="fImporteNeto" />
             </group>
           </group>
           <group>
-            <field name="cuota_id" />
-            <field name="ticket_id" />
-            <field name="linea_presupuesto_id" />
+            <group>
+              <field name="cuota_id" invisible="selTipo != 'cuota_socio'" />
+              <field name="ticket_id" invisible="selTipo != 'consumo_barra'" />
+              <field name="socio_id" />
+              <field name="empleado_id" invisible="selTipo != 'nomina'" />
+            </group>
+            <group>
+              <field name="linea_presupuesto_id" />
+              <field name="liquidacion_id" readonly="1" invisible="not liquidacion_id" />
+            </group>
           </group>
+          <notebook invisible="selTipo != 'liquidacion_cuenta'">
+            <page name="liquidados" string="Movimientos liquidados">
+              <field name="movimiento_liquidado_ids" readonly="1" />
+            </page>
+          </notebook>
         </sheet>
       </form>
     </field>
@@ -44,8 +62,9 @@
         <field name="selTipo" />
         <field name="sConcepto" />
         <field name="metodo_pago_id" />
-        <field name="fImporte" sum="Total" />
-        <field name="selEstado" />
+        <field name="fImporte" />
+        <field name="fImporteFirmado" sum="Saldo" />
+        <field name="selEstado" widget="badge" decoration-success="selEstado == 'confirmado'" decoration-danger="selEstado == 'anulado'" />
       </list>
     </field>
   </record>

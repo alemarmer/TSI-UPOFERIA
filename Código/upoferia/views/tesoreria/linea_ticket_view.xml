@@ -14,6 +14,9 @@
             <group>
               <field name="iCantidad" />
               <field name="fPrecioUnitario" />
+              <field name="fSubtotal" />
+              <field name="iXp" />
+              <field name="selEstadoTicket" />
             </group>
           </group>
         </sheet>
@@ -31,6 +34,7 @@
         <field name="producto_id" />
         <field name="iCantidad" sum="Total" />
         <field name="fPrecioUnitario" />
+        <field name="fSubtotal" sum="Total" />
       </list>
     </field>
   </record>
@@ -42,6 +46,7 @@
       <graph string="Productos vendidos" type="bar">
         <field name="producto_id" />
         <field name="iCantidad" type="measure" />
+        <field name="fSubtotal" type="measure" />
       </graph>
     </field>
   </record>

@@ -4,6 +4,10 @@
     <field name="model">upoferia.linea_presupuesto</field>
     <field name="arch" type="xml">
       <form string="Líneas de presupuesto">
+        <header>
+          <button name="btn_imputar_movimientos" type="object" string="Imputar movimientos" class="oe_highlight" invisible="selEstadoPresupuesto == 'borrador'" />
+          <field name="selEstadoPresupuesto" widget="statusbar" />
+        </header>
         <sheet layout="auto">
           <group>
             <group>
@@ -14,6 +18,16 @@
             <group>
               <field name="selTipo" />
               <field name="fImportePrevisto" />
+            </group>
+          </group>
+          <group string="Ejecución">
+            <group>
+              <field name="fImporteRealizado" />
+              <field name="fDesviacion" />
+            </group>
+            <group>
+              <field name="fPorcentajeEjecucion" widget="progressbar" />
+              <field name="bExcedida" />
             </group>
           </group>
           <notebook>
@@ -30,12 +44,15 @@
     <field name="name">upoferia.linea_presupuesto.list</field>
     <field name="model">upoferia.linea_presupuesto</field>
     <field name="arch" type="xml">
-      <list string="Líneas de presupuesto">
+      <list string="Líneas de presupuesto" decoration-danger="bExcedida">
         <field name="presupuesto_id" />
         <field name="sConcepto" />
         <field name="selTipo" />
         <field name="categoria_economica_id" />
         <field name="fImportePrevisto" sum="Total" />
+        <field name="fImporteRealizado" sum="Total realizado" />
+        <field name="fPorcentajeEjecucion" widget="progressbar" />
+        <field name="bExcedida" column_invisible="1" />
       </list>
     </field>
   </record>
@@ -48,6 +65,7 @@
         <field name="categoria_economica_id" type="row" />
         <field name="selTipo" type="col" />
         <field name="fImportePrevisto" type="measure" />
+        <field name="fImporteRealizado" type="measure" />
       </pivot>
     </field>
   </record>

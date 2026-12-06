@@ -4,17 +4,29 @@
     <field name="model">upoferia.cuenta_bancaria</field>
     <field name="arch" type="xml">
       <form string="Cuentas bancarias">
+        <header>
+          <button name="btn_desactivar" type="object" string="Desactivar" invisible="not bActiva" />
+          <button name="btn_activar" type="object" string="Activar" invisible="bActiva" />
+        </header>
         <sheet layout="auto">
           <group>
             <group>
               <field name="sIban" placeholder="ES91 2100 0418 4502 0005 1332" />
+              <field name="sIbanFormateado" />
               <field name="sBanco" />
               <field name="sTitular" />
+              <field name="bActiva" widget="boolean_toggle" />
             </group>
             <group>
-              <field name="bActiva" />
+              <field name="fSaldo" />
+              <field name="iNumMovimientos" />
             </group>
           </group>
+          <notebook>
+            <page name="movimientos" string="Movimientos">
+              <field name="movimiento_ids" readonly="1" />
+            </page>
+          </notebook>
         </sheet>
       </form>
     </field>
@@ -24,11 +36,12 @@
     <field name="name">upoferia.cuenta_bancaria.list</field>
     <field name="model">upoferia.cuenta_bancaria</field>
     <field name="arch" type="xml">
-      <list string="Cuentas bancarias">
-        <field name="sIban" />
+      <list string="Cuentas bancarias" decoration-muted="not bActiva">
+        <field name="sIbanFormateado" />
         <field name="sBanco" />
         <field name="sTitular" />
-        <field name="bActiva" />
+        <field name="fSaldo" sum="Total" />
+        <field name="bActiva" widget="boolean_toggle" />
       </list>
     </field>
   </record>

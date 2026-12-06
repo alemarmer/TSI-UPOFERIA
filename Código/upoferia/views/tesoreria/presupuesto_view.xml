@@ -5,7 +5,11 @@
     <field name="arch" type="xml">
       <form string="Presupuestos">
         <header>
-          <field name="selEstado" widget="statusbar" options="{'clickable': '1'}" />
+          <button name="btn_aprobar" type="object" string="Aprobar" class="oe_highlight" invisible="selEstado != 'borrador'" />
+          <button name="btn_volver_borrador" type="object" string="Volver a borrador" invisible="selEstado != 'aprobado'" />
+          <button name="btn_cerrar" type="object" string="Cerrar" invisible="selEstado != 'aprobado'" />
+          <button name="btn_crear_siguiente" type="object" string="Crear el del año siguiente" invisible="selEstado == 'borrador'" />
+          <field name="selEstado" widget="statusbar" />
         </header>
         <sheet layout="auto">
           <group>
@@ -16,6 +20,20 @@
             <group>
               <field name="dFechaInicio" />
               <field name="dFechaFin" />
+            </group>
+          </group>
+          <group string="Resumen">
+            <group string="Previsto">
+              <field name="fIngresosPrevistos" />
+              <field name="fGastosPrevistos" />
+              <field name="fSaldoPrevisto" />
+            </group>
+            <group string="Real">
+              <field name="fIngresosReales" />
+              <field name="fGastosReales" />
+              <field name="fSaldoReal" />
+              <field name="fPorcentajeEjecucion" widget="progressbar" />
+              <field name="iNumLineasExcedidas" />
             </group>
           </group>
           <notebook>
@@ -37,7 +55,10 @@
         <field name="sNombre" />
         <field name="dFechaInicio" />
         <field name="dFechaFin" />
-        <field name="selEstado" />
+        <field name="fSaldoPrevisto" />
+        <field name="fSaldoReal" />
+        <field name="fPorcentajeEjecucion" widget="progressbar" />
+        <field name="selEstado" widget="badge" decoration-info="selEstado == 'borrador'" decoration-success="selEstado == 'aprobado'" />
       </list>
     </field>
   </record>

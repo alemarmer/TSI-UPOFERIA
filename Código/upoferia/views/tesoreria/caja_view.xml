@@ -4,16 +4,29 @@
     <field name="model">upoferia.caja</field>
     <field name="arch" type="xml">
       <form string="Cajas">
+        <header>
+          <button name="btn_desactivar" type="object" string="Desactivar" invisible="not bActiva" />
+          <button name="btn_activar" type="object" string="Activar" invisible="bActiva" />
+        </header>
         <sheet layout="auto">
           <group>
             <group>
               <field name="sNombre" placeholder="Caja barra principal" />
-              <field name="sUbicacion" />
+              <field name="sUbicacion" required="bActiva" />
+              <field name="bActiva" widget="boolean_toggle" />
             </group>
             <group>
-              <field name="bActiva" />
+              <field name="fIngresos" />
+              <field name="fGastos" />
+              <field name="fSaldo" />
+              <field name="iNumMovimientos" />
             </group>
           </group>
+          <notebook>
+            <page name="movimientos" string="Movimientos">
+              <field name="movimiento_ids" readonly="1" />
+            </page>
+          </notebook>
         </sheet>
       </form>
     </field>
@@ -23,10 +36,11 @@
     <field name="name">upoferia.caja.list</field>
     <field name="model">upoferia.caja</field>
     <field name="arch" type="xml">
-      <list string="Cajas">
+      <list string="Cajas" decoration-muted="not bActiva">
         <field name="sNombre" />
         <field name="sUbicacion" />
-        <field name="bActiva" />
+        <field name="fSaldo" sum="Total" />
+        <field name="bActiva" widget="boolean_toggle" />
       </list>
     </field>
   </record>
@@ -40,7 +54,7 @@
           <t t-name="card">
             <field name="sNombre" class="fw-bold fs-5" />
             <field name="sUbicacion" />
-            <field name="bActiva" />
+            <field name="fSaldo" />
           </t>
         </templates>
       </kanban>

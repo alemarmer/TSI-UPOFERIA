@@ -4,10 +4,20 @@
     <field name="model">upoferia.tipo_producto</field>
     <field name="arch" type="xml">
       <form string="Tipos de producto">
+        <header>
+          <button name="btn_mover_productos_al_padre" type="object" string="Mover productos al tipo padre" invisible="not padre_id" />
+        </header>
         <sheet layout="auto">
           <group>
-            <field name="sNombre" placeholder="Bebidas" />
-            <field name="padre_id" />
+            <group>
+              <field name="sNombre" placeholder="Bebidas" />
+              <field name="padre_id" />
+            </group>
+            <group>
+              <field name="sRuta" />
+              <field name="iNivel" />
+              <field name="iNumProductos" />
+            </group>
           </group>
           <notebook>
             <page name="productos" string="Productos">
@@ -24,8 +34,10 @@
     <field name="model">upoferia.tipo_producto</field>
     <field name="arch" type="xml">
       <list string="Tipos de producto">
+        <field name="sRuta" />
         <field name="sNombre" />
         <field name="padre_id" />
+        <field name="iNumProductos" sum="Total" />
       </list>
     </field>
   </record>

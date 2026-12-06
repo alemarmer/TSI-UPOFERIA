@@ -4,10 +4,22 @@
     <field name="model">upoferia.tarifa</field>
     <field name="arch" type="xml">
       <form string="Tarifas">
+        <header>
+          <button name="btn_desactivar" type="object" string="Desactivar" invisible="not bActiva" />
+          <button name="btn_activar" type="object" string="Activar" invisible="bActiva" />
+        </header>
         <sheet layout="auto">
           <group>
-            <field name="sNombre" placeholder="Tarifa socio" />
-            <field name="sMoneda" placeholder="EUR" />
+            <group>
+              <field name="sNombre" placeholder="Tarifa socio" />
+              <field name="sMoneda" placeholder="EUR" />
+              <field name="fPorcentajeAjuste" />
+              <field name="bActiva" widget="boolean_toggle" />
+            </group>
+            <group>
+              <field name="iNumTickets" />
+              <field name="fTotalVendido" />
+            </group>
           </group>
           <notebook>
             <page name="tickets" string="Tickets">
@@ -23,9 +35,13 @@
     <field name="name">upoferia.tarifa.list</field>
     <field name="model">upoferia.tarifa</field>
     <field name="arch" type="xml">
-      <list string="Tarifas">
+      <list string="Tarifas" decoration-muted="not bActiva">
         <field name="sNombre" />
         <field name="sMoneda" />
+        <field name="fPorcentajeAjuste" />
+        <field name="iNumTickets" />
+        <field name="fTotalVendido" sum="Total" />
+        <field name="bActiva" widget="boolean_toggle" />
       </list>
     </field>
   </record>
