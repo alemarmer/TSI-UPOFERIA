@@ -25,6 +25,7 @@
         <field name="name">upoferia.gamificacion.registro_xp.form</field>
         <field name="model">upoferia.registro_xp</field>
         <field name="nivel" widget="upoferia_nivel_socio"/>
+        <field name="progreso_nivel" widget="upoferia_progreso_nivel"/>
         <field name="arch" type="xml">
             <form string="Registros de XP">
                 <sheet>
