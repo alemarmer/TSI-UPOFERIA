@@ -9,6 +9,7 @@
         <field name="sNombre"/>
         <field name="sEspecialidad"/>
         <field name="bActiva"/>
+        <field name="iTareasPendientes"/>
       </list>
     </field>
   </record>
@@ -24,6 +25,7 @@
               <field name="sNombre"/>
               <field name="sEspecialidad"/>
               <field name="bActiva"/>
+              <field name="iTareasPendientes"/>
             </group>
           </group>
           <notebook>
@@ -33,6 +35,14 @@
                   <field name="sNombre"/>
                   <field name="fase_montaje_id"/>
                   <field name="selEstado"/>
+                </list>
+              </field>
+            </page>
+            <page name="miembros" string="Miembros">
+              <field name="cuadrilla_empleado_ids">
+                <list editable="bottom">
+                  <field name="empleado_id"/>
+                  <field name="bEsJefe"/>
                 </list>
               </field>
             </page>

@@ -22,6 +22,9 @@
                                 <td><strong>Fechas: </strong> <span t-field="o.dFechaInicio" /> - <span t-field="o.dFechaFin" /></td>
                                 <td><strong>Estado: </strong> <span t-field="o.selEstado" /></td>
                             </tr>
+                            <tr>
+                                <td colspan="2"><strong>Zona de caseta: </strong> <span t-field="o.zona_caseta_id" /></td>
+                            </tr>
                         </table>
 
                         <!-- Resumen del plan -->

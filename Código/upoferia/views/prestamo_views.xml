@@ -26,6 +26,8 @@
           <button name="btn_submit_to_solicitado" string="Solicitar" type="object" class="oe_highlight"/>
           <button name="btn_submit_to_en_curso" string="Iniciar préstamo" type="object" class="oe_highlight"/>
           <button name="btn_submit_to_devuelto" string="Marcar devuelto" type="object" class="oe_highlight"/>
+          <button name="btn_devolver_todo" string="Devolver todo" type="object" class="oe_highlight"/>
+          <button name="action_imprimir" string="Imprimir (PDF)" type="object" class="btn-primary"/>
           <field name="selEstado" widget="statusbar"/>
         </header>
         <sheet>
@@ -34,6 +36,8 @@
               <field name="sReferencia"/>
               <field name="sResponsable"/>
               <field name="fImporte"/>
+              <field name="proveedor_id"/>
+              <field name="transaccion_id"/>
             </group>
             <group string="Fechas">
               <field name="dFechaInicio"/>

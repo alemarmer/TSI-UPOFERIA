@@ -21,6 +21,9 @@
     <field name="model">upoferia.material</field>
     <field name="arch" type="xml">
       <form string="Material">
+        <header>
+          <button name="action_imprimir" string="Imprimir (PDF)" type="object" class="btn-primary"/>
+        </header>
         <sheet>
           <group>
             <group string="Material">
@@ -92,6 +95,12 @@
     <field name="help" type="html">
       <p class="o_view_nocontent_smiling_face">Crea el primer material</p>
     </field>
+  </record>
+
+  <!-- Componente OWL: Gestor de material -->
+  <record id="action_owl_GestorMaterial_js" model="ir.actions.client">
+    <field name="name">Gestor de material</field>
+    <field name="tag">owl.action_GestorMaterial_js</field>
   </record>
 
 </odoo>

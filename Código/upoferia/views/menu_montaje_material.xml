@@ -16,6 +16,7 @@
   <menuitem name="Material y Préstamos" id="upoferia_menu_material" parent="upoferia_montaje_material_menu_root" sequence="20"/>
   <menuitem name="Categorías de material" id="upoferia_categoria_material_menu" parent="upoferia_menu_material" action="upoferia_categoria_material_action"/>
   <menuitem name="Materiales" id="upoferia_material_menu" parent="upoferia_menu_material" action="upoferia_material_action"/>
+  <menuitem name="Gestor de material" id="upoferia_gestor_material_menu" parent="upoferia_menu_material" action="action_owl_GestorMaterial_js"/>
   <menuitem name="Uso de material" id="upoferia_uso_material_menu" parent="upoferia_menu_material" action="upoferia_uso_material_action"/>
   <menuitem name="Préstamos" id="upoferia_prestamo_menu" parent="upoferia_menu_material" action="upoferia_prestamo_action"/>
   <menuitem name="Líneas de préstamo" id="upoferia_prestamo_linea_menu" parent="upoferia_menu_material" action="upoferia_prestamo_linea_action"/>

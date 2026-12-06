@@ -19,6 +19,10 @@
                                 <td><strong>Fecha de devolución: </strong> <span t-field="o.dFechaDevolucion" /></td>
                                 <td><strong>Importe: </strong> <span t-field="o.fImporte" /> €</td>
                             </tr>
+                            <tr>
+                                <td><strong>Proveedor: </strong> <span t-field="o.proveedor_id" /></td>
+                                <td><strong>Transacción: </strong> <span t-field="o.transaccion_id" /></td>
+                            </tr>
                         </table>
 
                         <h4 style="margin-top: 30px;">Material prestado</h4>

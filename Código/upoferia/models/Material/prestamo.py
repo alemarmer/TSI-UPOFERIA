@@ -22,9 +22,9 @@ class Prestamo(models.Model):
     sResponsable = fields.Char(string='Responsable')
 
     # Relaciones
-    # PENDIENTE DE INTEGRAR CON COMPRAS (necesitan upoferia.proveedor y upoferia.transaccion):
-    # proveedor_id = fields.Many2one('upoferia.proveedor', string='Proveedor')
-    # transaccion_id = fields.Many2one('upoferia.transaccion', string='Transacción (contrato)')
+    # Relaciones con Compras (Pablo)
+    proveedor_id = fields.Many2one('upoferia.proveedor', string='Proveedor')
+    transaccion_id = fields.Many2one('upoferia.transaccion', string='Transacción (contrato)')
     prestamo_linea_ids = fields.One2many('upoferia.prestamo_linea', 'prestamo_id', string='Líneas')
 
     _sql_constraints = [

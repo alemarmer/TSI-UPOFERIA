@@ -1,8 +1,5 @@
 # -*- coding: utf-8 -*-
 
-# PENDIENTE DE INTEGRAR CON RRHH: este modelo necesita upoferia.empleado, que es de otro.
-# No se importa en montaje/__init__.py hasta que se integre (entonces se descomenta esa línea).
-
 from odoo import models, fields, api
 
 class CuadrillaEmpleado(models.Model):
@@ -14,7 +11,7 @@ class CuadrillaEmpleado(models.Model):
 
     # Relaciones
     cuadrilla_id = fields.Many2one('upoferia.cuadrilla', string='Cuadrilla', required=True)
-    empleado_id = fields.Many2one('upoferia.empleado', string='Empleado', required=True)
+    empleado_id = fields.Many2one('upoferia.rrhh.empleado', string='Empleado', required=True)
 
     _sql_constraints = [
         ('miembro_unique', 'UNIQUE(cuadrilla_id, empleado_id)', 'Ese empleado ya pertenece a la cuadrilla.'),

@@ -20,8 +20,8 @@ class PlanMontaje(models.Model):
     sResponsable = fields.Char(string='Responsable')
 
     # Relaciones
-    # PENDIENTE DE INTEGRAR CON INFRAESTRUCTURA (necesita upoferia.zona_caseta):
-    # zona_caseta_id = fields.Many2one('upoferia.zona_caseta', string='Zona de caseta')
+    # Relación con Caseta e instalaciones (Antonio)
+    zona_caseta_id = fields.Many2one('upoferia.zona_caseta', string='Zona de caseta')
     fase_montaje_ids = fields.One2many('upoferia.fase_montaje', 'plan_montaje_id', string='Fases')
 
     _sql_constraints = [

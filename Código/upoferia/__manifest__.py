@@ -19,12 +19,17 @@ Long description of module's purpose
     'license': 'LGPL-3',
 
     # any module necessary for this one to work correctly
-    'depends': ['base'],
+    'depends': ['base', 'web'],
 
     # always loaded
     'data': [
         'security/security.xml',
         'security/ir.model.access.csv',
+        # Informes de Montaje y Material
+        'reports/reports.xml',
+        'reports/prestamo_report.xml',
+        'reports/plan_montaje_report.xml',
+        'reports/material_report.xml',
         'views/views.xml',
         'views/templates.xml',
         # Montaje
@@ -41,11 +46,29 @@ Long description of module's purpose
         'views/prestamo_linea_views.xml',
         # Menús (al final: referencian las acciones)
         'views/menu_montaje_material.xml',
+        # Datos de prueba de Montaje y Material (en orden de dependencias)
+        'demo/upoferia.cuadrilla.csv',
+        'demo/upoferia.plan_montaje.csv',
+        'demo/upoferia.fase_montaje.csv',
+        'demo/upoferia.tarea_montaje.csv',
+        'demo/upoferia.transporte.csv',
+        'demo/upoferia.categoria_material.csv',
+        'demo/upoferia.material.csv',
+        'demo/upoferia.uso_material.csv',
+        'demo/upoferia.prestamo.csv',
+        'demo/upoferia.prestamo_linea.csv',
     ],
     # only loaded in demonstration mode
     'demo': [
         'demo/demo.xml',
     ],
+    'assets': {
+        'web.assets_backend': [
+            'upoferia/static/src/components/*/*.js',
+            'upoferia/static/src/components/*/*.xml',
+            'upoferia/static/src/components/*/*.scss',
+        ],
+    },
     'application': True,
 }
 
