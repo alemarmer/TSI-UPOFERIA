@@ -38,7 +38,7 @@ Long description of module's purpose
         'views/punto_control_view.xml',
         'views/incidencia_view.xml',
         'views/mantenimiento_view.xml',
-        'views/menu.xml',
+        'views/menuCasetasEIncidencias.xml',
     ],
     # only loaded in demonstration mode
     'demo': [
