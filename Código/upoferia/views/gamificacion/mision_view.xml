@@ -6,6 +6,7 @@
         <field name="model">upoferia.mision</field>
         <field name="arch" type="xml">
             <list string="Misiones">
+                <field name="completada" string="Estado" widget="upoferia_estado_mision"/>
                 <field name="titulo"/>
                 <field name="descripcion"/>
                 <field name="fecha_max"/>
