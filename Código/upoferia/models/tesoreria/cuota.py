@@ -154,6 +154,14 @@ class Cuota(models.Model):
             vals['fImporteBase'] = self.env['upoferia.tipo_cuota'].browse(vals['tipo_cuota_id']).fImporte
         return super().write(vals)
 
+    @api.model
+    def _corregir_importes_base(self):
+        """Se ejecuta al instalar o actualizar el módulo (data/tesoreria/actualizar_datos.xml): las cuotas
+        creadas antes de existir fImporteBase lo tienen a 0; se les copia el importe de su tipo de cuota."""
+        sin_importe = self.search([('fImporteBase', '=', 0), ('tipo_cuota_id', '!=', False)])
+        for cuota in sin_importe.filtered(lambda c: c.fImportePagado == 0):
+            cuota.write({'fImporteBase': cuota.tipo_cuota_id.fImporte})
+
     def unlink(self):
         if self.filtered(lambda r: r.fImportePagado > 0):
             raise models.ValidationError('No se pueden borrar cuotas que ya tienen pagos confirmados.')

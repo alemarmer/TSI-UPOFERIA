@@ -17,12 +17,17 @@
     'license': 'LGPL-3',
 
     # any module necessary for this one to work correctly
-    'depends': ['base'],
+    'depends': ['base', 'web'],
 
     # always loaded
     'data': [
         'security/security.xml',
         'security/ir.model.access.csv',
+        # Informes de Tesorería y Barra - Carlos (primero las acciones y después las plantillas)
+        'reports/tesoreria/tesoreria_reports.xml',
+        'reports/tesoreria/presupuesto_report.xml',
+        'reports/tesoreria/cuota_report.xml',
+        'reports/tesoreria/ticket_report.xml',
         # Tesorería - Carlos
         'views/tesoreria/movimiento_view.xml',
         'views/tesoreria/cuota_view.xml',
@@ -41,7 +46,15 @@
         'views/tesoreria/tarifa_view.xml',
         # Menús (al final: referencian las acciones)
         'views/menu.xml',
+        # Corrige datos antiguos al actualizar el módulo - Carlos
+        'data/tesoreria/actualizar_datos.xml',
     ],
+    'assets': {
+        # Estilos de los informes PDF de Tesorería y Barra - Carlos
+        'web.report_assets_common': [
+            'upoferia/static/src/reports/tesoreria/*.scss',
+        ],
+    },
     # only loaded in demonstration mode
     'demo': [
         #'demo/demo.xml',

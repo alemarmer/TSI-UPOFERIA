@@ -1,0 +1,419 @@
+// =====================================================================
+// Estilos de los informes de Tesorería y Barra (Carlos Carneros)
+// Se cargan en el bundle web.report_assets_common, así que todo va dentro
+// de .upo-informe para no afectar a los informes del resto del grupo.
+// wkhtmltopdf usa un WebKit antiguo: nada de flex, grid ni variables CSS;
+// la maquetación se hace con tablas y bloques.
+// =====================================================================
+
+$upo-azul: #0b3a6e;
+$upo-azul-claro: #e8eef6;
+$upo-dorado: #f2b01e;
+$upo-texto: #26303b;
+$upo-gris: #6b7684;
+$upo-borde: #d5dbe3;
+$upo-fondo: #f6f8fa;
+$upo-verde: #1e8a4c;
+$upo-verde-claro: #e3f4ea;
+$upo-rojo: #c0392b;
+$upo-rojo-claro: #fbe7e5;
+$upo-ambar: #b9770e;
+$upo-ambar-claro: #fdf1dc;
+
+.upo-informe {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: $upo-texto;
+    position: relative;
+
+    // ---------------------------------------------------------------
+    // Cabecera
+    // ---------------------------------------------------------------
+    .upo-cabecera {
+        width: 100%;
+        border-bottom: 3px solid $upo-dorado;
+        padding-bottom: 10px;
+        margin-bottom: 18px;
+
+        td { vertical-align: bottom; }
+    }
+
+    .upo-antetitulo {
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: $upo-gris;
+    }
+
+    .upo-titulo {
+        font-size: 24px;
+        font-weight: 700;
+        color: $upo-azul;
+        margin: 2px 0 0 0;
+    }
+
+    .upo-subtitulo {
+        font-size: 13px;
+        color: $upo-gris;
+    }
+
+    .upo-derecha { text-align: right; }
+    .upo-centro { text-align: center; }
+    .upo-numero { text-align: right; white-space: nowrap; }
+    .upo-apagado { color: $upo-gris; }
+    .upo-positivo { color: $upo-verde; }
+    .upo-negativo { color: $upo-rojo; }
+
+    // ---------------------------------------------------------------
+    // Etiquetas de estado
+    // ---------------------------------------------------------------
+    .upo-estado {
+        display: inline-block;
+        padding: 3px 12px;
+        border-radius: 12px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        border: 1px solid $upo-borde;
+        background-color: $upo-fondo;
+        color: $upo-gris;
+    }
+
+    .upo-estado-aprobado, .upo-estado-pagada, .upo-estado-cobrado {
+        background-color: $upo-verde-claro;
+        border-color: $upo-verde;
+        color: $upo-verde;
+    }
+
+    .upo-estado-parcial, .upo-estado-abierto, .upo-estado-borrador {
+        background-color: $upo-ambar-claro;
+        border-color: $upo-ambar;
+        color: $upo-ambar;
+    }
+
+    .upo-estado-vencida, .upo-estado-anulado {
+        background-color: $upo-rojo-claro;
+        border-color: $upo-rojo;
+        color: $upo-rojo;
+    }
+
+    .upo-estado-cerrado, .upo-estado-pendiente {
+        background-color: $upo-azul-claro;
+        border-color: $upo-azul;
+        color: $upo-azul;
+    }
+
+    // ---------------------------------------------------------------
+    // Ficha de datos (dos columnas etiqueta / valor)
+    // ---------------------------------------------------------------
+    .upo-ficha {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 18px;
+
+        td {
+            padding: 5px 8px;
+            border-bottom: 1px solid $upo-borde;
+        }
+
+        .upo-ficha-etiqueta {
+            width: 18%;
+            font-weight: 700;
+            color: $upo-gris;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+    }
+
+    // ---------------------------------------------------------------
+    // Tarjetas de indicadores (KPI)
+    // ---------------------------------------------------------------
+    .upo-kpis {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 8px 0;
+        margin: 0 -8px 20px -8px;
+
+        td {
+            width: 33%;
+            background-color: $upo-fondo;
+            border: 1px solid $upo-borde;
+            border-top: 4px solid $upo-azul;
+            padding: 10px 12px;
+            vertical-align: top;
+        }
+
+        .upo-kpi-verde { border-top-color: $upo-verde; }
+        .upo-kpi-rojo { border-top-color: $upo-rojo; }
+        .upo-kpi-dorado { border-top-color: $upo-dorado; }
+
+        .upo-kpi-etiqueta {
+            font-size: 9.5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: $upo-gris;
+        }
+
+        .upo-kpi-valor {
+            font-size: 19px;
+            font-weight: 700;
+            color: $upo-azul;
+            margin-top: 2px;
+        }
+
+        .upo-kpi-detalle {
+            font-size: 10px;
+            color: $upo-gris;
+        }
+    }
+
+    // ---------------------------------------------------------------
+    // Secciones y tablas de datos
+    // ---------------------------------------------------------------
+    .upo-seccion {
+        font-size: 13px;
+        font-weight: 700;
+        color: $upo-azul;
+        border-left: 4px solid $upo-dorado;
+        padding: 2px 0 2px 8px;
+        margin: 20px 0 8px 0;
+        page-break-after: avoid;
+    }
+
+    .upo-tabla {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 6px;
+
+        thead {
+            display: table-header-group; // repite la cabecera si la tabla salta de página
+        }
+
+        th {
+            background-color: $upo-azul;
+            color: #ffffff;
+            font-size: 9.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 6px 8px;
+            text-align: left;
+        }
+
+        td {
+            padding: 5px 8px;
+            border-bottom: 1px solid $upo-borde;
+            vertical-align: middle;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+
+        tbody tr:nth-child(even) td {
+            background-color: $upo-fondo;
+        }
+
+        tfoot td {
+            font-weight: 700;
+            border-top: 2px solid $upo-azul;
+            border-bottom: none;
+            background-color: $upo-azul-claro;
+        }
+
+        .upo-fila-alerta td {
+            background-color: $upo-rojo-claro;
+        }
+
+        .upo-fila-anulada td {
+            color: $upo-gris;
+            text-decoration: line-through;
+        }
+    }
+
+    .upo-vacio {
+        padding: 10px;
+        text-align: center;
+        color: $upo-gris;
+        font-style: italic;
+        border: 1px dashed $upo-borde;
+    }
+
+    // ---------------------------------------------------------------
+    // Barra de ejecución
+    // ---------------------------------------------------------------
+    .upo-barra {
+        width: 100%;
+        height: 8px;
+        background-color: $upo-borde;
+        border-radius: 4px;
+        overflow: hidden;
+    }
+
+    .upo-barra-relleno {
+        height: 8px;
+        background-color: $upo-azul;
+        border-radius: 4px;
+    }
+
+    .upo-barra-excedida { background-color: $upo-rojo; }
+    .upo-barra-completa { background-color: $upo-verde; }
+
+    // ---------------------------------------------------------------
+    // Resumen de importes (bloque a la derecha)
+    // ---------------------------------------------------------------
+    .upo-resumen {
+        width: 45%;
+        margin-left: 55%;
+        border-collapse: collapse;
+        margin-top: 10px;
+
+        td {
+            padding: 5px 8px;
+        }
+
+        .upo-resumen-total td {
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+            background-color: $upo-azul;
+        }
+
+        .upo-resumen-separador td {
+            border-top: 1px solid $upo-borde;
+        }
+    }
+
+    // ---------------------------------------------------------------
+    // Avisos y notas
+    // ---------------------------------------------------------------
+    .upo-aviso {
+        padding: 8px 12px;
+        margin: 12px 0;
+        border-left: 4px solid $upo-ambar;
+        background-color: $upo-ambar-claro;
+        font-size: 11px;
+    }
+
+    .upo-aviso-peligro {
+        border-left-color: $upo-rojo;
+        background-color: $upo-rojo-claro;
+    }
+
+    .upo-aviso-ok {
+        border-left-color: $upo-verde;
+        background-color: $upo-verde-claro;
+    }
+
+    .upo-pie {
+        margin-top: 26px;
+        padding-top: 8px;
+        border-top: 1px solid $upo-borde;
+        font-size: 9.5px;
+        color: $upo-gris;
+    }
+
+    .upo-firmas {
+        width: 100%;
+        margin-top: 40px;
+
+        td {
+            width: 50%;
+            padding: 0 20px;
+            text-align: center;
+            font-size: 10px;
+            color: $upo-gris;
+        }
+
+        .upo-firma-linea {
+            border-top: 1px solid $upo-texto;
+            padding-top: 4px;
+            margin-top: 45px;
+        }
+    }
+
+    // ---------------------------------------------------------------
+    // Marca de agua (cuota pagada / ticket anulado)
+    // ---------------------------------------------------------------
+    .upo-marca-agua {
+        position: absolute;
+        top: 260px;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        font-size: 90px;
+        font-weight: 700;
+        letter-spacing: 12px;
+        opacity: 0.08;
+        -webkit-transform: rotate(-25deg);
+        transform: rotate(-25deg);
+        z-index: 0;
+    }
+
+    .upo-marca-verde { color: $upo-verde; }
+    .upo-marca-roja { color: $upo-rojo; }
+
+    // ---------------------------------------------------------------
+    // Ticket de barra: formato de recibo centrado
+    // ---------------------------------------------------------------
+    .upo-recibo {
+        width: 62%;
+        margin: 0 auto;
+        padding: 18px 22px;
+        border: 1px solid $upo-borde;
+        border-top: 6px solid $upo-azul;
+        background-color: #ffffff;
+    }
+
+    .upo-recibo-titulo {
+        text-align: center;
+        font-size: 18px;
+        font-weight: 700;
+        color: $upo-azul;
+        letter-spacing: 3px;
+    }
+
+    .upo-recibo-separador {
+        border-top: 1px dashed $upo-gris;
+        margin: 10px 0;
+    }
+
+    .upo-recibo-lineas {
+        width: 100%;
+        border-collapse: collapse;
+
+        td {
+            padding: 3px 0;
+            vertical-align: top;
+        }
+
+        .upo-recibo-alergenos {
+            font-size: 9px;
+            color: $upo-ambar;
+        }
+    }
+
+    .upo-recibo-total {
+        width: 100%;
+
+        td {
+            font-size: 17px;
+            font-weight: 700;
+            color: $upo-azul;
+            padding-top: 4px;
+        }
+    }
+
+    .upo-xp {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 10px;
+        background-color: $upo-dorado;
+        color: $upo-texto;
+        font-weight: 700;
+        font-size: 10px;
+    }
+}

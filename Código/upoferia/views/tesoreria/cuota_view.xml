@@ -8,6 +8,7 @@
           <button name="btn_registrar_pago" type="object" string="Registrar pago" class="oe_highlight" invisible="fImportePendiente &lt;= 0" />
           <button name="btn_actualizar_importe" type="object" string="Actualizar importe" invisible="fImportePagado &gt; 0" />
           <button name="btn_renovar" type="object" string="Renovar" />
+          <button name="%(action_upoferia_cuota_report)d" type="action" string="Imprimir estado" />
           <field name="selEstadoPago" widget="statusbar" />
         </header>
         <sheet layout="auto">

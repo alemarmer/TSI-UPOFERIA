@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tabla de líneas de un tipo (ingresos o gastos). Se llama con t-call pasando lineas y titulo. -->
+    <template id="upoferia_presupuesto_tabla_lineas">
+        <div class="upo-seccion"><t t-esc="titulo" /></div>
+        <t t-if="lineas">
+            <table class="upo-tabla">
+                <thead>
+                    <tr>
+                        <th style="width: 30%;">Concepto</th>
+                        <th style="width: 18%;">Categoría</th>
+                        <th class="upo-numero" style="width: 12%;">Previsto</th>
+                        <th class="upo-numero" style="width: 12%;">Realizado</th>
+                        <th class="upo-numero" style="width: 12%;">Desviación</th>
+                        <th style="width: 16%;">Ejecución</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="lineas" t-as="l">
+                        <tr t-attf-class="{{ 'upo-fila-alerta' if l.bExcedida else '' }}">
+                            <td>
+                                <span t-field="l.sConcepto" />
+                                <span t-if="l.bExcedida" class="upo-negativo"> · excedida</span>
+                            </td>
+                            <td class="upo-apagado"><span t-field="l.categoria_economica_id" /></td>
+                            <td class="upo-numero"><t t-esc="'%.2f' % l.fImportePrevisto" /> €</td>
+                            <td class="upo-numero"><t t-esc="'%.2f' % l.fImporteRealizado" /> €</td>
+                            <td t-attf-class="upo-numero {{ 'upo-apagado' if abs(l.fDesviacion) &lt; 0.005 else ('upo-negativo' if (l.fDesviacion &lt; 0) == (l.selTipo == 'ingreso') else 'upo-positivo') }}">
+                                <t t-esc="'%+.2f' % l.fDesviacion" /> €
+                            </td>
+                            <td>
+                                <div class="upo-barra">
+                                    <div t-attf-class="upo-barra-relleno {{ 'upo-barra-excedida' if l.bExcedida else ('upo-barra-completa' if l.fPorcentajeEjecucion &gt;= 100 else '') }}"
+                                         t-attf-style="width: {{ min(l.fPorcentajeEjecucion, 100) }}%;" />
+                                </div>
+                                <span class="upo-apagado"><t t-esc="'%.0f' % l.fPorcentajeEjecucion" /> %</span>
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="2">Total <t t-esc="titulo.lower()" /></td>
+                        <td class="upo-numero"><t t-esc="'%.2f' % sum(lineas.mapped('fImportePrevisto'))" /> €</td>
+                        <td class="upo-numero"><t t-esc="'%.2f' % sum(lineas.mapped('fImporteRealizado'))" /> €</td>
+                        <td class="upo-numero"><t t-esc="'%+.2f' % sum(lineas.mapped('fDesviacion'))" /> €</td>
+                        <td />
+                    </tr>
+                </tfoot>
+            </table>
+        </t>
+        <div t-else="" class="upo-vacio">No hay líneas de este tipo.</div>
+    </template>
+
+    <template id="upoferia_presupuesto_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <!-- Datos que el informe necesita y no están tal cual en el modelo -->
+                <t t-set="ingresos" t-value="o.linea_ids.filtered(lambda l: l.selTipo == 'ingreso').sorted('fImportePrevisto', reverse=True)" />
+                <t t-set="gastos" t-value="o.linea_ids.filtered(lambda l: l.selTipo == 'gasto').sorted('fImportePrevisto', reverse=True)" />
+                <t t-set="desviaciones" t-value="o.linea_ids.filtered(lambda l: abs(l.fDesviacion) &gt; 0.005).sorted(lambda l: abs(l.fDesviacion), reverse=True)[:5]" />
+                <t t-set="sin_imputar" t-value="o.get_movimientos_sin_imputar()" />
+                <t t-call="web.external_layout">
+                    <div class="page upo-informe">
+                        <div class="oe_structure" />
+
+                        <!-- Cabecera -->
+                        <table class="upo-cabecera">
+                            <tr>
+                                <td>
+                                    <div class="upo-antetitulo">Tesorería · Informe de ejecución presupuestaria</div>
+                                    <div class="upo-titulo" t-field="o.sNombre" />
+                                    <div class="upo-subtitulo">
+                                        Ejercicio <t t-esc="o.iEjercicio" />
+                                        · del <span t-field="o.dFechaInicio" /> al <span t-field="o.dFechaFin" />
+                                    </div>
+                                </td>
+                                <td class="upo-derecha">
+                                    <span t-attf-class="upo-estado upo-estado-{{ o.selEstado }}" t-field="o.selEstado" />
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Indicadores -->
+                        <table class="upo-kpis">
+                            <tr>
+                                <td class="upo-kpi-verde">
+                                    <div class="upo-kpi-etiqueta">Ingresos reales</div>
+                                    <div class="upo-kpi-valor"><t t-esc="'%.2f' % o.fIngresosReales" /> €</div>
+                                    <div class="upo-kpi-detalle">de <t t-esc="'%.2f' % o.fIngresosPrevistos" /> € previstos</div>
+                                </td>
+                                <td class="upo-kpi-rojo">
+                                    <div class="upo-kpi-etiqueta">Gastos reales</div>
+                                    <div class="upo-kpi-valor"><t t-esc="'%.2f' % o.fGastosReales" /> €</div>
+                                    <div class="upo-kpi-detalle">de <t t-esc="'%.2f' % o.fGastosPrevistos" /> € previstos</div>
+                                </td>
+                                <td class="upo-kpi-dorado">
+                                    <div class="upo-kpi-etiqueta">Saldo real</div>
+                                    <div t-attf-class="upo-kpi-valor {{ 'upo-negativo' if o.fSaldoReal &lt; 0 else '' }}">
+                                        <t t-esc="'%.2f' % o.fSaldoReal" /> €
+                                    </div>
+                                    <div class="upo-kpi-detalle">
+                                        previsto <t t-esc="'%.2f' % o.fSaldoPrevisto" /> € ·
+                                        ejecución <t t-esc="'%.0f' % o.fPorcentajeEjecucion" /> %
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Avisos -->
+                        <div t-if="o.iNumLineasExcedidas" class="upo-aviso upo-aviso-peligro">
+                            <strong><t t-esc="o.iNumLineasExcedidas" /> línea(s)</strong> han superado lo previsto.
+                        </div>
+                        <div t-elif="o.linea_ids" class="upo-aviso upo-aviso-ok">
+                            Ninguna línea ha superado lo previsto.
+                        </div>
+                        <div t-if="sin_imputar" class="upo-aviso">
+                            Hay <strong><t t-esc="len(sin_imputar)" /> movimiento(s) confirmados</strong> en el periodo
+                            sin imputar a ninguna línea (saldo <t t-esc="'%+.2f' % sum(sin_imputar.mapped('fImporteFirmado'))" /> €).
+                            Usa «Imputar movimientos» en cada línea para incluirlos.
+                        </div>
+
+                        <!-- Líneas -->
+                        <t t-call="upoferia.upoferia_presupuesto_tabla_lineas">
+                            <t t-set="titulo" t-value="'Ingresos'" />
+                            <t t-set="lineas" t-value="ingresos" />
+                        </t>
+                        <t t-call="upoferia.upoferia_presupuesto_tabla_lineas">
+                            <t t-set="titulo" t-value="'Gastos'" />
+                            <t t-set="lineas" t-value="gastos" />
+                        </t>
+
+                        <!-- Mayores desviaciones -->
+                        <t t-if="desviaciones">
+                            <div class="upo-seccion">Mayores desviaciones</div>
+                            <table class="upo-tabla">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 6%;">#</th>
+                                        <th>Concepto</th>
+                                        <th style="width: 14%;">Tipo</th>
+                                        <th class="upo-numero" style="width: 18%;">Desviación</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="desviaciones" t-as="l">
+                                        <td class="upo-apagado"><t t-esc="l_index + 1" /></td>
+                                        <td><span t-field="l.sConcepto" /></td>
+                                        <td><span t-field="l.selTipo" /></td>
+                                        <td t-attf-class="upo-numero {{ 'upo-apagado' if abs(l.fDesviacion) &lt; 0.005 else ('upo-negativo' if (l.fDesviacion &lt; 0) == (l.selTipo == 'ingreso') else 'upo-positivo') }}">
+                                            <t t-esc="'%+.2f' % l.fDesviacion" /> €
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+
+                        <!-- Resumen -->
+                        <table class="upo-resumen">
+                            <tr>
+                                <td>Ingresos reales</td>
+                                <td class="upo-numero upo-positivo">+<t t-esc="'%.2f' % o.fIngresosReales" /> €</td>
+                            </tr>
+                            <tr>
+                                <td>Gastos reales</td>
+                                <td class="upo-numero upo-negativo">-<t t-esc="'%.2f' % o.fGastosReales" /> €</td>
+                            </tr>
+                            <tr class="upo-resumen-total">
+                                <td>Saldo</td>
+                                <td class="upo-numero"><t t-esc="'%.2f' % o.fSaldoReal" /> €</td>
+                            </tr>
+                        </table>
+
+                        <table class="upo-firmas">
+                            <tr>
+                                <td><div class="upo-firma-linea">Tesorero/a</div></td>
+                                <td><div class="upo-firma-linea">Presidente/a de la caseta</div></td>
+                            </tr>
+                        </table>
+
+                        <div class="upo-pie">
+                            Generado el <t t-esc="time.strftime('%d/%m/%Y')" /> por <span t-esc="user.name" />.
+                            Los importes reales solo incluyen movimientos confirmados.
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

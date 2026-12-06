@@ -103,6 +103,17 @@ class Presupuesto(models.Model):
                                            if record.fGastosPrevistos else 0.0)
             record.iNumLineasExcedidas = len(record.linea_ids.filtered('bExcedida'))
 
+    def get_movimientos_sin_imputar(self):
+        """Movimientos confirmados del periodo del presupuesto que no están imputados a ninguna línea.
+        Lo usa el informe de ejecución (reports/tesoreria/presupuesto_report.xml)."""
+        self.ensure_one()
+        return self.env['upoferia.movimiento'].search([
+            ('selEstado', '=', 'confirmado'),
+            ('linea_presupuesto_id', '=', False),
+            ('dFecha', '>=', self.dFechaInicio),
+            ('dFecha', '<=', self.dFechaFin),
+        ])
+
     def btn_aprobar(self):
         for record in self:
             if record.selEstado != 'borrador':

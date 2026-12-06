@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Informe de ejecución del presupuesto -->
+    <record id="action_upoferia_presupuesto_report" model="ir.actions.report">
+        <field name="name">Informe de ejecución</field>
+        <field name="model">upoferia.presupuesto</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">upoferia.upoferia_presupuesto_template</field>
+        <field name="report_file">upoferia.upoferia_presupuesto_template</field>
+        <field name="print_report_name">'Presupuesto - %s' % (object.sNombre)</field>
+        <field name="binding_model_id" ref="model_upoferia_presupuesto" />
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Estado de cuenta de una cuota -->
+    <record id="action_upoferia_cuota_report" model="ir.actions.report">
+        <field name="name">Estado de la cuota</field>
+        <field name="model">upoferia.cuota</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">upoferia.upoferia_cuota_template</field>
+        <field name="report_file">upoferia.upoferia_cuota_template</field>
+        <field name="print_report_name">'Cuota - %s' % (object.sReferencia)</field>
+        <field name="binding_model_id" ref="model_upoferia_cuota" />
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Ticket de barra -->
+    <record id="action_upoferia_ticket_report" model="ir.actions.report">
+        <field name="name">Ticket</field>
+        <field name="model">upoferia.ticket</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">upoferia.upoferia_ticket_template</field>
+        <field name="report_file">upoferia.upoferia_ticket_template</field>
+        <field name="print_report_name">'Ticket - %s' % (object.sReferencia)</field>
+        <field name="binding_model_id" ref="model_upoferia_ticket" />
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

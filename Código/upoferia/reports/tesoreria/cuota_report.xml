@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="upoferia_cuota_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page upo-informe">
+                        <div class="oe_structure" />
+
+                        <!-- Marca de agua según el estado del pago -->
+                        <div t-if="o.selEstadoPago == 'pagada'" class="upo-marca-agua upo-marca-verde">PAGADA</div>
+                        <div t-elif="o.selEstadoPago == 'vencida'" class="upo-marca-agua upo-marca-roja">VENCIDA</div>
+
+                        <!-- Cabecera -->
+                        <table class="upo-cabecera">
+                            <tr>
+                                <td>
+                                    <div class="upo-antetitulo">Tesorería · Estado de la cuota</div>
+                                    <div class="upo-titulo" t-field="o.sReferencia" />
+                                    <div class="upo-subtitulo">
+                                        <span t-field="o.tipo_cuota_id" /> · ejercicio <t t-esc="o.iEjercicio" />
+                                    </div>
+                                </td>
+                                <td class="upo-derecha">
+                                    <span t-attf-class="upo-estado upo-estado-{{ o.selEstadoPago }}" t-field="o.selEstadoPago" />
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Datos de la cuota -->
+                        <table class="upo-ficha">
+                            <tr>
+                                <td class="upo-ficha-etiqueta">Socio</td>
+                                <td>
+                                    <span t-if="o.socio_id" t-field="o.socio_id" />
+                                    <span t-else="" class="upo-apagado">Sin socio asignado</span>
+                                </td>
+                                <td class="upo-ficha-etiqueta">Periodicidad</td>
+                                <td><span t-field="o.selPeriodicidad" /></td>
+                            </tr>
+                            <tr>
+                                <td class="upo-ficha-etiqueta">Emisión</td>
+                                <td><span t-field="o.dFechaEmision" /></td>
+                                <td class="upo-ficha-etiqueta">Vencimiento</td>
+                                <td>
+                                    <span t-field="o.dFechaVencimiento" />
+                                    <span t-if="o.selEstadoPago == 'vencida'" class="upo-negativo"> (vencida)</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="upo-ficha-etiqueta">Bonificación</td>
+                                <td colspan="3">
+                                    <t t-if="o.bonificacion_id">
+                                        <span t-field="o.bonificacion_id" />
+                                        (<t t-esc="'%.2f' % o.bonificacion_id.fPorcentajeDescuento" /> %)
+                                    </t>
+                                    <span t-else="" class="upo-apagado">Ninguna</span>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Indicadores -->
+                        <table class="upo-kpis">
+                            <tr>
+                                <td>
+                                    <div class="upo-kpi-etiqueta">Importe de la cuota</div>
+                                    <div class="upo-kpi-valor"><t t-esc="'%.2f' % o.fImporteFinal" /> €</div>
+                                    <div class="upo-kpi-detalle" t-if="o.fDescuento">
+                                        tras <t t-esc="'%.2f' % o.fDescuento" /> € de descuento
+                                    </div>
+                                </td>
+                                <td class="upo-kpi-verde">
+                                    <div class="upo-kpi-etiqueta">Pagado</div>
+                                    <div class="upo-kpi-valor"><t t-esc="'%.2f' % o.fImportePagado" /> €</div>
+                                    <div class="upo-kpi-detalle">
+                                        <t t-esc="'%.0f' % (o.fImportePagado * 100 / o.fImporteFinal if o.fImporteFinal else 100)" /> % de la cuota
+                                    </div>
+                                </td>
+                                <td t-attf-class="{{ 'upo-kpi-rojo' if o.fImportePendiente else 'upo-kpi-verde' }}">
+                                    <div class="upo-kpi-etiqueta">Pendiente</div>
+                                    <div t-attf-class="upo-kpi-valor {{ 'upo-negativo' if o.fImportePendiente else 'upo-positivo' }}">
+                                        <t t-esc="'%.2f' % o.fImportePendiente" /> €
+                                    </div>
+                                    <div class="upo-kpi-detalle" t-if="o.fImportePendiente">
+                                        antes del <span t-field="o.dFechaVencimiento" />
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Pagos -->
+                        <div class="upo-seccion">Pagos registrados</div>
+                        <t t-if="o.movimiento_ids">
+                            <table class="upo-tabla">
+                                <thead>
+                                    <tr>
+                                        <th>Referencia</th>
+                                        <th>Fecha</th>
+                                        <th>Método de pago</th>
+                                        <th>Estado</th>
+                                        <th class="upo-numero">Importe</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="o.movimiento_ids.sorted('dFecha')" t-as="m">
+                                        <tr t-attf-class="{{ 'upo-fila-anulada' if m.selEstado == 'anulado' else '' }}">
+                                            <td><span t-field="m.sReferencia" /></td>
+                                            <td><span t-field="m.dFecha" /></td>
+                                            <td><span t-field="m.metodo_pago_id" /></td>
+                                            <td><span t-attf-class="upo-estado upo-estado-{{ 'pagada' if m.selEstado == 'confirmado' else m.selEstado }}" t-field="m.selEstado" /></td>
+                                            <td class="upo-numero"><t t-esc="'%.2f' % m.fImporte" /> €</td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                            <p class="upo-apagado" style="font-size: 9.5px;">Solo cuentan como pagados los movimientos confirmados.</p>
+                        </t>
+                        <div t-else="" class="upo-vacio">Todavía no hay ningún pago de esta cuota.</div>
+
+                        <!-- Desglose -->
+                        <table class="upo-resumen">
+                            <tr>
+                                <td>Importe base</td>
+                                <td class="upo-numero"><t t-esc="'%.2f' % o.fImporteBase" /> €</td>
+                            </tr>
+                            <tr t-if="o.fDescuento">
+                                <td>Descuento</td>
+                                <td class="upo-numero upo-positivo">-<t t-esc="'%.2f' % o.fDescuento" /> €</td>
+                            </tr>
+                            <tr class="upo-resumen-separador">
+                                <td>Importe final</td>
+                                <td class="upo-numero"><t t-esc="'%.2f' % o.fImporteFinal" /> €</td>
+                            </tr>
+                            <tr>
+                                <td>Pagado</td>
+                                <td class="upo-numero">-<t t-esc="'%.2f' % o.fImportePagado" /> €</td>
+                            </tr>
+                            <tr class="upo-resumen-total">
+                                <td>Pendiente</td>
+                                <td class="upo-numero"><t t-esc="'%.2f' % o.fImportePendiente" /> €</td>
+                            </tr>
+                        </table>
+
+                        <div t-if="o.selEstadoPago == 'vencida'" class="upo-aviso upo-aviso-peligro">
+                            La cuota venció el <span t-field="o.dFechaVencimiento" /> y quedan
+                            <strong><t t-esc="'%.2f' % o.fImportePendiente" /> €</strong> por pagar.
+                        </div>
+                        <div t-elif="o.selEstadoPago == 'pagada'" class="upo-aviso upo-aviso-ok">
+                            Cuota pagada por completo. Este documento sirve como justificante de pago.
+                        </div>
+
+                        <div class="upo-pie">
+                            Generado el <t t-esc="time.strftime('%d/%m/%Y')" /> por <span t-esc="user.name" />.
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

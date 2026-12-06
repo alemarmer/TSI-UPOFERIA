@@ -107,6 +107,12 @@ class Producto(models.Model):
             raise models.ValidationError('No se puede cambiar el código de un producto que ya se ha vendido.')
         return super().write(vals)
 
+    @api.model
+    def _retirar_sin_precio(self):
+        """Se ejecuta al instalar o actualizar el módulo (data/tesoreria/actualizar_datos.xml): los productos
+        anteriores a bActivo quedan «a la venta»; los que no tienen precio se retiran para que cumplan la validación."""
+        self.search([('bActivo', '=', True), ('fPrecioSocio', '<=', 0)]).write({'bActivo': False})
+
     def unlink(self):
         if self.mapped('linea_ticket_ids'):
             raise models.ValidationError('No se pueden borrar productos que ya se han vendido; retíralos de la venta.')
