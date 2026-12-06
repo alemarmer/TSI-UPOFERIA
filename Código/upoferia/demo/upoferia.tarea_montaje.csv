@@ -1,0 +1,10 @@
+id,sNombre,fase_montaje_id/id,dFechaInicio,dFechaLimite,fHorasPrevistas,selPrioridad,selEstado,cuadrilla_id/id
+tarea_montaje_1,Montar estructura metálica,fase_montaje_1,2027-04-01,2027-04-02,16,alta,hecha,cuadrilla_1
+tarea_montaje_2,Colocar suelo de tarima,fase_montaje_1,2027-04-02,2027-04-03,10,alta,hecha,cuadrilla_1
+tarea_montaje_3,Montar toldos,fase_montaje_1,2027-04-03,2027-04-04,8,media,en_curso,cuadrilla_1
+tarea_montaje_4,Instalar cuadro eléctrico,fase_montaje_2,2027-04-04,2027-04-05,6,alta,en_curso,cuadrilla_2
+tarea_montaje_5,Colocar iluminación interior,fase_montaje_2,2027-04-05,2027-04-06,8,media,pendiente,cuadrilla_2
+tarea_montaje_6,Colgar farolillos,fase_montaje_3,2027-04-06,2027-04-08,6,media,pendiente,cuadrilla_3
+tarea_montaje_7,Decorar con flores y mantones,fase_montaje_3,2027-04-08,2027-04-09,5,baja,pendiente,cuadrilla_3
+tarea_montaje_8,Retirar farolillos y decoración,fase_montaje_4,2027-04-18,2027-04-19,6,media,pendiente,cuadrilla_3
+tarea_montaje_9,Desmontar estructura,fase_montaje_5,2027-04-20,2027-04-22,16,alta,pendiente,cuadrilla_1
