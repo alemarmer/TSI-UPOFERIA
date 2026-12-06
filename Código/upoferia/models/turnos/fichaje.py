@@ -12,5 +12,6 @@ class Fichaje(models.Model):
     
     @api.constrains('dFechaTurno')
     def _check_fecha_turno(self):
-        if self.dFechaTurno and self.dFechaTurno < fields.Date.today():
-            raise models.ValidationError('La fecha del turno no puede ser anterior a la fecha actual.')
+        for record in self:
+            if record.dFechaTurno and record.dFechaTurno < fields.Date.today():
+                raise models.ValidationError('La fecha del turno no puede ser anterior a la fecha actual.')

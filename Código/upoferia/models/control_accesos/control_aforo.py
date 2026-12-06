@@ -12,5 +12,10 @@ class ControlAforo(models.Model):
     
     @api.constrains('iAforoActual', 'iAforoMaximo')
     def _check_aforo(self):
-        if self.iAforoActual > self.iAforoMaximo:
-            raise models.ValidationError('El aforo actual no puede superar el aforo máximo.')
+        for record in self:
+            if record.iAforoActual < 0:
+                raise models.ValidationError('El aforo actual no puede ser negativo.')
+            if record.iAforoMaximo < 0:
+                raise models.ValidationError('El aforo máximo no puede ser negativo.')
+            if record.iAforoActual > record.iAforoMaximo:
+                raise models.ValidationError('El aforo actual no puede ser mayor que el aforo máximo.')

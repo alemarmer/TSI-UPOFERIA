@@ -23,7 +23,7 @@ class Socio(models.Model):
             'view_mode': 'form',
             'target': 'new',
             'context': {
-                'default_socio_id': self.persona_id.id,
+                'default_socio_id': self.id,
                 'default_dFechaValidez': fields.Date.to_string(fields.Date.today()),
             },
         }

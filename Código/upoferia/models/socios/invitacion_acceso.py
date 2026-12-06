@@ -3,7 +3,7 @@ class InvitacionAcceso(models.Model):
     _name = 'upoferia.socios.invitacion_acceso'
     _description = 'Invitación de acceso'
 
-    socio_id = fields.Many2one('upoferia.socios.persona', string='Socio', required=True, ondelete='cascade')
+    socio_id = fields.Many2one('upoferia.socios.socio', string='Socio', required=True, ondelete='cascade')
     persona_id = fields.Many2one('upoferia.socios.persona', string='Invitado', required=True, ondelete='cascade')
     dFechaValidez = fields.Date("Fecha de validez", default=fields.Datetime.now)
     binImagenQR = fields.Binary("Código QR", related='persona_id.binImagenQR', readonly=True)
@@ -11,8 +11,9 @@ class InvitacionAcceso(models.Model):
 
     @api.constrains('dFechaValidez')
     def _check_fecha_validez(self):
-        if self.dFechaValidez and self.dFechaValidez < fields.Date.today():
-            raise models.ValidationError('La fecha de validez no puede ser anterior a la fecha actual.')
+        for record in self:
+            if record.dFechaValidez and record.dFechaValidez < fields.Date.today():
+                raise models.ValidationError('La fecha de validez no puede ser anterior a la fecha actual.')
 
     @api.model_create_multi
     def create(self, vals_list):

@@ -15,7 +15,8 @@ class PuntoAcceso(models.Model):
     
     @api.constrains('sIpDispositivo')
     def _check_ip_dispositivo(self):
-        if re.match(r"^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$", self.sIpDispositivo) is None:
-            raise models.ValidationError('La IP del dispositivo no es válida.')
+        for record in self:
+            if record.sIpDispositivo and re.match(r"^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$", record.sIpDispositivo) is None:
+                raise models.ValidationError('La IP del dispositivo no es válida.')
         
     

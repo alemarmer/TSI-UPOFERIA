@@ -28,8 +28,9 @@ class ConsentimientoBiometrico(models.Model):
 
     @api.constrains('dFechaFirma')
     def _check_fecha_firma(self):
-        if self.dFechaFirma and self.dFechaFirma < fields.Date.today():
-            raise models.ValidationError('La fecha de firma no puede ser anterior a la fecha actual.')
+        for record in self:
+            if record.dFechaFirma and record.dFechaFirma < fields.Date.today():
+                raise models.ValidationError('La fecha de firma no puede ser anterior a la fecha actual.')
 
         
     @api.model
@@ -56,17 +57,17 @@ class ConsentimientoBiometrico(models.Model):
         
     def action_print_consentimiento_biometrico(self):
             consentimientos = self or self.search([])
-            report = self.env.ref('upoferia.action_upoferia_socio_report',raise_if_not_found=False)
+            report = self.env.ref('upoferia.action_upoferia_consentimiento_biometrico_report',raise_if_not_found=False)
             if not report:
                 report = self.env['ir.actions.report'].search(
-                    [('report_name','=','upoferia.upoferia_socio_template')], limit=1
+                    [('report_name','=','upoferia.upoferia_consentimiento_biometrico_template')], limit=1
                 )
             
             if not report:
                 from odoo.exceptions import UserError
                 raise UserError(
-                    "No se encontró la accion del informe 'upoferia.action_upoferia_socio_report' "
-                    "ni un reporte con report_name='upoferia.upoferia_socio_template'."
+                    "No se encontró la accion del informe 'upoferia.action_upoferia_consentimiento_biometrico_report' "
+                    "ni un reporte con report_name='upoferia.upoferia_consentimiento_biometrico_template'."
                 )
             
             return report.report_action(consentimientos)

@@ -67,20 +67,25 @@ class Persona(models.Model):
     @api.constrains('sDni')
     def _check_dni(self):
         LETRAS_DNI = "TRWAGMYFPDXBNJZSQVHLCKE"
-        if not re.match(r"^\d{8}[A-Z]$", self.sDni):
-            raise models.ValidationError('El DNI debe tener 8 números y una letra.')
-        elif LETRAS_DNI[int(self.sDni[:8]) % 23] != self.sDni[8]:
-            raise models.ValidationError("La letra del DNI no es válida.")
+        for record in self:
+            if not re.match(r"^\d{8}[A-Z]$", record.sDni):
+                raise models.ValidationError('El DNI debe tener 8 números y una letra.')
+            elif LETRAS_DNI[int(record.sDni[:8]) % 23] != record.sDni[8]:
+                raise models.ValidationError("La letra del DNI no es válida.")
             
     @api.constrains('sTelefono')
     def _check_telefono(self):
-        if not self.sTelefono.isdigit():
-            raise models.ValidationError('El teléfono solo debe contener números.')
+        for record in self:
+            if len(record.sTelefono) != 9:
+                raise models.ValidationError('El teléfono debe tener 9 dígitos.')
+            elif not record.sTelefono.isdigit():
+                raise models.ValidationError('El teléfono solo debe contener números.')
             
     @api.constrains('sEmail')
     def _check_email(self):
-        if self.sEmail and not re.match(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$", self.sEmail):
-            raise models.ValidationError('El correo no es válido.')
+        for record in self:
+            if record.sEmail and not re.match(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$", record.sEmail):
+                raise models.ValidationError('El correo no es válido.')
             
     _sql_constraints = [('dni_unique', 'UNIQUE(sDni)', 'Ya existe un registro con este DNI.'),('codigo_persona_unique', 'UNIQUE(sCodigoPersona)', 'Ya existe un registro con este Código Persona.')]
     
