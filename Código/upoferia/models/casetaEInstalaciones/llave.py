@@ -20,7 +20,7 @@ class Llave(models.Model):
     _sql_constraints = [
             ('codigo_llave_uniq', 'UNIQUE ("sCodigoLlave")',
              'Ya existe una llave con ese código.'),
-            ('taquilla_uniq', 'UNIQUE (taquilla_id)',
+            ('taquilla_uniq', 'UNIQUE (numero)',
              'Esa taquilla ya tiene una llave.'),
     ]
 

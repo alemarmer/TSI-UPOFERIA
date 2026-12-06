@@ -20,7 +20,7 @@ class CopiaLlave(models.Model):
     numero_y_fecha_inicio = fields.Many2one('upoferia.asignacion_taquilla', string='Asignación de taquilla', required=True)
 
     _sql_constraints = [
-            ('asignacion_numero_copia_uniq', 'UNIQUE (asignacion_id, "iNumeroCopia")',
+            ('asignacion_numero_copia_uniq', 'UNIQUE (numero_y_fecha_inicio, "iNumeroCopia")',
              'Esa asignación ya tiene una copia con ese número.'),
     ]
 
