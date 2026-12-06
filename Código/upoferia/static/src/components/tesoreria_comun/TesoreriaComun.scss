@@ -1,0 +1,96 @@
+// Estilos comunes de los componentes OWL de Tesorería y Barra (Carlos)
+
+$upo-verde: #2e7d32;
+$upo-rojo: #c62828;
+$upo-dorado: #b8860b;
+$upo-azul: #1f4e79;
+
+.upo-owl {
+    padding: 1.5rem;
+    background-color: #f5f6f8;
+    height: 100%;
+    overflow-y: auto;
+
+    .upo-cabecera-owl {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+
+        h2 {
+            margin: 0;
+            color: $upo-azul;
+            font-weight: 700;
+        }
+
+        .upo-subtitulo-owl {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+    }
+
+    .card {
+        border: none;
+        border-radius: 0.6rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .upo-positivo { color: $upo-verde; }
+    .upo-negativo { color: $upo-rojo; }
+    .upo-numero { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+}
+
+// Tarjeta de indicador
+.upo-kpi {
+    border-left: 4px solid $upo-azul !important;
+
+    .upo-kpi-icono {
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        color: #fff;
+        background-color: $upo-azul;
+        flex-shrink: 0;
+    }
+
+    .upo-kpi-titulo {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #6c757d;
+    }
+
+    .upo-kpi-valor {
+        font-size: 1.4rem;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .upo-kpi-detalle {
+        font-size: 0.8rem;
+        color: #6c757d;
+    }
+
+    @each $nombre, $color in (verde: $upo-verde, rojo: $upo-rojo, dorado: $upo-dorado, azul: $upo-azul) {
+        &.upo-kpi-#{$nombre} {
+            border-left-color: $color !important;
+
+            .upo-kpi-icono { background-color: $color; }
+        }
+    }
+}
+
+// Barra de progreso
+.upo-barra-progreso {
+    min-width: 8rem;
+
+    .progress {
+        height: 0.5rem;
+    }
+}

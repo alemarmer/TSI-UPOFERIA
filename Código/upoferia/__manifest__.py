@@ -50,6 +50,12 @@
         'data/tesoreria/actualizar_datos.xml',
     ],
     'assets': {
+        # Componentes OWL (static/src/components/<componente>/)
+        'web.assets_backend': [
+            'upoferia/static/src/components/*/*.js',
+            'upoferia/static/src/components/*/*.xml',
+            'upoferia/static/src/components/*/*.scss',
+        ],
         # Estilos de los informes PDF de Tesorería y Barra - Carlos
         'web.report_assets_common': [
             'upoferia/static/src/reports/tesoreria/*.scss',

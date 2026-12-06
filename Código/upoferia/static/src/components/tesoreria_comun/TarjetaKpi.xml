@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.TarjetaKpi" owl="1">
+        <div t-attf-class="upo-kpi upo-kpi-{{ props.color }} card h-100">
+            <div class="card-body d-flex align-items-center">
+                <div class="upo-kpi-icono me-3">
+                    <i t-attf-class="fa {{ props.icono }}"/>
+                </div>
+                <div>
+                    <div class="upo-kpi-titulo" t-esc="props.titulo"/>
+                    <div class="upo-kpi-valor" t-esc="props.valor"/>
+                    <div t-if="props.detalle" class="upo-kpi-detalle" t-esc="props.detalle"/>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

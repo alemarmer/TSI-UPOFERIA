@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.GestorCuotas" owl="1">
+        <div class="upo-owl upo-cuotas">
+            <div class="upo-cabecera-owl">
+                <div>
+                    <h2><i class="fa fa-id-card-o me-2"/>Gestor de cuotas</h2>
+                    <div class="upo-subtitulo-owl">Cobro y seguimiento de las cuotas de los socios</div>
+                </div>
+                <div class="d-flex gap-2">
+                    <select class="form-select" t-on-change="cambiarEjercicio">
+                        <option value="">Todos los ejercicios</option>
+                        <t t-foreach="state.ejercicios" t-as="anio" t-key="anio">
+                            <option t-att-value="anio" t-att-selected="anio === state.ejercicio" t-esc="anio"/>
+                        </t>
+                    </select>
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Referencia o socio + Intro"
+                               t-ref="search-input" t-on-keyup="buscar"/>
+                        <button class="btn btn-outline-secondary" title="Limpiar" t-on-click="limpiarBusqueda">
+                            <i class="fa fa-times"/>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pestañas por estado de pago, con cuántas hay en cada uno -->
+            <ul class="nav nav-pills mb-3 gap-1">
+                <li t-foreach="estados" t-as="estado" t-key="estado.clave" class="nav-item">
+                    <a href="#" t-attf-class="nav-link {{ state.filtro === estado.clave ? 'active' : '' }}"
+                       t-on-click.prevent="() => this.cambiarFiltro(estado.clave)">
+                        <t t-esc="estado.nombre"/>
+                        <span t-attf-class="badge ms-1 text-bg-{{ estado.color }}" t-esc="contar(estado.clave)"/>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="card">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Referencia</th>
+                                <th>Socio</th>
+                                <th>Tipo</th>
+                                <th>Vence</th>
+                                <th class="text-end">Importe</th>
+                                <th style="width: 16%;">Pagado</th>
+                                <th class="text-end">Pendiente</th>
+                                <th>Estado</th>
+                                <th/>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="cuotasVisibles" t-as="cuota" t-key="cuota.id"
+                                t-attf-class="{{ cuota.selEstadoPago === 'vencida' ? 'upo-fila-vencida' : '' }}">
+                                <td class="text-nowrap"><a href="#" t-on-click.prevent="() => this.abrir(cuota)" t-esc="cuota.sReferencia"/></td>
+                                <td t-esc="cuota.socio_id[1]"/>
+                                <td>
+                                    <t t-esc="cuota.tipo_cuota_id[1]"/>
+                                    <small t-if="cuota.bonificacion_id" class="d-block text-muted">
+                                        <i class="fa fa-tag"/> <t t-esc="cuota.bonificacion_id[1]"/>
+                                    </small>
+                                </td>
+                                <td t-esc="fecha(cuota.dFechaVencimiento)"/>
+                                <td class="upo-numero" t-esc="euros(cuota.fImporteFinal)"/>
+                                <td><BarraProgreso porcentaje="porcentajePagado(cuota)" color="'success'" excesoMalo="false"/></td>
+                                <td t-attf-class="upo-numero fw-bold {{ cuota.fImportePendiente &gt; 0 ? 'upo-negativo' : 'text-muted' }}"
+                                    t-esc="euros(cuota.fImportePendiente)"/>
+                                <td>
+                                    <span t-attf-class="badge text-bg-{{ colorEstado(cuota.selEstadoPago) }}" t-esc="cuota.selEstadoPago"/>
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    <button t-if="cuota.selEstadoPago !== 'pagada'" class="btn btn-sm btn-success me-1"
+                                            t-att-disabled="state.ocupadoId === cuota.id" t-on-click="() => this.registrarPago(cuota)">
+                                        <i class="fa fa-eur"/> Cobrar
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-primary me-1" title="Renovar para el año siguiente"
+                                            t-att-disabled="state.ocupadoId === cuota.id" t-on-click="() => this.renovar(cuota)">
+                                        <i class="fa fa-repeat"/>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary" title="Imprimir estado"
+                                            t-on-click="() => this.imprimirCuota(cuota)">
+                                        <i class="fa fa-print"/>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr t-if="!cuotasVisibles.length">
+                                <td colspan="9" class="text-center text-muted py-5">No hay cuotas en este apartado.</td>
+                            </tr>
+                        </tbody>
+                        <tfoot t-if="cuotasVisibles.length" class="table-light fw-bold">
+                            <tr>
+                                <td colspan="4"><t t-esc="cuotasVisibles.length"/> cuota(s)</td>
+                                <td class="upo-numero" t-esc="euros(totales.importe)"/>
+                                <td class="upo-numero upo-positivo" t-esc="euros(totales.pagado)"/>
+                                <td class="upo-numero upo-negativo" t-esc="euros(totales.pendiente)"/>
+                                <td colspan="2"/>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

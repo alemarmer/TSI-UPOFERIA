@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.EjecucionPresupuesto" owl="1">
+        <div class="upo-owl upo-presupuesto">
+            <div class="upo-cabecera-owl">
+                <div>
+                    <h2><i class="fa fa-pie-chart me-2"/>Ejecución del presupuesto</h2>
+                    <div t-if="state.presupuesto" class="upo-subtitulo-owl">
+                        Del <t t-esc="fecha(state.presupuesto.dFechaInicio)"/> al <t t-esc="fecha(state.presupuesto.dFechaFin)"/>
+                        <span t-attf-class="badge ms-2 {{ esBorrador ? 'text-bg-secondary' : esAprobado ? 'text-bg-primary' : 'text-bg-dark' }}"
+                              t-esc="state.presupuesto.selEstado"/>
+                    </div>
+                </div>
+                <div class="d-flex gap-2 flex-wrap">
+                    <select class="form-select w-auto" t-on-change="cambiarPresupuesto">
+                        <t t-foreach="state.presupuestos" t-as="p" t-key="p.id">
+                            <option t-att-value="p.id" t-att-selected="p.id === state.presupuestoId" t-esc="p.sNombre"/>
+                        </t>
+                    </select>
+                    <t t-if="state.presupuesto">
+                        <button t-if="esBorrador" class="btn btn-primary"
+                                t-on-click="() => this.cambiarEstado('btn_aprobar', 'Presupuesto aprobado.')">
+                            <i class="fa fa-check"/> Aprobar
+                        </button>
+                        <button t-if="esAprobado" class="btn btn-outline-secondary"
+                                t-on-click="() => this.cambiarEstado('btn_volver_borrador', 'El presupuesto vuelve a borrador.')">
+                            <i class="fa fa-undo"/> A borrador
+                        </button>
+                        <button t-if="esAprobado" class="btn btn-dark"
+                                t-on-click="() => this.cambiarEstado('btn_cerrar', 'Presupuesto cerrado.')">
+                            <i class="fa fa-lock"/> Cerrar
+                        </button>
+                        <button class="btn btn-outline-primary" t-on-click="crearSiguiente" title="Copia las líneas al año siguiente">
+                            <i class="fa fa-copy"/> Año siguiente
+                        </button>
+                        <button class="btn btn-outline-success" t-on-click="imprimirInforme">
+                            <i class="fa fa-print"/> Informe
+                        </button>
+                    </t>
+                </div>
+            </div>
+
+            <div t-if="!state.presupuesto" class="alert alert-info">Todavía no hay ningún presupuesto.</div>
+
+            <t t-else="">
+                <!-- Indicadores -->
+                <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                        <TarjetaKpi titulo="'Ingresos reales'" valor="euros(state.presupuesto.fIngresosReales)" icono="'fa-arrow-down'"
+                                    color="'verde'" detalle="'de ' + euros(state.presupuesto.fIngresosPrevistos) + ' previstos'"/>
+                    </div>
+                    <div class="col-md-4">
+                        <TarjetaKpi titulo="'Gastos reales'" valor="euros(state.presupuesto.fGastosReales)" icono="'fa-arrow-up'"
+                                    color="'rojo'" detalle="'de ' + euros(state.presupuesto.fGastosPrevistos) + ' previstos'"/>
+                    </div>
+                    <div class="col-md-4">
+                        <TarjetaKpi titulo="'Saldo real'" valor="euros(state.presupuesto.fSaldoReal)" icono="'fa-balance-scale'"
+                                    color="state.presupuesto.fSaldoReal &lt; 0 ? 'rojo' : 'dorado'"
+                                    detalle="'previsto ' + euros(state.presupuesto.fSaldoPrevisto)"/>
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-body row g-3">
+                        <div class="col-md-6">
+                            <div class="small text-muted mb-1">Ingresos conseguidos</div>
+                            <BarraProgreso porcentaje="porcentajeIngresos" color="'success'" excesoMalo="false"/>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="small text-muted mb-1">
+                                Gasto ejecutado
+                                <span t-if="state.presupuesto.iNumLineasExcedidas" class="text-danger ms-1">
+                                    · <t t-esc="state.presupuesto.iNumLineasExcedidas"/> línea(s) excedida(s)
+                                </span>
+                            </div>
+                            <BarraProgreso porcentaje="state.presupuesto.fPorcentajeEjecucion"/>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tablas (componente hijo reutilizado dos veces) -->
+                <TablaLineas titulo="'Ingresos'" lineas="ingresos" editable="esBorrador" imputable="esAprobado"
+                             onGuardarPrevisto.bind="guardarPrevisto" onImputar.bind="imputar" onBorrar.bind="borrar"/>
+                <TablaLineas titulo="'Gastos'" lineas="gastos" editable="esBorrador" imputable="esAprobado"
+                             onGuardarPrevisto.bind="guardarPrevisto" onImputar.bind="imputar" onBorrar.bind="borrar"/>
+
+                <!-- Nueva línea (solo en borrador) -->
+                <div t-if="esBorrador" class="card">
+                    <div class="card-header bg-white fw-bold">Añadir línea</div>
+                    <div class="card-body row g-2 align-items-end">
+                        <div class="col-md-4">
+                            <label class="form-label small">Concepto</label>
+                            <input type="text" class="form-control" t-model="state.nuevaLinea.sConcepto"/>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label small">Tipo</label>
+                            <select class="form-select" t-model="state.nuevaLinea.selTipo" t-on-change="cambiarTipoNuevaLinea">
+                                <option value="ingreso">Ingreso</option>
+                                <option value="gasto">Gasto</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label small">Categoría</label>
+                            <select class="form-select" t-model="state.nuevaLinea.categoria_economica_id">
+                                <option value="">Elige una categoría</option>
+                                <t t-foreach="categoriasNuevaLinea" t-as="categoria" t-key="categoria.id">
+                                    <option t-att-value="categoria.id" t-esc="categoria.sNombre"/>
+                                </t>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label small">Previsto (€)</label>
+                            <input type="number" step="0.01" min="0" class="form-control" t-model="state.nuevaLinea.fImportePrevisto"/>
+                        </div>
+                        <div class="col-md-1 d-grid">
+                            <button class="btn btn-primary" t-on-click="anadirLinea" title="Añadir"><i class="fa fa-plus"/></button>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

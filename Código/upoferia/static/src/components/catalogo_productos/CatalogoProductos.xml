@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.CatalogoProductos" owl="1">
+        <div class="upo-owl upo-catalogo">
+            <div class="upo-cabecera-owl">
+                <div>
+                    <h2><i class="fa fa-cutlery me-2"/>Catálogo de productos</h2>
+                    <div class="upo-subtitulo-owl"><t t-esc="state.productoList.length"/> producto(s)</div>
+                </div>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalCatalogoProductos"
+                        t-on-click="addProducto">
+                    <i class="fa fa-plus"/> Nuevo producto
+                </button>
+            </div>
+
+            <div class="row g-2 mb-3">
+                <div class="col-md-7">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Buscar por nombre o código + Intro"
+                               t-ref="search-input" t-on-keyup="searchProductos"/>
+                        <button class="btn btn-outline-secondary" t-on-click="() => this.searchProductos()">
+                            <i class="fa fa-search"/>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <select class="form-select" t-on-change="cambiarFiltro">
+                        <option value="activos" t-att-selected="state.filtroActivo === 'activos'">A la venta</option>
+                        <option value="retirados" t-att-selected="state.filtroActivo === 'retirados'">Retirados</option>
+                        <option value="todos" t-att-selected="state.filtroActivo === 'todos'">Todos</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <t t-foreach="[['sCodigoInterno', 'Código'], ['sNombre', 'Nombre'], ['tipo_producto_id', 'Tipo'], ['fPrecioSocio', 'Precio'], ['iUnidadesVendidas', 'Vendidas'], ['fTotalVendido', 'Facturado']]"
+                                   t-as="columna" t-key="columna[0]">
+                                    <th class="upo-ordenable" t-on-click="() => this.ordenarPor(columna[0])">
+                                        <t t-esc="columna[1]"/> <i t-attf-class="fa {{ iconoOrden(columna[0]) }}"/>
+                                    </th>
+                                </t>
+                                <th>Alérgenos</th>
+                                <th/>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="productosOrdenados" t-as="producto" t-key="producto.id"
+                                t-attf-class="{{ producto.bActivo ? '' : 'upo-retirado' }}">
+                                <td><code t-esc="producto.sCodigoInterno"/></td>
+                                <td class="fw-semibold">
+                                    <t t-esc="producto.sNombre"/>
+                                    <span t-if="!producto.bActivo" class="badge text-bg-secondary ms-1">retirado</span>
+                                </td>
+                                <td t-esc="producto.tipo_producto_id[1]"/>
+                                <td class="upo-numero" t-esc="euros(producto.fPrecioSocio)"/>
+                                <td class="upo-numero" t-esc="producto.iUnidadesVendidas"/>
+                                <td class="upo-numero" t-esc="euros(producto.fTotalVendido)"/>
+                                <td>
+                                    <t t-foreach="(producto.sAlergenos || '').split(',').filter((a) => a.trim())" t-as="alergeno" t-key="alergeno_index">
+                                        <span class="badge upo-alergeno me-1" t-esc="alergeno.trim()"/>
+                                    </t>
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    <button class="btn btn-sm btn-outline-primary me-1" title="Editar"
+                                            data-bs-toggle="modal" data-bs-target="#modalCatalogoProductos"
+                                            t-on-click="() => this.editProducto(producto)">
+                                        <i class="fa fa-pencil"/>
+                                    </button>
+                                    <button t-attf-class="btn btn-sm me-1 {{ producto.bActivo ? 'btn-outline-warning' : 'btn-outline-success' }}"
+                                            t-att-title="producto.bActivo ? 'Retirar de la venta' : 'Poner a la venta'"
+                                            t-on-click="() => this.cambiarVenta(producto)">
+                                        <i t-attf-class="fa {{ producto.bActivo ? 'fa-eye-slash' : 'fa-eye' }}"/>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger" title="Borrar" t-on-click="() => this.deleteProducto(producto)">
+                                        <i class="fa fa-trash"/>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr t-if="!state.productoList.length">
+                                <td colspan="8" class="text-center text-muted py-5">No hay productos.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Modal para crear / editar -->
+            <div class="modal fade" id="modalCatalogoProductos" tabindex="-1" aria-labelledby="modalCatalogoProductosLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="modalCatalogoProductosLabel">
+                                <t t-if="state.isEdit">Editar producto</t>
+                                <t t-else="">Nuevo producto</t>
+                            </h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"/>
+                        </div>
+                        <div class="modal-body">
+                            <div t-if="state.error" class="alert alert-danger py-2" t-esc="state.error"/>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label class="form-label">Código interno</label>
+                                    <input type="text" class="form-control text-uppercase" placeholder="CERV-33"
+                                           t-model="state.producto.sCodigoInterno"/>
+                                    <div class="form-text">De 3 a 20: mayúsculas, números y guiones.</div>
+                                </div>
+                                <div class="col-md-8">
+                                    <label class="form-label">Nombre</label>
+                                    <input type="text" class="form-control" t-model="state.producto.sNombre"/>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Tipo de producto</label>
+                                    <select class="form-select" t-model="state.producto.tipo_producto_id">
+                                        <option value="">Elige un tipo</option>
+                                        <t t-foreach="state.tipoList" t-as="tipo" t-key="tipo.id">
+                                            <option t-att-value="tipo.id" t-esc="tipo.sRuta or tipo.sNombre"/>
+                                        </t>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">Precio socio (€)</label>
+                                    <input type="number" step="0.01" min="0" class="form-control" t-model="state.producto.fPrecioSocio"/>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">XP otorgada</label>
+                                    <input type="number" step="1" min="0" class="form-control" t-model="state.producto.iXpOtorgada"/>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Alérgenos</label>
+                                    <div class="d-flex flex-wrap gap-1">
+                                        <t t-foreach="alergenos" t-as="alergeno" t-key="alergeno">
+                                            <button type="button"
+                                                    t-attf-class="btn btn-sm rounded-pill {{ tieneAlergeno(alergeno) ? 'btn-warning' : 'btn-outline-secondary' }}"
+                                                    t-on-click="() => this.cambiarAlergeno(alergeno)" t-esc="alergeno"/>
+                                        </t>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="upoProductoActivo" t-model="state.producto.bActivo"/>
+                                        <label class="form-check-label" for="upoProductoActivo">A la venta</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="button" class="btn btn-primary" t-on-click="saveProducto">Guardar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

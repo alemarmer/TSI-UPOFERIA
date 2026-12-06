@@ -1,0 +1,21 @@
+// Gestor de cuotas (Carlos)
+.upo-cuotas {
+    .nav-pills .nav-link {
+        background-color: #fff;
+        color: #1f4e79;
+
+        &.active {
+            background-color: #1f4e79;
+            color: #fff;
+        }
+    }
+
+    .upo-fila-vencida td:first-child {
+        border-left: 3px solid #c62828;
+    }
+
+    tbody td a {
+        font-weight: 600;
+        text-decoration: none;
+    }
+}

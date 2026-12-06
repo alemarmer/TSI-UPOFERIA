@@ -88,4 +88,9 @@
       <p class="o_view_nocontent_smiling_face">Crea el primer producto</p>
     </field>
   </record>
+  <!-- Componente OWL (static/src/components) -->
+  <record id="action_CatalogoProductos_js" model="ir.actions.client">
+    <field name="name">Catálogo de productos</field>
+    <field name="tag">owl.action_CatalogoProductos_js</field>
+  </record>
 </odoo>

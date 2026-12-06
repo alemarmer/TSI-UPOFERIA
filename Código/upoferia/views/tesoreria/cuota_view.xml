@@ -105,4 +105,9 @@
       <p class="o_view_nocontent_smiling_face">Crea la primera cuota</p>
     </field>
   </record>
+  <!-- Componente OWL (static/src/components) -->
+  <record id="action_GestorCuotas_js" model="ir.actions.client">
+    <field name="name">Gestor de cuotas</field>
+    <field name="tag">owl.action_GestorCuotas_js</field>
+  </record>
 </odoo>

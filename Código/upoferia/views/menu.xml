@@ -11,6 +11,11 @@
   <menuitem name="Presupuestos" id="presupuesto_menu" parent="tesoreria_menu" groups="group_upoferia_manager" action="presupuesto_list_action" sequence="30" />
   <menuitem name="Líneas de presupuesto" id="linea_presupuesto_menu" parent="tesoreria_menu" groups="group_upoferia_manager" action="linea_presupuesto_list_action" sequence="40" />
 
+  <!-- Componentes OWL de Tesorería -->
+  <menuitem name="Panel de tesorería" id="panel_tesoreria_owl_menu" parent="tesoreria_menu" groups="group_upoferia_manager" action="action_PanelTesoreria_js" sequence="5" />
+  <menuitem name="Gestor de cuotas" id="gestor_cuotas_owl_menu" parent="tesoreria_menu" groups="group_upoferia_manager" action="action_GestorCuotas_js" sequence="25" />
+  <menuitem name="Ejecución del presupuesto" id="ejecucion_presupuesto_owl_menu" parent="tesoreria_menu" groups="group_upoferia_manager" action="action_EjecucionPresupuesto_js" sequence="35" />
+
   <menuitem name="Tipos de cuota" id="tipo_cuota_menu" parent="catalogos_menu" groups="group_upoferia_manager" action="tipo_cuota_list_action" sequence="10" />
   <menuitem name="Bonificaciones" id="bonificacion_menu" parent="catalogos_menu" groups="group_upoferia_manager" action="bonificacion_list_action" sequence="20" />
   <menuitem name="Métodos de pago" id="metodo_pago_menu" parent="catalogos_menu" groups="group_upoferia_manager" action="metodo_pago_list_action" sequence="30" />
@@ -23,4 +28,8 @@
   <menuitem name="Productos" id="producto_menu" parent="barra_menu" groups="group_upoferia_manager" action="producto_list_action" sequence="30" />
   <menuitem name="Tipos de producto" id="tipo_producto_menu" parent="barra_menu" groups="group_upoferia_manager" action="tipo_producto_list_action" sequence="40" />
   <menuitem name="Tarifas" id="tarifa_menu" parent="barra_menu" groups="group_upoferia_manager" action="tarifa_list_action" sequence="50" />
+
+  <!-- Componentes OWL de Barra -->
+  <menuitem name="TPV de barra" id="tpv_barra_owl_menu" parent="barra_menu" groups="group_upoferia_manager" action="action_TpvBarra_js" sequence="5" />
+  <menuitem name="Catálogo de productos" id="catalogo_productos_owl_menu" parent="barra_menu" groups="group_upoferia_manager" action="action_CatalogoProductos_js" sequence="35" />
 </odoo>
