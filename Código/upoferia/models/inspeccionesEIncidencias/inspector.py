@@ -13,7 +13,7 @@ class Inspector(models.Model):
     sOrganismo = fields.Char(string='Organismo')
     sCargo = fields.Char(string='Cargo')
 
-    inspeccion_inspector_ids = fields.One2many('upoferia.inspeccion_inspector', 'inspector_id', string='Inspecciones')
+    inspeccion_inspector_ids = fields.One2many('upoferia.inspeccion_inspector', 'inspector_id', 'Inspecciones')
     persona_id = fields.Many2one('upoferia.socios.persona', string='Persona', required=True)
 
     _sql_constraints = [

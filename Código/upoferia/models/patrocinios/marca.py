@@ -14,9 +14,9 @@ class Marca(models.Model):
 
      
      proveedor_id = fields.Many2one("upoferia.proveedor", string="Proveedor")
-     exhibicion_ids = fields.One2many("upoferia.exhibicion_marca", 'marca_id', string="Exhibiciones")
-     patrocinio_ids = fields.One2many("upoferia.patrocinio", 'marca_id', string="Patrocinios")
-     producto_ids = fields.One2many("upoferia.producto", 'marca_id', string="Productos")
+     exhibicion_ids = fields.One2many("upoferia.exhibicion_marca", 'marca_id', "Exhibiciones")
+     patrocinio_ids = fields.One2many("upoferia.patrocinio", 'marca_id', "Patrocinios")
+     producto_ids = fields.One2many("upoferia.producto", 'marca_id', "Productos")
 
      _sql_constraints = [('marca_nombre_unique', 'UNIQUE ("sNombre")', 'Ya existe una marca con ese nombre')]
 

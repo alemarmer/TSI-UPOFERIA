@@ -21,7 +21,7 @@ class PuntoControl(models.Model):
 
     inspeccion_id = fields.Many2one('upoferia.inspeccion', string='Inspección', required=True)
     elemento_seguridad_id = fields.Many2one('upoferia.elemento_seguridad', string='Elemento de seguridad')
-    incidencia_ids = fields.One2many('upoferia.incidencia', 'punto_control_id', string='Incidencias detectadas')
+    incidencia_ids = fields.One2many('upoferia.incidencia', 'punto_control_id', 'Incidencias detectadas')
 
     _sql_constraints = [
             ('inspeccion_numero_punto_uniq', 'UNIQUE (inspeccion_id, "iNumeroPunto")',

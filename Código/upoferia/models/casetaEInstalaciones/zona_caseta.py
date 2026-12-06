@@ -23,7 +23,7 @@ class ZonaCaseta(models.Model):
     fSuperficieM2 = fields.Float(string='Superficie (m²)')
 
     caseta_id = fields.Many2one('upoferia.caseta', string='Caseta', required=True)
-    mesa_ids = fields.One2many('upoferia.mesa', 'zona_id', string='Mesas')
+    mesa_ids = fields.One2many('upoferia.mesa', 'zona_id', 'Mesas')
 
     _sql_constraints = [
             ('caseta_nombre_uniq', 'UNIQUE (caseta_id, "sNombre")',

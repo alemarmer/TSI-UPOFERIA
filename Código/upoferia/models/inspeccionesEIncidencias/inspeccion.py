@@ -32,8 +32,8 @@ class Inspeccion(models.Model):
     ], string='Estado', required=True, default='programada')
 
     caseta_id = fields.Many2one('upoferia.caseta', string='Caseta', required=True)
-    punto_control_ids = fields.One2many('upoferia.punto_control', 'inspeccion_id', string='Puntos de control')
-    inspeccion_inspector_ids = fields.One2many('upoferia.inspeccion_inspector', 'inspeccion_id', string='Inspectores')
+    punto_control_ids = fields.One2many('upoferia.punto_control', 'inspeccion_id', 'Puntos de control')
+    inspeccion_inspector_ids = fields.One2many('upoferia.inspeccion_inspector', 'inspeccion_id', 'Inspectores')
     microchip = fields.Many2one('upoferia.caballo', string='Caballo')
 
     fPorcentajeSuperado = fields.Float(string='Porcentaje superado (%)', compute='_compute_porcentaje_superado', store=True)

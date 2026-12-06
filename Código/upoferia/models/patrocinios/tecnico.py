@@ -22,8 +22,8 @@ class Tecnico(models.Model):
      dFechaCaducidadCarnet = fields.Date(string="Caducidad del carné")
 
      
-     exhibicion_ids = fields.One2many("upoferia.exhibicion_marca", 'tecnico_id', string="Exhibiciones")
-     mantenimiento_ids = fields.Many2many("upoferia.mantenimiento", 'upoferia_mantenimiento_tecnico_rel', 'tecnico_id', 'mantenimiento_id', string="Mantenimientos")
+     exhibicion_ids = fields.One2many("upoferia.exhibicion_marca", 'tecnico_id', "Exhibiciones")
+     mantenimiento_ids = fields.Many2many("upoferia.mantenimiento", string="Mantenimientos")
 
      _sql_constraints = [('tecnico_carnet_unique', 'UNIQUE ("sCodCarnetProfesional")', 'Ya existe un técnico con ese código de carné profesional')]
 

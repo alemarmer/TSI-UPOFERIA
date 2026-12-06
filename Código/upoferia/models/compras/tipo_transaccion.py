@@ -12,7 +12,7 @@ class TipoTransaccion(models.Model):
      sNombre = fields.Char(string="Nombre", required=True)
      sDescripcion = fields.Char(string="Descripción")
      
-     transaccion_ids = fields.One2many("upoferia.transaccion", 'tipo_transaccion_id', string="Transacciones")
+     transaccion_ids = fields.One2many("upoferia.transaccion", 'tipo_transaccion_id', "Transacciones")
 
      _sql_constraints = [('tipo_transaccion_codigo_unique', 'UNIQUE ("sCodigo")', 'Ya existe un tipo de transacción con ese código')]
 

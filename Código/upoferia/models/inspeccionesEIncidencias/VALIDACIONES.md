@@ -103,7 +103,7 @@
 ### Relaciones
 - `incidencia_id` (Many2one → Incidencia) — opcional; no se puede borrar una incidencia que tenga mantenimientos — `unlink` de Incidencia
 - `transaccion_id` (Many2one → Transaccion) — opcional, contrato que cubre el mantenimiento; si se borra la transacción, el mantenimiento se queda sin ella (comportamiento por defecto de Odoo en un Many2one opcional). Solo puede ser un contrato (transacción de tipo `CON`) — `@api.constrains`
-- `tecnico_ids` (Many2many → Tecnico) — técnicos que hacen el mantenimiento. Es la tabla MANTENIMIENTO_TECNICO del relacional (`upoferia_mantenimiento_tecnico_rel`); no necesita modelo propio porque no tiene atributos.
+- `tecnico_ids` (Many2many → Tecnico) — técnicos que hacen el mantenimiento. Es la tabla MANTENIMIENTO_TECNICO del relacional (la crea Odoo automáticamente: `upoferia_mantenimiento_upoferia_tecnico_rel`); no necesita modelo propio porque no tiene atributos.
 
 ## Inspector (`upoferia.inspector`) — `inspector.py`
 

@@ -13,11 +13,11 @@ class Proveedor(models.Model):
      sCif = fields.Char(string="CIF", size=9)
 
      
-     transaccion_ids = fields.One2many("upoferia.transaccion", 'proveedor_id', string="Transacciones")
-     categoria_ids = fields.Many2many("upoferia.categoria_proveedor", 'upoferia_proveedor_categoria_rel', 'proveedor_id', 'categoria_proveedor_id', string="Categorías")
-     marca_ids = fields.One2many("upoferia.marca", 'proveedor_id', string="Marcas")
-     servicio_proveedor_ids = fields.One2many("upoferia.servicio_proveedor", 'proveedor_id', string="Servicios que ofrece")
-     prestamo_ids = fields.One2many("upoferia.prestamo", 'proveedor_id', string="Préstamos")
+     transaccion_ids = fields.One2many("upoferia.transaccion", 'proveedor_id', "Transacciones")
+     categoria_ids = fields.Many2many("upoferia.categoria_proveedor", string="Categorías")
+     marca_ids = fields.One2many("upoferia.marca", 'proveedor_id', "Marcas")
+     servicio_proveedor_ids = fields.One2many("upoferia.servicio_proveedor", 'proveedor_id', "Servicios que ofrece")
+     prestamo_ids = fields.One2many("upoferia.prestamo", 'proveedor_id', "Préstamos")
 
      _sql_constraints = [('proveedor_cif_unique', 'UNIQUE ("sCif")', 'Ya existe un proveedor con ese CIF')]
 

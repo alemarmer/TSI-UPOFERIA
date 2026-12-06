@@ -17,7 +17,7 @@ class LineaTransaccion(models.Model):
      
      transaccion_id = fields.Many2one("upoferia.transaccion", string="Transacción", required=True)
      linea_pedido_id = fields.Many2one("upoferia.linea_transaccion", string="Línea de pedido")
-     linea_factura_ids = fields.One2many("upoferia.linea_transaccion", 'linea_pedido_id', string="Líneas de factura")
+     linea_factura_ids = fields.One2many("upoferia.linea_transaccion", 'linea_pedido_id', "Líneas de factura")
      producto_id = fields.Many2one("upoferia.producto", string="Producto")
 
      fSubtotal = fields.Float(compute='_subtotal', string="Subtotal")

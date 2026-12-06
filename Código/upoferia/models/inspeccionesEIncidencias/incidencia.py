@@ -25,7 +25,7 @@ class Incidencia(models.Model):
 
     mobiliario_id = fields.Many2one('upoferia.mobiliario_caseta', string='Mobiliario afectado')
     punto_control_id = fields.Many2one('upoferia.punto_control', string='Punto de control que la detecta')
-    mantenimiento_ids = fields.One2many('upoferia.mantenimiento', 'incidencia_id', string='Mantenimientos')
+    mantenimiento_ids = fields.One2many('upoferia.mantenimiento', 'incidencia_id', 'Mantenimientos')
     servicio_id = fields.Many2one('upoferia.servicio', string='Servicio')
 
     _sql_constraints = [

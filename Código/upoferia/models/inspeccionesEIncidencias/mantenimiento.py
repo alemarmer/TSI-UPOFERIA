@@ -27,7 +27,7 @@ class Mantenimiento(models.Model):
 
     incidencia_id = fields.Many2one('upoferia.incidencia', string='Incidencia')
     transaccion_id = fields.Many2one('upoferia.transaccion', string='Contrato')
-    tecnico_ids = fields.Many2many('upoferia.tecnico', 'upoferia_mantenimiento_tecnico_rel', 'mantenimiento_id', 'tecnico_id', string='Técnicos')
+    tecnico_ids = fields.Many2many('upoferia.tecnico', string='Técnicos')
 
     _sql_constraints = [
             ('id_mantenimiento_uniq', 'UNIQUE ("sIdMantenimiento")',
