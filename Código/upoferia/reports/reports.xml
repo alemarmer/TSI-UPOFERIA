@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- Reporte de registro de experiencia (XP) -->
     <record id="action_report_registro_xp" model="ir.actions.report">
         <field name="name">Informe de gamificación</field>
         <field name="model">upoferia.registro_xp</field>
@@ -8,4 +9,13 @@
         <field name="binding_model_id" ref="model_upoferia_registro_xp"/>
         <field name="binding_type">report</field>
     </record>
+    <!-- Reporte de temporada de pase -->
+    <record id="action_report_temporada_pase" model="ir.actions.report">
+    <field name="name">Informe de temporada de pase</field>
+    <field name="model">upoferia.temporada_pase</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">upoferia.upoferia_temporada_pase_template</field>
+    <field name="binding_model_id" ref="model_upoferia_temporada_pase"/>
+    <field name="binding_type">report</field>
+</record>
 </odoo>
