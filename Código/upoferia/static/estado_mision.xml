@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="upoferia.EstadoMision">
+        <span t-if="completada" class="badge rounded-pill bg-success">
+            Completada
+        </span>
+        <span t-else="" class="badge rounded-pill bg-secondary">
+            Pendiente
+        </span>
+    </t>
+</templates>
