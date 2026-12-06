@@ -75,6 +75,11 @@
                                             t-att-disabled="state.ocupadoId === cuota.id" t-on-click="() => this.registrarPago(cuota)">
                                         <i class="fa fa-eur"/> Cobrar
                                     </button>
+                                    <button t-if="cuota.selEstadoPago !== 'pagada'" class="btn btn-sm btn-outline-success me-1"
+                                            title="Cobro rápido en efectivo (se confirma al momento)"
+                                            t-att-disabled="state.ocupadoId === cuota.id" t-on-click="() => this.cobroRapido(cuota)">
+                                        <i class="fa fa-bolt"/>
+                                    </button>
                                     <button class="btn btn-sm btn-outline-primary me-1" title="Renovar para el año siguiente"
                                             t-att-disabled="state.ocupadoId === cuota.id" t-on-click="() => this.renovar(cuota)">
                                         <i class="fa fa-repeat"/>

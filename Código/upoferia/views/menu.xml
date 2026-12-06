@@ -32,4 +32,5 @@
   <!-- Componentes OWL de Barra -->
   <menuitem name="TPV de barra" id="tpv_barra_owl_menu" parent="barra_menu" groups="group_upoferia_manager" action="action_TpvBarra_js" sequence="5" />
   <menuitem name="Catálogo de productos" id="catalogo_productos_owl_menu" parent="barra_menu" groups="group_upoferia_manager" action="action_CatalogoProductos_js" sequence="35" />
+  <menuitem name="Carta pública" id="carta_publica_menu" parent="barra_menu" groups="group_upoferia_manager" action="action_upoferia_carta_url" sequence="60" />
 </odoo>

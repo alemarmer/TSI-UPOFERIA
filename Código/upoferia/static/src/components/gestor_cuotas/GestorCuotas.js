@@ -3,6 +3,7 @@
 import { registry } from '@web/core/registry';
 import { Component, useState, onWillStart, useRef } from '@odoo/owl';
 import { useService } from "@web/core/utils/hooks";
+import { rpc } from "@web/core/network/rpc";
 import { BarraProgreso } from "@upoferia/components/tesoreria_comun/BarraProgreso";
 import { euros, fecha, mensajeError, abrirFormulario, imprimir } from "@upoferia/components/tesoreria_comun/utils";
 
@@ -121,6 +122,29 @@ class GestorCuotas extends Component {
             this.notification.add(`Movimiento de ${euros(cuota.fImportePendiente)} creado para ${cuota.sReferencia}.`,
                 { type: "success" });
             await abrirFormulario(this.action, "upoferia.movimiento", accion.res_id);
+        } catch (error) {
+            this.notification.add(mensajeError(error), { type: "danger", title: cuota.sReferencia });
+        } finally {
+            this.state.ocupadoId = false;
+        }
+    }
+
+    /** Cobra en efectivo lo pendiente y lo confirma, llamando al controlador /upoferia/tesoreria/cuota/pago. */
+    async cobroRapido(cuota) {
+        if (!window.confirm(`¿Cobrar ${euros(cuota.fImportePendiente)} en efectivo de la cuota ${cuota.sReferencia}?`)) {
+            return;
+        }
+        this.state.ocupadoId = cuota.id;
+        try {
+            const resultado = await rpc("/upoferia/tesoreria/cuota/pago", { cuota_id: cuota.id, confirmar: true });
+            if (resultado.ok) {
+                this.notification.add(`${resultado.movimiento.referencia} confirmado: la cuota ${cuota.sReferencia} ` +
+                    `queda ${resultado.cuota.estado_pago}.`, { type: "success" });
+                await this.getAllCuotas();
+            } else {
+                // El controlador devuelve el motivo cuando una validación del modelo lo impide
+                this.notification.add(resultado.error, { type: "danger", title: cuota.sReferencia });
+            }
         } catch (error) {
             this.notification.add(mensajeError(error), { type: "danger", title: cuota.sReferencia });
         } finally {

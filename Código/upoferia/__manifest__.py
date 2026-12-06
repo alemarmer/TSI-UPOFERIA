@@ -44,6 +44,7 @@
         'views/tesoreria/producto_view.xml',
         'views/tesoreria/tipo_producto_view.xml',
         'views/tesoreria/tarifa_view.xml',
+        'views/tesoreria/carta_template.xml',
         # Menús (al final: referencian las acciones)
         'views/menu.xml',
         # Corrige datos antiguos al actualizar el módulo - Carlos

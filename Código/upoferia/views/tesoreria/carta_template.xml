@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Carta pública de la barra. La pinta el controlador /upoferia/barra/carta (controllers/tesoreria.py) -->
+    <template id="upoferia_carta_template" name="Carta de la barra">
+        <html lang="es">
+            <head>
+                <meta charset="utf-8" />
+                <meta name="viewport" content="width=device-width, initial-scale=1" />
+                <title>Carta de la barra · UPO Feria</title>
+                <style>
+                    body { margin: 0; font-family: Georgia, 'Times New Roman', serif; background: #f6efe1; color: #3b2f2f; }
+                    .carta { max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+                    header { text-align: center; border-bottom: 3px double #b8860b; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+                    header .antetitulo { font-family: Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase; font-size: .75rem; color: #b8860b; }
+                    header h1 { margin: .25rem 0; font-size: 2.4rem; color: #7a1f1f; }
+                    form { font-family: Arial, sans-serif; display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; font-size: .85rem; }
+                    select, button { font: inherit; padding: .35rem .5rem; border: 1px solid #c9b88f; border-radius: .35rem; background: #fffaf0; }
+                    button { background: #7a1f1f; color: #fff; border-color: #7a1f1f; cursor: pointer; }
+                    h2 { font-size: 1.3rem; color: #7a1f1f; border-bottom: 1px solid #c9b88f; padding-bottom: .25rem; margin-top: 2rem; }
+                    .producto { display: flex; align-items: baseline; gap: .5rem; padding: .45rem 0; }
+                    .producto .nombre { font-size: 1.05rem; }
+                    .producto .puntos { flex: 1; border-bottom: 1px dotted #b49a6a; }
+                    .producto .precio { font-weight: bold; white-space: nowrap; }
+                    .detalle { font-family: Arial, sans-serif; font-size: .75rem; color: #8a6d3b; margin: -.2rem 0 .3rem; }
+                    .xp { color: #b8860b; }
+                    .vacio, footer { font-family: Arial, sans-serif; text-align: center; color: #8a7a5a; font-size: .85rem; }
+                    footer { margin-top: 2.5rem; border-top: 1px solid #c9b88f; padding-top: 1rem; }
+                </style>
+            </head>
+            <body>
+                <div class="carta">
+                    <header>
+                        <div class="antetitulo">UPO Feria · Caseta</div>
+                        <h1>Carta de la barra</h1>
+                        <form method="get" action="/upoferia/barra/carta">
+                            <label t-if="len(tarifas) &gt; 1">
+                                Tarifa
+                                <select name="tarifa_id">
+                                    <t t-foreach="tarifas" t-as="t">
+                                        <option t-att-value="t.id" t-att-selected="t == tarifa" t-esc="t.sNombre" />
+                                    </t>
+                                </select>
+                            </label>
+                            <label>
+                                Sin
+                                <select name="sin">
+                                    <option value="">(sin filtro de alérgenos)</option>
+                                    <t t-foreach="alergenos" t-as="a">
+                                        <option t-att-value="a" t-att-selected="a == sin" t-esc="a" />
+                                    </t>
+                                </select>
+                            </label>
+                            <button type="submit">Ver carta</button>
+                        </form>
+                    </header>
+
+                    <t t-foreach="secciones" t-as="seccion">
+                        <h2 t-esc="seccion['nombre']" />
+                        <t t-foreach="seccion['productos']" t-as="p">
+                            <div class="producto">
+                                <span class="nombre" t-esc="p['nombre']" />
+                                <span class="puntos" />
+                                <span class="precio"><t t-esc="('%.2f' % p['precio']).replace('.', ',')" /> <t t-esc="moneda" /></span>
+                            </div>
+                            <div class="detalle" t-if="p['alergenos'] or p['xp']">
+                                <t t-if="p['alergenos']">Contiene: <t t-esc="', '.join(p['alergenos'])" /></t>
+                                <span t-if="p['xp']" class="xp"><t t-if="p['alergenos']"> · </t>+<t t-esc="p['xp']" /> XP para socios</span>
+                            </div>
+                        </t>
+                    </t>
+                    <p t-if="not secciones" class="vacio">No hay productos a la venta con ese filtro.</p>
+
+                    <footer>
+                        <t t-if="tarifa">Precios con la tarifa «<t t-esc="tarifa.sNombre" />», impuestos incluidos.</t>
+                        <t t-if="sin"> Se ocultan los productos con <t t-esc="sin" />.</t>
+                        <br />Si tienes alguna alergia, pregunta al personal de la barra.
+                    </footer>
+                </div>
+            </body>
+        </html>
+    </template>
+
+    <!-- Abre la carta pública en otra pestaña desde el menú Barra -->
+    <record id="action_upoferia_carta_url" model="ir.actions.act_url">
+        <field name="name">Carta pública</field>
+        <field name="url">/upoferia/barra/carta</field>
+        <field name="target">new</field>
+    </record>
+</odoo>
