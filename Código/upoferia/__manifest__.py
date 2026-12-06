@@ -55,6 +55,8 @@ Long description of module's purpose
         'upoferia/static/src/gamificacion/bonificacion_racha.xml',
         'upoferia/static/src/gamificacion/detalle_mision.js',
         'upoferia/static/src/gamificacion/detalle_mision.xml',
+        'upoferia/static/src/gamificacion/progreso_nivel.js',
+        'upoferia/static/src/gamificacion/progreso_nivel.xml',
     ],
 },
 }
