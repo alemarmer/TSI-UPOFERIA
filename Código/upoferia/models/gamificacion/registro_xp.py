@@ -12,7 +12,8 @@ class RegistroXp(models.Model):
                                            help="XP total del socio, incluyendo temporadas anteriores")
     xp_ganada = fields.Integer(string="XP ganada", default=0, help="XP conseguida en esta temporada")
     nivel = fields.Integer(string="Nivel", compute='_compute_nivel', store=True)
-
+    progreso_nivel = fields.Integer(string="Progreso al siguiente nivel", compute="_compute_progreso_nivel")
+    
     # Relaciones
     temporada_pase_id = fields.Many2one('upoferia.temporada_pase', string="Temporada", required=True,
                                         ondelete='cascade')
@@ -30,6 +31,12 @@ class RegistroXp(models.Model):
         ('experiencia_coherente', 'CHECK(experiencia_acumulada >= xp_ganada)',
          'La experiencia acumulada no puede ser menor que la ganada en la temporada.'),
     ]
+
+    @api.depends('experiencia_acumulada')
+    def _compute_progreso_nivel(self):
+        for record in self:
+            xp_del_nivel = record.experiencia_acumulada % self.XP_POR_NIVEL
+            record.progreso_nivel = xp_del_nivel * 100 // self.XP_POR_NIVEL
 
     @api.constrains('recompensa_ids', 'experiencia_acumulada')
     def _check_recompensas_alcanzadas(self):
