@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="upoferia_clan_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page informe_clan">
+
+                        <style>
+                            .informe_clan h2 {
+                                color: #23465a;
+                                border-bottom: 2px solid #23465a;
+                                padding-bottom: 6px;
+                            }
+
+                            .informe_clan table {
+                                width: 100%;
+                                border-collapse: collapse;
+                            }
+
+                            .informe_clan th,
+                            .informe_clan td {
+                                border: 1px solid #9aa8af;
+                                padding: 6px 8px;
+                                text-align: left;
+                            }
+
+                            .informe_clan th {
+                                background-color: #e5edf1;
+                            }
+                        </style>
+
+                        <h2>Informe de clan</h2>
+
+                        <p>
+                            <strong>Clan:</strong>
+                            <span t-field="o.nombre"/>
+                        </p>
+                        <p>
+                            <strong>Fecha de creación:</strong>
+                            <span t-field="o.fecha_creacion"/>
+                        </p>
+                        <p t-if="o.lider_id">
+                            <strong>Líder:</strong>
+                            <span t-field="o.lider_id"/>
+                        </p>
+                        <p>
+                            <strong>Experiencia total:</strong>
+                            <span t-field="o.experiencia_total"/> XP
+                        </p>
+
+                        <h3>Miembros del clan</h3>
+
+                        <table t-if="o.socio_ids">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>DNI</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.socio_ids" t-as="socio">
+                                    <td><span t-field="socio.nombre"/></td>
+                                    <td><span t-field="socio.dni"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-else="">Este clan todavía no tiene miembros.</p>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
