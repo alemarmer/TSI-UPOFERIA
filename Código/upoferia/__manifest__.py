@@ -54,7 +54,6 @@ Long description of module's purpose
     },
     # only loaded in demonstration mode
     'demo': [
-        'demo/demo.xml',
         'demo/casetaEInstalaciones/upoferia.caseta.csv',
         'demo/casetaEInstalaciones/upoferia.zona_caseta.csv',
         'demo/casetaEInstalaciones/upoferia.mesa.csv',
