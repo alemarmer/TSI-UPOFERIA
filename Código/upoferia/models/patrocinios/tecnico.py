@@ -9,7 +9,7 @@ class Tecnico(models.Model):
      _inherits = {'upoferia.socios.persona': 'persona_id'}
      _rec_name = 'sNombre'
 
-     persona_id = fields.Many2one("upoferia.socios.persona", string="Persona", required=True, ondelete='cascade')
+     persona_id = fields.Many2one("upoferia.socios.persona", string="Persona", required=True)
      sEspecialidad = fields.Selection([('electricidad', 'Electricidad'),
                                        ('sonido', 'Sonido'),
                                        ('iluminacion', 'Iluminación'),
