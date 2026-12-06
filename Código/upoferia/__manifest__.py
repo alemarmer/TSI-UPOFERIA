@@ -49,6 +49,8 @@ Long description of module's purpose
     'web.assets_backend': [
         'upoferia/static/src/gamificacion/nivel_socio.js',
         'upoferia/static/src/gamificacion/nivel_socio.xml',
+        'upoferia/static/src/gamificacion/estado_mision.js',
+        'upoferia/static/src/gamificacion/estado_mision.xml',
     ],
 },
 }
