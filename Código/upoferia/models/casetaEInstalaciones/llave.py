@@ -15,7 +15,7 @@ class Llave(models.Model):
         ('original', 'Original'),
     ], string='Tipo', required=True, default='original')
 
-    numero = fields.Many2one('upoferia.taquilla', string='Taquilla')
+    numero = fields.Many2one('upoferia.rrhh.taquilla', string='Taquilla')
 
     _sql_constraints = [
             ('codigo_llave_uniq', 'UNIQUE ("sCodigoLlave")',

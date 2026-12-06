@@ -17,7 +17,7 @@ class CopiaLlave(models.Model):
     ], string='Estado', required=True, default='activa')
     dFechaEntrega = fields.Date(string='Fecha de entrega')
 
-    numero_y_fecha_inicio = fields.Many2one('upoferia.asignacion_taquilla', string='Asignación de taquilla', required=True)
+    numero_y_fecha_inicio = fields.Many2one('upoferia.rrhh.asignacion_taquilla', string='Asignación de taquilla', required=True)
 
     _sql_constraints = [
             ('asignacion_numero_copia_uniq', 'UNIQUE (numero_y_fecha_inicio, "iNumeroCopia")',
