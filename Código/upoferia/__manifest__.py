@@ -43,6 +43,7 @@ Long description of module's purpose
         'report/RRHH/cuadrante_turnos_report.xml',
         'views/RRHH/menus.xml',
         'views/RRHH/panel_views.xml',      # después de menus.xml: usa menu_personal como padre
+        'views/RRHH/cuadrante_web.xml',    # página del cuadrante semanal (la sirve el controlador)
     ],
     # Componentes OWL de Personal (widgets y panel): los comodines recogen todos los ficheros de cada carpeta
     'assets': {

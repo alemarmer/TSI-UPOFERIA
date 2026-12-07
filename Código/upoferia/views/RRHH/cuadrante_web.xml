@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Autor: Juanjo (Personal - RRHH y Turnos) -->
+<!-- Página web del cuadrante semanal. La sirve el controlador controllers/rrhh_controller.py
+     en la ruta /upoferia/rrhh/cuadrante. Usa el diseño base de Odoo (web.layout) y su propio CSS:
+     la variable «title» rellena el título de la pestaña y «head» se inserta dentro de <head>. -->
+<odoo>
+
+    <template id="cuadrante_semanal" name="Cuadrante semanal de turnos">
+        <t t-call="web.layout">
+            <t t-set="title">Cuadrante semanal · UPOFERIA</t>
+            <t t-set="head">
+                <style type="text/css">
+                    body { margin: 0; background-color: #f4f7f9; font-family: Helvetica, Arial, sans-serif; color: #26323a; }
+                    .cu-pagina { max-width: 1280px; margin: 0 auto; padding: 24px 20px 40px; }
+                    .cu-cabecera { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px;
+                                   padding: 18px 22px; border-radius: 8px; background-color: #0b4f6c; color: #ffffff; }
+                    .cu-kicker { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #f2a900; font-weight: bold; }
+                    .cu-cabecera h1 { margin: 4px 0; font-size: 28px; }
+                    .cu-semana { color: #d3e6ee; }
+                    .cu-nav a { display: inline-block; margin-left: 6px; padding: 6px 12px; border-radius: 4px;
+                                background-color: #ffffff; color: #0b4f6c; text-decoration: none; font-weight: bold; font-size: 14px; }
+                    .cu-nav a:hover { background-color: #f2a900; }
+                    .cu-dias { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 16px; }
+                    .cu-dia { background-color: #ffffff; border: 1px solid #d5e1e8; border-radius: 8px; overflow: hidden; }
+                    .cu-dia-hoy { border: 2px solid #f2a900; }
+                    .cu-dia-cab { padding: 8px 12px; background-color: #e3edf2; color: #0b4f6c; }
+                    .cu-hoy { margin-left: 6px; padding: 1px 7px; border-radius: 8px; background-color: #f2a900; color: #26323a;
+                              font-size: 11px; font-weight: bold; letter-spacing: 1px; }
+                    .cu-vacio { padding: 12px; color: #8a99a3; font-style: italic; }
+                    .cu-turno { padding: 8px 12px; border-top: 1px solid #e3ebf0; }
+                    .cu-turno-cab { margin-bottom: 4px; }
+                    .cu-badge { margin-left: 6px; padding: 1px 8px; border-radius: 10px; font-size: 11px; font-weight: bold; color: #ffffff; }
+                    .cu-badge-warn { background-color: #d99a00; }
+                    .cu-badge-info { background-color: #2f7fb5; }
+                    .cu-badge-muted { background-color: #8a99a3; }
+                    .cu-persona { font-size: 13px; }
+                    .cu-persona i { color: #8a99a3; font-size: 12px; }
+                    .cu-sin { color: #c8423c; font-size: 13px; font-style: italic; }
+                    .cu-pie { margin-top: 16px; text-align: center; color: #8a99a3; font-size: 13px; }
+                    .cu-pie a { color: #0b4f6c; }
+                </style>
+            </t>
+
+            <div class="cu-pagina">
+                <div class="cu-cabecera">
+                    <div>
+                        <div class="cu-kicker">UPOFERIA · Personal (RRHH y Turnos)</div>
+                        <h1>Cuadrante semanal de turnos</h1>
+                        <div class="cu-semana" t-esc="titulo_semana"/>
+                    </div>
+                    <div class="cu-nav">
+                        <a t-att-href="url_anterior">&#8592; Semana anterior</a>
+                        <a t-att-href="url_actual">Esta semana</a>
+                        <a t-att-href="url_siguiente">Semana siguiente &#8594;</a>
+                    </div>
+                </div>
+
+                <div class="cu-dias">
+                    <t t-foreach="dias" t-as="dia">
+                        <div t-attf-class="cu-dia {{ 'cu-dia-hoy' if dia['es_hoy'] else '' }}">
+                            <div class="cu-dia-cab">
+                                <b t-esc="dia['nombre']"/> <span t-esc="dia['fecha_texto']"/>
+                                <span t-if="dia['es_hoy']" class="cu-hoy">HOY</span>
+                            </div>
+                            <div t-if="not dia['turnos']" class="cu-vacio">Sin turnos</div>
+                            <div t-foreach="dia['turnos']" t-as="turno" class="cu-turno">
+                                <div class="cu-turno-cab">
+                                    <b t-esc="turno['horario']"/>
+                                    <span t-attf-class="cu-badge cu-badge-{{ turno['color'] }}" t-esc="turno['estado_texto']"/>
+                                </div>
+                                <div t-foreach="turno['empleados']" t-as="persona" class="cu-persona">
+                                    <b t-esc="persona['nombre']"/> <i t-esc="persona['puesto']"/>
+                                </div>
+                                <div t-if="not turno['empleados']" class="cu-sin">Sin empleados asignados</div>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+
+                <div class="cu-pie">
+                    <t t-esc="total_turnos"/> turno(s) en la semana ·
+                    <a t-att-href="url_json">ver los mismos datos en JSON</a>
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>
