@@ -40,7 +40,8 @@ Long description of module's purpose
         'views/RRHH/formacion_empleado_views.xml',
         'views/RRHH/cuadrante_wizard_views.xml',   # antes que turno_views.xml (lo usa el botón de Turno)
         'views/RRHH/turno_views.xml',
-        'report/RRHH/cuadrante_turnos_report.xml',
+        'report/RRHH/cuadrante_turnos_report.xml',     # IF-19: rejilla empleados × días
+        'report/RRHH/turnos_periodo_report.xml',       # IF-19: turnos por día con sus empleados
         'views/RRHH/menus.xml',
         'views/RRHH/panel_views.xml',      # después de menus.xml: usa menu_personal como padre
         'views/RRHH/cuadrante_web.xml',    # página del cuadrante semanal (la sirve el controlador)

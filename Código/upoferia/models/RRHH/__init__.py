@@ -15,3 +15,4 @@ from . import formacion_empleado
 from . import turno
 from . import cuadrante_wizard
 from . import informe_cuadrante_turnos
+from . import informe_turnos_periodo

@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Autor: Juanjo (Personal - RRHH y Turnos) -->
 <!--
-    INFORME IF-19 «CUADRANTE DE TURNOS»  (definido en el Anexo II; lo emite el botón «Imprimir cuadrante» de IU-48 Turnos)
+    INFORME IF-19 «CUADRANTE DE TURNOS»  (definido en el Anexo II; el botón «Imprimir cuadrante» de IU-48 Turnos
+    abre el asistente del periodo, y su botón «Imprimir cuadrante» lo emite)
+    - Es la rejilla de IF-19: una tabla por semana (lunes a domingo) con los empleados en las filas, los días en
+      las columnas y en cada celda el horario de sus turnos; al final, las horas de cada empleado en el periodo.
+      El listado de turnos por día es el otro informe de IF-19: report/RRHH/turnos_periodo_report.xml.
     - Acción del informe (ir.actions.report) + plantilla QWeb + CSS propio dentro de la plantilla.
     - Se lanza desde el asistente upoferia.rrhh.cuadrante_wizard, que pasa el periodo en «data».
     - Los datos salen de models/RRHH/informe_cuadrante_turnos.py (modelo abstracto report.upoferia.report_cuadrante_turnos).
@@ -20,7 +24,7 @@
     </record>
 
     <!-- Plantilla QWeb: t-esc escribe un valor, t-foreach repite un bloque, t-if / t-else lo muestran o no
-         y t-attf-class compone una clase con un valor (por ejemplo, el color de la etiqueta de estado) -->
+         y t-att-class / t-attf-class ponen la clase de una celda (día fuera del periodo, hoy...) -->
     <template id="report_cuadrante_turnos">
         <t t-call="web.html_container">
             <t t-call="web.external_layout">
@@ -39,14 +43,6 @@
                         .upo-cuad .upo-hero-sub { font-size: 12px; color: #d3e6ee; }
                         .upo-cuad .upo-hero-side { text-align: right; width: 30%; font-size: 10px; color: #d3e6ee; }
 
-                        /* ---- Insignias */
-                        .upo-cuad .upo-badge { display: inline-block; padding: 1px 8px; border-radius: 9px; font-size: 9px; font-weight: bold; color: #ffffff; white-space: nowrap; }
-                        .upo-cuad .upo-badge-ok { background-color: #2e9d5b; }
-                        .upo-cuad .upo-badge-warn { background-color: #d99a00; }
-                        .upo-cuad .upo-badge-ko { background-color: #c8423c; }
-                        .upo-cuad .upo-badge-info { background-color: #2f7fb5; }
-                        .upo-cuad .upo-badge-muted { background-color: #8a99a3; }
-
                         /* ---- Indicadores */
                         .upo-cuad .upo-kpis { margin: 8px 0 4px 0; border-collapse: separate; border-spacing: 6px 0; }
                         .upo-cuad .upo-kpis td { width: 25%; text-align: center; background-color: #eef4f7; border: 1px solid #d5e1e8; border-top: 3px solid #f2a900; padding: 7px 4px; }
@@ -57,32 +53,35 @@
                         .upo-cuad .upo-sec { page-break-inside: avoid; margin-top: 12px; }
                         .upo-cuad .upo-h2 { font-size: 11.5px; font-weight: bold; text-transform: uppercase; letter-spacing: 1.5px; color: #0b4f6c; border-bottom: 2px solid #f2a900; padding-bottom: 3px; margin: 14px 0 6px 0; }
                         .upo-cuad .upo-h2 small { float: right; font-size: 9px; letter-spacing: 0; text-transform: none; color: #8a99a3; font-weight: normal; }
-
-                        /* ---- Bloque de un día */
-                        .upo-cuad .upo-dia { page-break-inside: avoid; margin-top: 10px; border: 1px solid #d5e1e8; }
-                        .upo-cuad .upo-dia-hoy { border-left: 5px solid #f2a900; }
-                        .upo-cuad .upo-dia-cab td { background-color: #0b4f6c; color: #ffffff; padding: 5px 10px; font-size: 11px; }
-                        .upo-cuad .upo-dia-cab .upo-der { font-size: 9.5px; color: #d3e6ee; }
-                        .upo-cuad .upo-hoy { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 8px; background-color: #f2a900; color: #26323a; font-size: 8px; font-weight: bold; letter-spacing: 1px; }
-
-                        /* ---- Tablas de datos */
-                        .upo-cuad .upo-tabla th { background-color: #e3edf2; color: #52646f; font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.8px; padding: 4px 8px; text-align: left; }
-                        .upo-cuad .upo-tabla td { padding: 5px 8px; border-bottom: 1px solid #e3ebf0; vertical-align: top; }
-                        .upo-cuad .upo-tabla th.upo-der { text-align: right; }
-                        .upo-cuad .upo-tabla th.upo-cen { text-align: center; }
-                        .upo-cuad .upo-tabla tr { page-break-inside: avoid; }
-                        .upo-cuad .upo-tabla thead { display: table-header-group; }
                         .upo-cuad .upo-der { text-align: right; }
-                        .upo-cuad .upo-cen { text-align: center; }
-                        .upo-cuad .upo-horario { font-weight: bold; color: #0b4f6c; white-space: nowrap; }
                         .upo-cuad .upo-vacio { color: #8a99a3; font-style: italic; padding: 8px 10px; }
-                        .upo-cuad .upo-chip { display: inline-block; margin: 1px 3px 1px 0; padding: 1px 7px; border: 1px solid #d5e1e8; border-radius: 4px; background-color: #f3f7f9; }
-                        .upo-cuad .upo-chip i { color: #8a99a3; font-size: 9px; }
 
-                        /* ---- Resumen */
-                        .upo-cuad .upo-resumen { page-break-inside: avoid; border: 1px solid #d5e1e8; }
-                        .upo-cuad .upo-resumen th { width: 25%; text-align: left; background-color: #f3f7f9; color: #52646f; font-size: 9px; text-transform: uppercase; letter-spacing: 1px; padding: 5px 8px; border-bottom: 1px solid #e3ebf0; }
-                        .upo-cuad .upo-resumen td { width: 25%; padding: 5px 8px; border-bottom: 1px solid #e3ebf0; font-weight: bold; }
+                        /* ---- Rejilla de una semana: empleados en filas, días en columnas */
+                        .upo-cuad .upo-semana { margin-top: 10px; }
+                        .upo-cuad .upo-semana-cab td { padding: 3px 2px; font-size: 10.5px; color: #0b4f6c; }
+                        .upo-cuad .upo-semana-cab .upo-der { font-size: 9.5px; color: #52646f; }
+                        .upo-cuad .upo-rejilla { table-layout: fixed; border: 1px solid #d5e1e8; }
+                        .upo-cuad .upo-rejilla thead { display: table-header-group; }
+                        .upo-cuad .upo-rejilla tr { page-break-inside: avoid; }
+                        .upo-cuad .upo-rejilla th { background-color: #0b4f6c; color: #ffffff; font-size: 9px; text-transform: uppercase; letter-spacing: 0.5px; padding: 4px 2px; text-align: center; border-left: 1px solid #2a6a86; }
+                        .upo-cuad .upo-rejilla th small { display: block; font-size: 8px; font-weight: normal; letter-spacing: 0; color: #d3e6ee; }
+                        .upo-cuad .upo-rejilla td { padding: 4px 2px; font-size: 9px; text-align: center; border-left: 1px solid #e3ebf0; border-bottom: 1px solid #e3ebf0; }
+                        .upo-cuad .upo-rejilla .upo-emp { width: 22%; text-align: left; padding-left: 8px; border-left: none; }
+                        .upo-cuad .upo-rejilla td.upo-emp i { display: block; font-size: 8.5px; color: #8a99a3; }
+                        .upo-cuad .upo-rejilla .upo-tot { width: 8%; }
+                        .upo-cuad .upo-rejilla td.upo-tot { font-weight: bold; color: #0b4f6c; background-color: #f3f7f9; }
+                        .upo-cuad .upo-rejilla th.upo-col-hoy { background-color: #f2a900; color: #26323a; }
+                        .upo-cuad .upo-rejilla th.upo-col-hoy small { color: #26323a; }
+                        .upo-cuad .upo-rejilla td.upo-col-hoy { background-color: #fff7e0; }
+                        .upo-cuad .upo-rejilla th.upo-col-fuera { background-color: #8a99a3; }
+                        .upo-cuad .upo-rejilla td.upo-col-fuera { background-color: #eef1f3; }
+                        .upo-cuad .upo-franja { display: block; margin: 1px 0; padding: 1px 2px; border-radius: 3px; background-color: #e3edf2; color: #0b4f6c; font-weight: bold; }
+                        .upo-cuad .upo-libre { color: #c3ccd2; }
+                        .upo-cuad .upo-rejilla tr.upo-huecos td { background-color: #fcf1f0; color: #8f2a25; }
+                        .upo-cuad .upo-rejilla tr.upo-huecos .upo-franja { background-color: #f6d9d6; color: #8f2a25; }
+                        .upo-cuad .upo-rejilla tr.upo-pie td { background-color: #e3edf2; color: #52646f; font-weight: bold; }
+
+                        /* ---- Horas por empleado */
                         .upo-cuad .upo-acum th { background-color: #0b4f6c; color: #ffffff; font-size: 9px; text-transform: uppercase; letter-spacing: 0.8px; padding: 5px 7px; text-align: left; }
                         .upo-cuad .upo-acum td { padding: 5px 7px; border-bottom: 1px solid #e3ebf0; }
                         .upo-cuad .upo-acum th.upo-der { text-align: right; }
@@ -114,81 +113,69 @@
                     <!-- ============ INDICADORES ============ -->
                     <table class="upo-kpis">
                         <tr>
+                            <td><div class="upo-kpi-num" t-esc="resumen['empleados']"/><div class="upo-kpi-lab">Empleados</div></td>
                             <td><div class="upo-kpi-num" t-esc="resumen['turnos']"/><div class="upo-kpi-lab">Turnos</div></td>
-                            <td><div class="upo-kpi-num"><t t-esc="resumen['horas_texto']"/> h</div><div class="upo-kpi-lab">Horas programadas</div></td>
-                            <td><div class="upo-kpi-num" t-esc="resumen['empleados_distintos']"/><div class="upo-kpi-lab">Empleados distintos</div></td>
-                            <td><div class="upo-kpi-num" t-esc="resumen['media_texto']"/><div class="upo-kpi-lab">Empleados por turno (media)</div></td>
+                            <td><div class="upo-kpi-num"><t t-esc="resumen['horas_texto']"/> h</div><div class="upo-kpi-lab">Horas asignadas</div></td>
+                            <td><div class="upo-kpi-num"><t t-esc="resumen['media_texto']"/> h</div><div class="upo-kpi-lab">Horas por empleado (media)</div></td>
                         </tr>
                     </table>
 
                     <div t-if="resumen['sin_cubrir']" class="upo-aviso">
-                        <b>Atención:</b> hay <t t-esc="resumen['sin_cubrir']"/> turno(s) sin ningún empleado asignado en este periodo.
+                        <b>Atención:</b> hay <t t-esc="resumen['sin_cubrir']"/> turno(s) sin ningún empleado asignado en este periodo;
+                        aparecen en rojo en la fila «Sin cubrir» de su semana.
                     </div>
 
-                    <!-- ============ TURNOS POR DÍA ============ -->
-                    <div class="upo-h2">Turnos por día <small>ordenados por fecha y hora de inicio</small></div>
+                    <!-- ============ CUADRANTE: UNA TABLA POR SEMANA ============ -->
+                    <div class="upo-h2">Cuadrante semanal <small>empleados en filas y días en columnas · las semanas sin turnos no se imprimen</small></div>
 
-                    <div t-if="not dias" class="upo-vacio">No hay turnos programados en este periodo.</div>
+                    <div t-if="not semanas" class="upo-vacio">No hay turnos programados en este periodo.</div>
 
-                    <t t-foreach="dias" t-as="dia">
-                        <div t-attf-class="upo-dia {{ 'upo-dia-hoy' if dia['es_hoy'] else '' }}">
-                            <table class="upo-dia-cab">
+                    <t t-foreach="semanas" t-as="semana">
+                        <div class="upo-semana">
+                            <table class="upo-semana-cab">
                                 <tr>
-                                    <td>
-                                        <b t-esc="dia['titulo']"/>
-                                        <span t-if="dia['es_hoy']" class="upo-hoy">HOY</span>
-                                    </td>
-                                    <td class="upo-der"><t t-esc="dia['num_turnos']"/> turno(s) · <t t-esc="dia['horas_texto']"/> h</td>
+                                    <td><b t-esc="semana['titulo']"/></td>
+                                    <td class="upo-der"><t t-esc="semana['num_turnos']"/> turno(s) · <t t-esc="semana['horas_texto']"/> h asignadas</td>
                                 </tr>
                             </table>
-                            <div t-if="not dia['turnos']" class="upo-vacio">Sin turnos programados.</div>
-                            <table t-else="" class="upo-tabla">
+                            <table class="upo-rejilla">
                                 <thead>
                                     <tr>
-                                        <th style="width: 15%;">Horario</th>
-                                        <th class="upo-cen" style="width: 9%;">Duración</th>
-                                        <th style="width: 12%;">Estado</th>
-                                        <th>Empleados (nombre y puesto)</th>
-                                        <th class="upo-cen" style="width: 8%;">Nº</th>
+                                        <th class="upo-emp">Empleado</th>
+                                        <th t-foreach="semana['dias']" t-as="dia" t-att-class="dia['clase']">
+                                            <t t-esc="dia['nombre']"/><small t-esc="dia['fecha_texto']"/>
+                                        </th>
+                                        <th class="upo-tot">Horas</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <t t-foreach="dia['turnos']" t-as="fila">
-                                        <tr>
-                                            <td class="upo-horario" t-esc="fila['horario']"/>
-                                            <td class="upo-cen"><t t-esc="fila['duracion_texto']"/> h</td>
-                                            <td><span t-attf-class="upo-badge upo-badge-{{ fila['color'] }}" t-esc="fila['estado']"/></td>
-                                            <td>
-                                                <t t-foreach="fila['empleados']" t-as="persona">
-                                                    <span class="upo-chip"><b t-esc="persona['nombre']"/> <i t-esc="persona['puesto']"/></span>
-                                                </t>
-                                                <i t-if="not fila['empleados']" style="color: #c8423c;">Sin empleados asignados</i>
-                                            </td>
-                                            <td class="upo-cen"><b t-esc="fila['num_empleados']"/></td>
-                                        </tr>
-                                    </t>
+                                    <tr t-foreach="semana['filas']" t-as="fila">
+                                        <td class="upo-emp"><b t-esc="fila['nombre']"/><i t-esc="fila['puesto']"/></td>
+                                        <td t-foreach="fila['celdas']" t-as="celda" t-att-class="celda['clase']">
+                                            <span t-foreach="celda['horarios']" t-as="horario" class="upo-franja" t-esc="horario"/>
+                                            <span t-if="celda['en_periodo'] and not celda['horarios']" class="upo-libre">·</span>
+                                        </td>
+                                        <td class="upo-tot"><t t-esc="fila['horas_texto']"/> h</td>
+                                    </tr>
+                                    <!-- Turnos sin empleados de la semana (solo si hay alguno) -->
+                                    <tr t-if="semana['huecos']" class="upo-huecos">
+                                        <td class="upo-emp"><b>Sin cubrir</b><i>turnos sin empleados</i></td>
+                                        <td t-foreach="semana['huecos']" t-as="hueco" t-att-class="hueco['clase']">
+                                            <span t-foreach="hueco['horarios']" t-as="horario" class="upo-franja" t-esc="horario"/>
+                                        </td>
+                                        <td class="upo-tot"/>
+                                    </tr>
+                                    <tr class="upo-pie">
+                                        <td class="upo-emp">Personas por día</td>
+                                        <td t-foreach="semana['pie']" t-as="pie" t-att-class="pie['clase']" t-esc="pie['personas']"/>
+                                        <td class="upo-tot"><t t-esc="semana['horas_texto']"/> h</td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
                     </t>
 
-                    <!-- ============ RESUMEN ============ -->
-                    <div class="upo-h2">Resumen: número de empleados por turno</div>
-                    <table class="upo-resumen">
-                        <tr>
-                            <th>Turnos en el periodo</th><td t-esc="resumen['turnos']"/>
-                            <th>Asignaciones (empleado-turno)</th><td t-esc="resumen['asignaciones']"/>
-                        </tr>
-                        <tr>
-                            <th>Media por turno</th><td t-esc="resumen['media_texto']"/>
-                            <th>Mínimo / máximo por turno</th><td><t t-esc="resumen['minimo']"/> / <t t-esc="resumen['maximo']"/></td>
-                        </tr>
-                        <tr>
-                            <th>Turnos sin empleados</th><td t-esc="resumen['sin_cubrir']"/>
-                            <th>Horas programadas</th><td><t t-esc="resumen['horas_texto']"/> h</td>
-                        </tr>
-                    </table>
-
+                    <!-- ============ HORAS POR EMPLEADO ============ -->
                     <div class="upo-sec">
                         <div class="upo-h2">Horas por empleado <small>acumulado del periodo, de más a menos horas</small></div>
                         <div t-if="not empleados" class="upo-vacio">Ningún empleado tiene turnos en este periodo.</div>
@@ -215,7 +202,7 @@
                     </div>
 
                     <div class="upo-nota">
-                        Documento generado automáticamente por UPOFERIA · Personal (RRHH y Turnos) · Informe IF-19.
+                        Documento generado automáticamente por UPOFERIA · Personal (RRHH y Turnos) · Informe IF-19 (cuadrante).
                     </div>
                 </div>
             </t>
