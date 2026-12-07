@@ -48,19 +48,14 @@
         </field>
     </record>
 
-    <!-- Vista de búsqueda -->
-    <record id="upoferia_gamificacion_recompensa_search_view" model="ir.ui.view">
-        <field name="name">upoferia.gamificacion.recompensa.search</field>
+    <!-- Vista Gráfico -->
+    <record id="upoferia_gamificacion_recompensa_graph_view" model="ir.ui.view">
+        <field name="name">upoferia.gamificacion.recompensa.graph</field>
         <field name="model">upoferia.recompensa</field>
         <field name="arch" type="xml">
-            <search string="Buscar recompensas">
-                <field name="nombre"/>
-                <field name="nivel_requerido"/>
-                <group expand="0" string="Agrupar por">
-                    <filter name="agrupar_por_nivel" string="Nivel requerido"
-                            context="{'group_by': 'nivel_requerido'}"/>
-                </group>
-            </search>
+            <graph string="Recompensas por nivel" type="bar">
+                <field name="nivel_requerido" type="row"/>
+            </graph>
         </field>
     </record>
 
