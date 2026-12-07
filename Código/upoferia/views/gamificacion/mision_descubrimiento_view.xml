@@ -19,15 +19,18 @@
         <field name="model">upoferia.mision_descubrimiento</field>
         <field name="arch" type="xml">
             <form string="Misiones de Descubrimiento">
+                <header>
+                    <button name="action_completar"
+                            string="Completar misión"
+                            type="object"
+                            class="oe_highlight"
+                            invisible="completada"/>
+                </header>
                 <sheet>
-                    <header>
-                        <button name="action_completar"
-                                string="Completar misión"
-                                type="object"
-                                class="oe_highlight"
-                                invisible="completada"/>
-                    </header>
                     <group>
+                        <field name="mision_id"/>
+                        <field name="tipo_busqueda"/>
+                        <field name="arsenal"/>
                         <field name="completada" readonly="1"/>
                     </group>
                 </sheet>
