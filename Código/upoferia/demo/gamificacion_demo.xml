@@ -24,6 +24,7 @@
     <!-- Misión de prueba -->
     <record id="demo_gamificacion_mision_ana" model="upoferia.mision">
         <field name="titulo">Visitar la caseta</field>
+        <field name="descripcion">Localiza la caseta junto a la entrada principal.</field>
         <field name="exp_adquirida">100</field>
         <field name="registro_xp_id" ref="demo_gamificacion_registro_ana"/>
     </record>
