@@ -19,7 +19,6 @@
         <field name="model">upoferia.mision_social</field>
         <field name="arch" type="xml">
             <form string="Misiones Sociales">
-                <sheet>
                 <header>
                     <button name="action_completar"
                             string="Completar misión"
@@ -27,7 +26,11 @@
                             class="oe_highlight"
                             invisible="completada"/>
                 </header>
+                <sheet>
                     <group>
+                        <field name="mision_id"/>
+                        <field name="tipo_reto"/>
+                        <field name="contador_personas"/>
                         <field name="completada" readonly="1"/>
                     </group>
                 </sheet>
