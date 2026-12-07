@@ -70,7 +70,7 @@
                             </thead>
                             <tbody>
                                 <tr t-foreach="o.registro_xp_ids" t-as="registro">
-                                    <td><span t-field="registro.socio_id"/></td>
+                                    <td><span t-field="registro.socio_id.sNombre"/></td>
                                     <td><span t-field="registro.xp_ganada"/></td>
                                     <td><span t-field="registro.nivel"/></td>
                                 </tr>

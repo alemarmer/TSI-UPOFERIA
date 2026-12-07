@@ -45,7 +45,7 @@
                         <h2>Informe de gamificación</h2>
                         <p>
                             <strong>Socio:</strong>
-                            <span t-field="o.socio_id"/>
+                            <span t-field="o.socio_id.sNombre"/>
                         </p>
                         <p>
                             <strong>Temporada:</strong>
@@ -75,10 +75,10 @@
                             </thead>
                             <tbody>
                                 <tr t-foreach="o.mision_ids" t-as="mision">
-                                    <td><span t-field="mision.titulo"/></td>
-                                    <td><span t-field="mision.exp_adquirida"/></td>
+                                    <td><span t-field="mision.sTitulo"/></td>
+                                    <td><span t-field="mision.iExpAdquirida"/></td>
                                     <td>
-                                        <span t-if="mision.completada">Completada</span>
+                                        <span t-if="mision.bCompletada">Completada</span>
                                         <span t-else="">Pendiente</span>
                                     </td>
                                 </tr>

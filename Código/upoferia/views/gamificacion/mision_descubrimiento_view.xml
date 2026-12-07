@@ -7,8 +7,8 @@
         <field name="arch" type="xml">
             <list string="Misiones de Descubrimiento">
                 <field name="mision_id"/>
-                <field name="tipo_busqueda"/>
-                <field name="arsenal"/>
+                <field name="sTipoBusqueda"/>
+                <field name="sArsenal"/>
             </list>
         </field>
     </record>
@@ -24,14 +24,14 @@
                             string="Completar misión"
                             type="object"
                             class="oe_highlight"
-                            invisible="completada"/>
+                            invisible="bCompletada"/>
                 </header>
                 <sheet>
                     <group>
                         <field name="mision_id"/>
-                        <field name="tipo_busqueda"/>
-                        <field name="arsenal"/>
-                        <field name="completada" readonly="1"/>
+                        <field name="sTipoBusqueda"/>
+                        <field name="sArsenal"/>
+                        <field name="bCompletada" readonly="1"/>
                     </group>
                 </sheet>
             </form>     
@@ -44,10 +44,10 @@
         <field name="model">upoferia.mision_descubrimiento</field>
         <field name="arch" type="xml">
             <search string="Buscar misiones de descubrimiento">
-                <field name="titulo"/>
-                <field name="tipo_busqueda"/>
+                <field name="sTitulo"/>
+                <field name="sTipoBusqueda"/>
                 <filter name="pendientes" string="Pendientes"
-                        domain="[('completada', '=', False)]"/>
+                        domain="[('bCompletada', '=', False)]"/>
             </search>
         </field>
     </record>
@@ -58,7 +58,7 @@
         <field name="model">upoferia.mision_descubrimiento</field>
         <field name="arch" type="xml">
             <graph string="Misiones por tipo de búsqueda" type="bar">
-                <field name="tipo_busqueda" type="row"/>
+                <field name="sTipoBusqueda" type="row"/>
             </graph>
         </field>
     </record>

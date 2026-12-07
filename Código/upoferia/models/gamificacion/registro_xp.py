@@ -17,9 +17,9 @@ class RegistroXp(models.Model):
     # Relaciones
     temporada_pase_id = fields.Many2one('upoferia.temporada_pase', string="Temporada", required=True,
                                         ondelete='cascade')
-    socio_id = fields.Char(string="Socio")
-    premio_id = fields.Char(string="Premio obtenido")
-    clan_id = fields.Many2one('upoferia.clan', string="Clan", store=True)
+    socio_id = fields.Many2one('upoferia.socios.socio', string="Socio", required=True, ondelete='cascade')
+    premio_id = fields.Many2one('upoferia.gamificacion.recompensa', string="Premio obtenido")   
+    clan_id = fields.Many2one(related='socio_id.clan_id', string="Clan", store=True)
     mision_ids = fields.One2many('upoferia.mision', 'registro_xp_id', string="Misiones")
     racha_ids = fields.One2many('upoferia.racha', 'registro_xp_id', string="Rachas")
     recompensa_ids = fields.Many2many('upoferia.recompensa', 'upoferia_registro_xp_recompensa_rel',
@@ -51,11 +51,11 @@ class RegistroXp(models.Model):
         for record in self:
             record.nivel = record.experiencia_acumulada // self.XP_POR_NIVEL + 1
 
-    @api.depends('socio_id', 'temporada_pase_id.nombre')
+    @api.depends('socio_id.sNombre', 'temporada_pase_id.nombre')
     def _compute_display_name(self):
         for record in self:
             record.display_name = '%s · %s' % (
-                record.socio_id or '',
+                record.socio_id.sNombre or '',
                 record.temporada_pase_id.nombre or ''
             )
 
@@ -65,8 +65,9 @@ class RegistroXp(models.Model):
             raise models.UserError('No se puede sumar una cantidad negativa de experiencia.')
         for record in self:
             nivel_anterior = record.nivel
-            record.write({'xp_ganada': record.xp_ganada + cantidad,
-                          'experiencia_acumulada': record.experiencia_acumulada + cantidad})
-            nuevas = self.env['upoferia.recompensa'].search([('nivel_requerido', '>', nivel_anterior),
-                                                             ('nivel_requerido', '<=', record.nivel)])
+            multiplicador = record.socio_id.tipo_socio_id.fMultiplicadorXP
+            xp_obtenida = round(cantidad * multiplicador)
+            record.write({'xp_ganada': record.xp_ganada + xp_obtenida, 
+                          'experiencia_acumulada': record.experiencia_acumulada + xp_obtenida,})
+            nuevas = self.env['upoferia.recompensa'].search([('nivel_requerido', '>', nivel_anterior), ('nivel_requerido', '<=', record.nivel)])
             record.recompensa_ids = [fields.Command.link(r.id) for r in nuevas]

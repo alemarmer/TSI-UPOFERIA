@@ -6,11 +6,11 @@
         <field name="model">upoferia.mision</field>
         <field name="arch" type="xml">
             <list string="Misiones">
-                <field name="titulo"/>
-                <field name="descripcion" widget="upoferia_detalle_mision"/>
-                <field name="fecha_max"/>
-                <field name="exp_adquirida"/>
-                <field name="completada" string="Estado" widget="upoferia_estado_mision"/>
+                <field name="sTitulo"/>
+                <field name="sDescripcion" widget="upoferia_detalle_mision"/>
+                <field name="dFechaMax"/>
+                <field name="iExpAdquirida"/>
+                <field name="bCompletada" string="Estado" widget="upoferia_estado_mision"/>
             </list>
         </field>
     </record>
@@ -26,17 +26,17 @@
                             string="Completar misión"
                             type="object"
                             class="oe_highlight"
-                            invisible="completada"/>
+                            invisible="bCompletada"/>
                 </header>
 
                 <sheet>
                     <group>
-                        <field name="titulo"/>
-                        <field name="descripcion"/>
+                        <field name="sTitulo"/>
+                        <field name="sDescripcion"/>
                         <field name="registro_xp_id"/>
-                        <field name="fecha_max"/>
-                        <field name="exp_adquirida"/>
-                        <field name="completada" readonly="1"/>
+                        <field name="dFechaMax"/>
+                        <field name="iExpAdquirida"/>
+                        <field name="bCompletada" readonly="1"/>
                     </group>
                 </sheet>
             </form>    
@@ -48,9 +48,9 @@
         <field name="name">upoferia.gamificacion.mision.calendar</field>
         <field name="model">upoferia.mision</field>
         <field name="arch" type="xml">
-            <calendar string="Vencimiento de misiones" date_start="fecha_max">
-                <field name="titulo"/>
-                <field name="exp_adquirida"/>
+            <calendar string="Vencimiento de misiones" date_start="dFechaMax">
+                <field name="sTitulo"/>
+                <field name="iExpAdquirida"/>
             </calendar>
         </field>
     </record>
@@ -61,10 +61,10 @@
         <field name="model">upoferia.mision</field>
         <field name="arch" type="xml">
             <search string="Buscar misiones">
-                <field name="titulo"/>
+                <field name="sTitulo"/>
                 <filter name="pendientes"
                         string="Pendientes"
-                        domain="[('completada', '=', False)]"/>
+                        domain="[('bCompletada', '=', False)]"/>
             </search>
         </field>
     </record>

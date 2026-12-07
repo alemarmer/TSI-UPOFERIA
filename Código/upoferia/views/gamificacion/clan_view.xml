@@ -6,9 +6,9 @@
         <field name="model">upoferia.clan</field>
         <field name="arch" type="xml">
             <list string="Clanes">
-                <field name="nombre"/>
-                <field name="fecha_creacion"/>
-                <field name="experiencia_total"/>
+                <field name="sNombre"/>
+                <field name="dFechaCreacion"/>
+                <field name="iExperienciaTotal"/>
             </list>
         </field>
     </record>
@@ -21,11 +21,11 @@
             <form string="Clanes">
                 <sheet>
                     <group>
-                        <field name="nombre"/>
-                        <field name="fecha_creacion"/>
+                        <field name="sNombre"/>
+                        <field name="dFechaCreacion"/>
                         <field name="lider_id"/>
                         <field name="socio_ids"/>
-                        <field name="experiencia_total" readonly="1"/>
+                        <field name="iExperienciaTotal" readonly="1"/>
                     </group>
                 </sheet>
             </form>     
@@ -38,8 +38,8 @@
         <field name="model">upoferia.clan</field>
         <field name="arch" type="xml">
             <graph string="Experiencia por clan" type="bar">
-                <field name="nombre" type="row"/>
-                <field name="experiencia_total" type="measure"/>
+                <field name="sNombre" type="row"/>
+                <field name="iExperienciaTotal" type="measure"/>
             </graph>
         </field>
     </record>
@@ -50,9 +50,9 @@
         <field name="model">upoferia.clan</field>
         <field name="arch" type="xml">
             <search string="Buscar clanes">
-                <field name="nombre"/>
+                <field name="sNombre"/>
                 <filter name="con_experiencia" string="Con experiencia"
-                        domain="[('experiencia_total', '>', 0)]"/>
+                        domain="[('iExperienciaTotal', '>', 0)]"/>
             </search>
         </field>
     </record>

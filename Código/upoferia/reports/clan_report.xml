@@ -50,8 +50,7 @@
                                 <tr>
                                     <th>Líder</th>
                                     <td>
-                                        <span t-if="o.lider_id"
-                                              t-field="o.lider_id"/>
+                                        <span t-if="o.lider_id" t-field="o.lider_id.sNombre"/>
                                         <span t-else="">Sin asignar</span>
                                     </td>
                                 </tr>
@@ -64,7 +63,9 @@
 
                         <h3>Miembros del clan</h3>
                         <p t-if="o.socio_ids">
-                            <span t-field="o.socio_ids"/>
+                            <t t-foreach="o.socio_ids" t-as="socio">
+                                <span t-field="socio.sNombre"/><t t-if="not socio_last">, </t>
+                            </t>
                         </p>
                         <p t-else="">Todavía no hay miembros registrados en este clan.</p>
                     </div>
