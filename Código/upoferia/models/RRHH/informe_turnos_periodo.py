@@ -65,8 +65,8 @@ class ReportTurnosPeriodo(models.AbstractModel):
                 'estado': _etiqueta(turno, 'estado'),
                 'color': COLOR_ESTADO.get(turno.estado, 'muted'),
                 'num_empleados': turno.num_empleados,
-                'empleados': [{'nombre': e.nombre or '?', 'puesto': _puesto(e)}
-                              for e in turno.empleado_ids.sorted(lambda e: e.nombre or '')],
+                'empleados': [{'nombre': e.sNombre or '?', 'puesto': _puesto(e)}
+                              for e in turno.empleado_ids.sorted(lambda e: e.sNombre or '')],
             })
         return {
             'titulo': '%s %s' % (DIAS_SEMANA[fecha.weekday()], fecha.strftime('%d/%m/%Y')),

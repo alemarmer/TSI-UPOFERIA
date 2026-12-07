@@ -1,6 +1,6 @@
-id,nombre,dni,telefono,email,rol,puesto,tipo_personal
-empleado_1,Ana Martín Ruiz,45871236J,612345678,ana.martin@example.com,encargado,Encargada de caseta,fijo
-empleado_2,Luis Fernández Gil,30215478X,623456789,luis.fernandez@example.com,camarero,Camarero de barra,temporal
-empleado_3,Carmen Ortega Vela,52369814X,634567890,carmen.ortega@example.com,cocina,Cocinera,fijo
-empleado_4,Javier Romero Sanz,71402583A,645678901,javier.romero@example.com,montaje,Montador,temporal
-empleado_5,Lucía Navarro Prieto,28640917Y,656789012,lucia.navarro@example.com,seguridad,Vigilante de acceso,voluntario
+id,persona_id/id,rol,puesto,tipo_personal
+empleado_1,persona_9,encargado,Encargada de caseta,fijo
+empleado_2,persona_10,camarero,Camarero de barra,temporal
+empleado_3,persona_11,cocina,Cocinera,fijo
+empleado_4,persona_12,montaje,Montador,temporal
+empleado_5,persona_13,seguridad,Vigilante de acceso,voluntario

@@ -106,7 +106,7 @@ class Turno(models.Model):
                                  ('empleado_ids', 'in', record.empleado_ids.ids)])
             for otro in otros:
                 if inicio < (otro.hora_fin or otro.hora_inicio + 1.0) and otro.hora_inicio < fin:
-                    comunes = (record.empleado_ids & otro.empleado_ids).mapped('nombre')
+                    comunes = (record.empleado_ids & otro.empleado_ids).mapped('sNombre')
                     raise models.ValidationError('%s ya está asignado al turno %s, que se solapa con este.'
                                           % (', '.join(comunes), otro.display_name))
 
@@ -121,7 +121,7 @@ class Turno(models.Model):
                                                              ('fecha_desde', '=', record.fecha)])
             if ausentes:
                 raise models.ValidationError('Tienen una ausencia aprobada el %s: %s.'
-                                      % (record.fecha, ', '.join(ausentes.mapped('empleado_id.nombre'))))
+                                      % (record.fecha, ', '.join(ausentes.mapped('empleado_id.sNombre'))))
 
     @api.constrains('empleado_ids', 'fecha', 'hora_inicio', 'hora_fin')
     def _check_horas_diarias(self):
@@ -130,14 +130,14 @@ class Turno(models.Model):
                 turnos = self.search([('fecha', '=', record.fecha), ('empleado_ids', 'in', empleado.id)])
                 if sum(turnos.mapped('duracion')) > MAX_HORAS_DIA:
                     raise models.ValidationError('%s superaría las %d horas de trabajo el %s.'
-                                          % (empleado.nombre, MAX_HORAS_DIA, record.fecha))
+                                          % (empleado.sNombre, MAX_HORAS_DIA, record.fecha))
 
     @api.constrains('empleado_ids')
     def _check_empleados_activos(self):
         for record in self:
             de_baja = record.empleado_ids.filtered(lambda e: not e.activo)
             if de_baja:
-                raise models.ValidationError('No se puede asignar a empleados de baja: %s.' % ', '.join(de_baja.mapped('nombre')))
+                raise models.ValidationError('No se puede asignar a empleados de baja: %s.' % ', '.join(de_baja.mapped('sNombre')))
 
     @api.onchange('hora_inicio')
     def onchange_hora_inicio(self):
@@ -156,7 +156,7 @@ class Turno(models.Model):
                 'warning': {
                     'title': 'Fuera de disponibilidad',
                     'message': 'No han declarado disponibilidad para ese día de la semana: %s.'
-                               % ', '.join(sin_disponibilidad.mapped('nombre'))
+                               % ', '.join(sin_disponibilidad.mapped('sNombre'))
                 }
             }
 

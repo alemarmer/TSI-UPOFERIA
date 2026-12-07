@@ -38,10 +38,10 @@ class Despido(models.Model):
         ('contrato_unique', 'UNIQUE(contrato_laboral_id)', 'Ese contrato ya tiene un despido registrado (RN-67).'),
     ]
 
-    @api.depends('empleado_id.nombre', 'fecha_despido')
+    @api.depends('empleado_id.sNombre', 'fecha_despido')
     def _compute_display_name(self):
         for record in self:
-            record.display_name = 'Despido de %s (%s)' % (record.empleado_id.nombre or '?', record.fecha_despido or 's/f')
+            record.display_name = 'Despido de %s (%s)' % (record.empleado_id.sNombre or '?', record.fecha_despido or 's/f')
 
     @api.depends('contrato_laboral_id.precio_hora', 'fecha_inicio_contrato_laboral', 'fecha_despido', 'tipo_despido')
     def _compute_indemnizacion(self):

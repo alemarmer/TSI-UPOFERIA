@@ -7,8 +7,8 @@
         <field name="model">upoferia.rrhh.empleado</field>
         <field name="arch" type="xml">
             <list decoration-muted="not activo">
-                <field name="nombre"/>
-                <field name="dni"/>
+                <field name="sNombre"/>
+                <field name="sDni"/>
                 <field name="rol"/>
                 <field name="puesto"/>
                 <field name="tipo_personal"/>
@@ -28,11 +28,14 @@
                 <sheet>
                     <widget name="web_ribbon" title="De baja" bg_color="text-bg-danger" invisible="activo"/>
                     <div class="oe_title">
-                        <h1><field name="nombre" placeholder="Nombre del empleado" required="1"/></h1>
+                        <h1><field name="sNombre" placeholder="Nombre del empleado" required="1"/></h1>
                     </div>
                     <group>
+                        <!-- Teléfono y correo son obligatorios en Persona: sin ellos no se podría dar de alta al empleado -->
                         <group string="Datos personales">
-                            <field name="dni" required="1"/>
+                            <field name="sDni" required="1"/>
+                            <field name="sTelefono"/>
+                            <field name="sEmail"/>
                             <field name="activo"/>
                         </group>
                         <group string="Puesto">
@@ -135,8 +138,8 @@
         <field name="model">upoferia.rrhh.empleado</field>
         <field name="arch" type="xml">
             <search>
-                <field name="nombre"/>
-                <field name="dni"/>
+                <field name="sNombre"/>
+                <field name="sDni"/>
                 <field name="puesto"/>
                 <filter string="Activos" name="activos" domain="[('activo', '=', True)]"/>
                 <filter string="De baja" name="de_baja" domain="[('activo', '=', False)]"/>

@@ -3,7 +3,7 @@
 <!-- Panel de personal: una acción de cliente (la pantalla la dibuja el componente OWL
      UpoPanelPersonal, registrado con la etiqueta «upoferia_panel_personal» en
      static/src/rrhh/js/panel_personal.js) y su entrada de menú.
-     Debe cargarse DESPUÉS de menus.xml, que es donde se define el menú padre «menu_personal». -->
+     Debe cargarse DESPUÉS de views/menu.xml, que es donde se define el menú padre «menu_personal». -->
 <odoo>
 
     <!-- ir.actions.client: en lugar de abrir una vista de un modelo, Odoo busca en el registro

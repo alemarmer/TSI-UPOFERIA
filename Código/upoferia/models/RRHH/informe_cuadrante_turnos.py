@@ -88,7 +88,7 @@ class ReportCuadranteTurnos(models.AbstractModel):
     def _get_report_values(self, docids, data=None):
         desde, hasta, hoy = _periodo(self, data)
         turnos = _turnos_del_periodo(self, desde, hasta)
-        empleados = turnos.mapped('empleado_ids').sorted(lambda e: (e.nombre or '').lower())
+        empleados = turnos.mapped('empleado_ids').sorted(lambda e: (e.sNombre or '').lower())
 
         # Turnos de cada celda de la rejilla: {(id del empleado, fecha): [turnos ya ordenados por hora]}
         por_celda = {}
@@ -162,7 +162,7 @@ class ReportCuadranteTurnos(models.AbstractModel):
                     'horarios': [_horario(t, '–') for t in suyos],
                 })
             filas.append({
-                'nombre': empleado.nombre or '?',
+                'nombre': empleado.sNombre or '?',
                 'puesto': _puesto(empleado),
                 'celdas': celdas,
                 'horas': horas,
@@ -192,7 +192,7 @@ class ReportCuadranteTurnos(models.AbstractModel):
         for empleado in empleados:
             suyos = turnos.filtered(lambda t: empleado in t.empleado_ids)
             filas.append({
-                'nombre': empleado.nombre or '?',
+                'nombre': empleado.sNombre or '?',
                 'puesto': _puesto(empleado),
                 'turnos': len(suyos),
                 'horas': sum(t.duracion for t in suyos),

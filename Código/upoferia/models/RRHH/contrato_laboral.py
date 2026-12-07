@@ -34,10 +34,10 @@ class ContratoLaboral(models.Model):
         ('precio_hora_check', 'CHECK(precio_hora IS NULL OR precio_hora >= 0)', 'El precio por hora no puede ser negativo.'),
     ]
 
-    @api.depends('empleado_id.nombre', 'fecha_inicio')
+    @api.depends('empleado_id.sNombre', 'fecha_inicio')
     def _compute_display_name(self):
         for record in self:
-            record.display_name = 'Contrato de %s (%s)' % (record.empleado_id.nombre or '?', record.fecha_inicio or '?')
+            record.display_name = 'Contrato de %s (%s)' % (record.empleado_id.sNombre or '?', record.fecha_inicio or '?')
 
     @api.depends('despido_ids')
     def _compute_tiene_despido(self):
@@ -83,7 +83,7 @@ class ContratoLaboral(models.Model):
     def _check_empleado_activo(self):
         for record in self:
             if not record.empleado_id.activo:
-                raise models.ValidationError('No se puede hacer un contrato a un empleado de baja (%s).' % record.empleado_id.nombre)
+                raise models.ValidationError('No se puede hacer un contrato a un empleado de baja (%s).' % record.empleado_id.sNombre)
 
     @api.onchange('tipo_contrato', 'fecha_inicio')
     def onchange_tipo_contrato(self):
@@ -132,7 +132,7 @@ class ContratoLaboral(models.Model):
     def unlink(self):
         for record in self:
             if record.despido_ids:
-                raise models.UserError('No se puede eliminar el contrato de %s: tiene un despido registrado.' % record.empleado_id.nombre)
+                raise models.UserError('No se puede eliminar el contrato de %s: tiene un despido registrado.' % record.empleado_id.sNombre)
         return super().unlink()
 
     def copy_data(self, default=None):

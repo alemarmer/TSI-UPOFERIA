@@ -129,7 +129,7 @@ class RrhhController(http.Controller):
             if activo not in (None, ''):
                 dominio.append(('activo', '=', _booleano(activo, 'activo')))
             if q:
-                dominio.append(('nombre', 'ilike', q))
+                dominio.append(('sNombre', 'ilike', q))
 
             Empleado = request.env['upoferia.rrhh.empleado']
             total = Empleado.search_count(dominio)
@@ -140,7 +140,7 @@ class RrhhController(http.Controller):
                 'offset': desplazamiento,
                 'empleados': [{
                     'id': e.id,
-                    'nombre': e.nombre,
+                    'nombre': e.sNombre,
                     'puesto': e.puesto or '',
                     'rol': e.rol or '',
                     'rol_texto': roles.get(e.rol, ''),
@@ -176,7 +176,7 @@ class RrhhController(http.Controller):
                     'estado': t.estado,
                     'estado_texto': estados.get(t.estado, ''),
                     'num_empleados': t.num_empleados,
-                    'empleados': [{'id': e.id, 'nombre': e.nombre, 'puesto': e.puesto or ''}
+                    'empleados': [{'id': e.id, 'nombre': e.sNombre, 'puesto': e.puesto or ''}
                                   for e in t.empleado_ids],
                 } for t in turnos],
             })
@@ -216,8 +216,8 @@ class RrhhController(http.Controller):
                         'horario': '%s – %s' % (_hora(t.hora_inicio), _hora(t.hora_fin)),
                         'estado_texto': estados.get(t.estado, ''),
                         'color': COLOR_ESTADO.get(t.estado, 'muted'),
-                        'empleados': [{'nombre': e.nombre or '?', 'puesto': e.puesto or ''}
-                                      for e in t.empleado_ids.sorted(lambda e: e.nombre or '')],
+                        'empleados': [{'nombre': e.sNombre or '?', 'puesto': e.puesto or ''}
+                                      for e in t.empleado_ids.sorted(lambda e: e.sNombre or '')],
                     } for t in por_fecha.get(fecha, [])],
                 })
 

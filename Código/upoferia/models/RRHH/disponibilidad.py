@@ -26,12 +26,12 @@ class Disponibilidad(models.Model):
          'La hora de inicio debe estar entre 00:00 y 23:59.'),
     ]
 
-    @api.depends('empleado_id.nombre', 'dia_semana', 'hora_inicio')
+    @api.depends('empleado_id.sNombre', 'dia_semana', 'hora_inicio')
     def _compute_display_name(self):
         dias = dict(DIAS_SEMANA)
         for record in self:
             record.display_name = '%s – %s desde las %02d:%02d' % (
-                record.empleado_id.nombre or '?', dias.get(record.dia_semana, '?'),
+                record.empleado_id.sNombre or '?', dias.get(record.dia_semana, '?'),
                 int(record.hora_inicio), round((record.hora_inicio % 1) * 60))
 
     # Validaciones
@@ -52,7 +52,7 @@ class Disponibilidad(models.Model):
     def _check_empleado_activo(self):
         for record in self:
             if not record.empleado_id.activo:
-                raise models.ValidationError('No se puede registrar disponibilidad a un empleado de baja (%s).' % record.empleado_id.nombre)
+                raise models.ValidationError('No se puede registrar disponibilidad a un empleado de baja (%s).' % record.empleado_id.sNombre)
 
     @api.onchange('hora_inicio')
     def onchange_hora_inicio(self):
@@ -89,7 +89,7 @@ class Disponibilidad(models.Model):
             # Se comprueba por empleado y con todo el conjunto a borrar, para que no se puedan borrar todas de golpe
             for empleado in self.mapped('empleado_id'):
                 if not (empleado.disponibilidad_ids - self):
-                    raise models.ValidationError('%s debe conservar al menos una franja de disponibilidad (RN-66).' % empleado.nombre)
+                    raise models.ValidationError('%s debe conservar al menos una franja de disponibilidad (RN-66).' % empleado.sNombre)
         return super().unlink()
 
     def copy_data(self, default=None):

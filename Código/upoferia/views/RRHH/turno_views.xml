@@ -48,8 +48,8 @@
                         <page string="Empleados asignados" name="empleados">
                             <field name="empleado_ids">
                                 <list>
-                                    <field name="nombre"/>
-                                    <field name="dni"/>
+                                    <field name="sNombre"/>
+                                    <field name="sDni"/>
                                     <field name="rol"/>
                                     <field name="puesto"/>
                                 </list>

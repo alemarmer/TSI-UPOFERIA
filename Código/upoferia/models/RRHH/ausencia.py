@@ -29,10 +29,10 @@ class Ausencia(models.Model):
          'La fecha de fin de la ausencia no puede ser anterior a la de inicio.'),
     ]
 
-    @api.depends('empleado_id.nombre', 'fecha_desde', 'fecha_hasta')
+    @api.depends('empleado_id.sNombre', 'fecha_desde', 'fecha_hasta')
     def _compute_display_name(self):
         for record in self:
-            record.display_name = '%s: %s → %s' % (record.empleado_id.nombre or '?', record.fecha_desde or '?',
+            record.display_name = '%s: %s → %s' % (record.empleado_id.sNombre or '?', record.fecha_desde or '?',
                                                   record.fecha_hasta or 'sin fin')
 
     @api.depends('fecha_desde', 'fecha_hasta')
@@ -61,7 +61,7 @@ class Ausencia(models.Model):
     def _check_empleado_activo(self):
         for record in self:
             if not record.empleado_id.activo:
-                raise models.ValidationError('No se pueden registrar ausencias a un empleado de baja (%s).' % record.empleado_id.nombre)
+                raise models.ValidationError('No se pueden registrar ausencias a un empleado de baja (%s).' % record.empleado_id.sNombre)
 
     @api.constrains('fecha_desde', 'fecha_hasta')
     def _check_duracion_maxima(self):
@@ -77,7 +77,7 @@ class Ausencia(models.Model):
                                                         ('fecha', '<=', record.fecha_hasta or record.fecha_desde)])
             if turnos:
                 raise models.ValidationError('No se puede aprobar: %s tiene turnos asignados en esas fechas (%s).'
-                                      % (record.empleado_id.nombre, ', '.join(turnos.mapped('display_name'))))
+                                      % (record.empleado_id.sNombre, ', '.join(turnos.mapped('display_name'))))
 
     @api.onchange('fecha_desde')
     def onchange_fecha_desde(self):

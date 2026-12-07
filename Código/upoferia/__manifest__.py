@@ -71,9 +71,9 @@ Long description of module's purpose
         'views/RRHH/formacion_empleado_views.xml',
         'views/RRHH/cuadrante_wizard_views.xml',   # antes que turno_views.xml (lo usa el botón de Turno)
         'views/RRHH/turno_views.xml',
-        'views/RRHH/panel_views.xml',      # después de menus.xml: usa menu_personal como padre
         'views/RRHH/cuadrante_web.xml',    # página del cuadrante semanal (la sirve el controlador)
         'views/menu.xml',
+        'views/RRHH/panel_views.xml',      # después de menu.xml: usa menu_personal como padre
         
         'demo/socios/upoferia.socios.tipo_socio.csv',
         'demo/socios/upoferia.socios.persona.csv',

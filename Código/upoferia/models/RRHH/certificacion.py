@@ -87,7 +87,7 @@ class Certificacion(models.Model):
         for empleado in self.mapped('empleado_id'):
             if empleado.tipo_personal == 'fijo' and empleado.rol == 'cocina' and not (empleado.certificacion_ids - self):
                 raise models.UserError('No se puede dejar a %s sin certificaciones: es obligatoria para el personal de cocina fijo.'
-                                % empleado.nombre)
+                                % empleado.sNombre)
         return super().unlink()
 
     def copy_data(self, default=None):

@@ -23,10 +23,10 @@ class FormacionEmpleado(models.Model):
         ('nota_maxima', 'CHECK(nota IS NULL OR nota <= 10)', 'La nota no puede ser superior a 10.'),
     ]
 
-    @api.depends('curso_formacion_id.nombre_curso', 'empleado_id.nombre')
+    @api.depends('curso_formacion_id.nombre_curso', 'empleado_id.sNombre')
     def _compute_display_name(self):
         for record in self:
-            record.display_name = '%s – %s' % (record.empleado_id.nombre or '?', record.curso_formacion_id.nombre_curso or '?')
+            record.display_name = '%s – %s' % (record.empleado_id.sNombre or '?', record.curso_formacion_id.nombre_curso or '?')
 
     @api.depends('nota')
     def _compute_aprobado(self):
@@ -38,7 +38,7 @@ class FormacionEmpleado(models.Model):
     def _check_empleado_activo(self):
         for record in self:
             if not record.empleado_id.activo:
-                raise models.ValidationError('No se puede inscribir en un curso a un empleado de baja (%s).' % record.empleado_id.nombre)
+                raise models.ValidationError('No se puede inscribir en un curso a un empleado de baja (%s).' % record.empleado_id.sNombre)
 
     @api.constrains('nota', 'curso_formacion_id')
     def _check_nota_con_duracion(self):

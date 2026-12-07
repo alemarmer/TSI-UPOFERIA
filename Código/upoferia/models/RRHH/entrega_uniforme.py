@@ -33,10 +33,10 @@ class EntregaUniforme(models.Model):
          'La fecha de devolución no puede ser anterior a la de entrega (RN-68).'),
     ]
 
-    @api.depends('empleado_id.nombre', 'prenda', 'fecha_entrega')
+    @api.depends('empleado_id.sNombre', 'prenda', 'fecha_entrega')
     def _compute_display_name(self):
         for record in self:
-            record.display_name = '%s – %s (%s)' % (record.empleado_id.nombre or '?', record.prenda or '?', record.fecha_entrega or '')
+            record.display_name = '%s – %s (%s)' % (record.empleado_id.sNombre or '?', record.prenda or '?', record.fecha_entrega or '')
 
     # Validaciones
     @api.constrains('prenda')

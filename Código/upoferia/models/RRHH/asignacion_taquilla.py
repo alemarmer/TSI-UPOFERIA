@@ -26,10 +26,10 @@ class AsignacionTaquilla(models.Model):
          'La fecha de fin no puede ser anterior a la de inicio (RN-48).'),
     ]
 
-    @api.depends('taquilla_id.numero', 'empleado_id.nombre', 'fecha_inicio')
+    @api.depends('taquilla_id.numero', 'empleado_id.sNombre', 'fecha_inicio')
     def _compute_display_name(self):
         for record in self:
-            record.display_name = 'Taquilla %s → %s (%s)' % (record.taquilla_id.numero or '?', record.empleado_id.nombre or '?',
+            record.display_name = 'Taquilla %s → %s (%s)' % (record.taquilla_id.numero or '?', record.empleado_id.sNombre or '?',
                                                            record.fecha_inicio or '')
 
     @api.depends('fecha_fin')
@@ -54,7 +54,7 @@ class AsignacionTaquilla(models.Model):
     def _check_empleado_vigente_unica(self):
         for record in self.filtered(lambda r: not r.fecha_fin):
             if self.search_count([('empleado_id', '=', record.empleado_id.id), ('fecha_fin', '=', False), ('id', '!=', record.id)]):
-                raise models.ValidationError('%s ya tiene una taquilla asignada y vigente (RN-48).' % record.empleado_id.nombre)
+                raise models.ValidationError('%s ya tiene una taquilla asignada y vigente (RN-48).' % record.empleado_id.sNombre)
 
     @api.constrains('taquilla_id', 'fecha_fin')
     def _check_taquilla_operativa(self):
@@ -66,7 +66,7 @@ class AsignacionTaquilla(models.Model):
     def _check_empleado_activo(self):
         for record in self:
             if not record.empleado_id.activo:
-                raise models.ValidationError('No se puede asignar una taquilla a un empleado de baja (%s).' % record.empleado_id.nombre)
+                raise models.ValidationError('No se puede asignar una taquilla a un empleado de baja (%s).' % record.empleado_id.sNombre)
 
     @api.constrains('fecha_inicio')
     def _check_fecha_inicio(self):
@@ -94,7 +94,7 @@ class AsignacionTaquilla(models.Model):
                 return {
                     'warning': {
                         'title': 'Empleado con taquilla',
-                        'message': '%s ya tiene la taquilla %s asignada.' % (self.empleado_id.nombre, vigente.taquilla_id.numero)
+                        'message': '%s ya tiene la taquilla %s asignada.' % (self.empleado_id.sNombre, vigente.taquilla_id.numero)
                     }
                 }
 

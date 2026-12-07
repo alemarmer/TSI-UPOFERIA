@@ -7,10 +7,10 @@ class Empleado(models.Model):
     _name = 'upoferia.rrhh.empleado'
     _description = 'Empleado'
     _inherits = {'upoferia.socios.persona': 'persona_id'}
-    _rec_name = 'nombre'
-    _order = 'nombre'
+    _rec_name = 'sNombre'
+    _order = 'sNombre'
 
-    # La clave (dni) y los datos personales se heredan de Persona (especialización)
+    # La clave (sDni) y los datos personales se heredan de Persona (especialización)
     persona_id = fields.Many2one('upoferia.socios.persona', string="Persona", required=True, ondelete='cascade')
     rol = fields.Selection([('encargado', 'Encargado de caseta'),
                             ('camarero', 'Camarero/a'),
@@ -47,10 +47,10 @@ class Empleado(models.Model):
         ('persona_unique', 'UNIQUE(persona_id)', 'Esa persona ya tiene el perfil de empleado.'),
     ]
 
-    @api.depends('nombre', 'dni')
+    @api.depends('sNombre', 'sDni')
     def _compute_display_name(self):
         for record in self:
-            record.display_name = '%s (%s)' % (record.nombre or '?', record.dni or '?')
+            record.display_name = '%s (%s)' % (record.sNombre or '?', record.sDni or '?')
 
     @api.depends('asignacion_taquilla_ids.fecha_fin')
     def _compute_taquilla_actual(self):
@@ -74,7 +74,7 @@ class Empleado(models.Model):
     def _check_disponibilidades(self):
         for record in self:
             if not record.disponibilidad_ids:
-                raise models.ValidationError('El empleado %s debe tener al menos una franja de disponibilidad (RN-66).' % record.nombre)
+                raise models.ValidationError('El empleado %s debe tener al menos una franja de disponibilidad (RN-66).' % record.sNombre)
 
     @api.constrains('tipo_personal', 'rol')
     def _check_rol_personal_fijo(self):
@@ -87,7 +87,7 @@ class Empleado(models.Model):
         hoy = fields.Date.context_today(self)
         for record in self:
             if not record.activo and record.turno_ids.filtered(lambda t: t.fecha >= hoy):
-                raise models.ValidationError('No se puede dar de baja a %s: tiene turnos futuros asignados.' % record.nombre)
+                raise models.ValidationError('No se puede dar de baja a %s: tiene turnos futuros asignados.' % record.sNombre)
 
     @api.constrains('activo', 'contrato_laboral_ids')
     def _check_baja_con_contrato_vigente(self):
@@ -96,7 +96,7 @@ class Empleado(models.Model):
             vigentes = record.contrato_laboral_ids.filtered(lambda c: not c.fecha_fin or c.fecha_fin > hoy)
             if not record.activo and vigentes:
                 raise models.ValidationError('No se puede dar de baja a %s: tiene un contrato vigente. Registra antes el despido.'
-                                      % record.nombre)
+                                      % record.sNombre)
 
     @api.onchange('rol')
     def onchange_rol(self):
@@ -145,7 +145,7 @@ class Empleado(models.Model):
         for record in self:
             if record.contrato_laboral_ids or record.ausencia_ids:
                 raise models.UserError('No se puede eliminar a %s: tiene contratos o ausencias registrados. '
-                                'Dalo de baja en su lugar.' % record.nombre)
+                                'Dalo de baja en su lugar.' % record.sNombre)
         return super().unlink()
 
     def copy(self, default=None):
@@ -155,7 +155,7 @@ class Empleado(models.Model):
         self.ensure_one()
         return {
             'type': 'ir.actions.act_window',
-            'name': 'Turnos de %s' % self.nombre,
+            'name': 'Turnos de %s' % self.sNombre,
             'res_model': 'upoferia.rrhh.turno',
             'view_mode': 'calendar,list,form',
             'domain': [('empleado_ids', 'in', self.ids)],
