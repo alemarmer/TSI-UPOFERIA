@@ -1,4 +1,4 @@
-id,fecha,hora_inicio,hora_fin,empleado_ids/id
+id,dFecha,fHoraInicio,fHoraFin,empleado_ids/id
 turno_1,2026-12-05,10.0,18.0,"empleado_1,empleado_2"
 turno_2,2026-12-06,18.0,23.0,"empleado_2,empleado_5"
 turno_3,2026-12-07,9.0,15.0,"empleado_1,empleado_3"

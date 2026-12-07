@@ -15,8 +15,8 @@
             <form string="Imprimir cuadrante o turnos">
                 <group>
                     <group string="Periodo">
-                        <field name="fecha_desde"/>
-                        <field name="fecha_hasta"/>
+                        <field name="dFechaDesde"/>
+                        <field name="dFechaHasta"/>
                     </group>
                     <group string="Informes">
                         <div colspan="2" class="text-muted">

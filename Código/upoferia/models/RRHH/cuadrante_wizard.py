@@ -20,9 +20,9 @@ class CuadranteWizard(models.TransientModel):
     _name = 'upoferia.rrhh.cuadrante_wizard'
     _description = 'Asistente de los informes Cuadrante de turnos y Turnos por día (IF-19)'
 
-    fecha_desde = fields.Date(string="Desde", required=True, default=lambda self: self._lunes_de_esta_semana(),
+    dFechaDesde = fields.Date(string="Desde", required=True, default=lambda self: self._lunes_de_esta_semana(),
                               help="Primer día del periodo a imprimir")
-    fecha_hasta = fields.Date(string="Hasta", required=True,
+    dFechaHasta = fields.Date(string="Hasta", required=True,
                               default=lambda self: self._lunes_de_esta_semana() + timedelta(days=6),
                               help="Último día del periodo a imprimir (incluido)")
 
@@ -33,16 +33,16 @@ class CuadranteWizard(models.TransientModel):
         return hoy - timedelta(days=hoy.weekday())
 
     # Validaciones
-    @api.constrains('fecha_desde', 'fecha_hasta')
+    @api.constrains('dFechaDesde', 'dFechaHasta')
     def _check_periodo(self):
         for asistente in self:
-            if not (asistente.fecha_desde and asistente.fecha_hasta):
+            if not (asistente.dFechaDesde and asistente.dFechaHasta):
                 continue          # los campos son obligatorios: Odoo ya avisa de lo que falta
-            if asistente.fecha_hasta < asistente.fecha_desde:
+            if asistente.dFechaHasta < asistente.dFechaDesde:
                 raise ValidationError('La fecha «Hasta» (%s) no puede ser anterior a la fecha «Desde» (%s).'
-                                      % (asistente.fecha_hasta.strftime('%d/%m/%Y'),
-                                         asistente.fecha_desde.strftime('%d/%m/%Y')))
-            if (asistente.fecha_hasta - asistente.fecha_desde).days > MAX_DIAS_PERIODO:
+                                      % (asistente.dFechaHasta.strftime('%d/%m/%Y'),
+                                         asistente.dFechaDesde.strftime('%d/%m/%Y')))
+            if (asistente.dFechaHasta - asistente.dFechaDesde).days > MAX_DIAS_PERIODO:
                 raise ValidationError('El periodo no puede superar los %d días. Imprime el cuadrante por tramos.'
                                       % MAX_DIAS_PERIODO)
 
@@ -59,7 +59,7 @@ class CuadranteWizard(models.TransientModel):
         """Lanza el informe pasándole el periodo elegido. Los datos viajan en «data» (fechas como texto)."""
         self.ensure_one()
         datos = {
-            'desde': fields.Date.to_string(self.fecha_desde),
-            'hasta': fields.Date.to_string(self.fecha_hasta),
+            'desde': fields.Date.to_string(self.dFechaDesde),
+            'hasta': fields.Date.to_string(self.dFechaHasta),
         }
         return self.env.ref(informe).report_action(self, data=datos)

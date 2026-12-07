@@ -82,10 +82,10 @@
                         <page string="Turnos" name="turnos">
                             <field name="turno_ids">
                                 <list>
-                                    <field name="fecha"/>
-                                    <field name="hora_inicio" widget="float_time"/>
-                                    <field name="hora_fin" widget="float_time"/>
-                                    <field name="duracion" widget="upoferia_duracion_barra"/>
+                                    <field name="dFecha"/>
+                                    <field name="fHoraInicio" widget="float_time"/>
+                                    <field name="fHoraFin" widget="float_time"/>
+                                    <field name="fDuracion" widget="upoferia_duracion_barra"/>
                                 </list>
                             </field>
                         </page>

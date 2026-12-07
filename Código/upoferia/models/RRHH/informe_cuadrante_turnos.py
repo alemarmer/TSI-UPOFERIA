@@ -31,7 +31,7 @@ def _hora(valor):
 
 def _horario(turno, separador=' – '):
     """Franja de un turno:  '09:00 – 14:00'  (en la rejilla, sin espacios: '09:00–14:00')."""
-    return '%s%s%s' % (_hora(turno.hora_inicio), separador, _hora(turno.hora_fin))
+    return '%s%s%s' % (_hora(turno.fHoraInicio), separador, _hora(turno.fHoraFin))
 
 
 def _horas_texto(valor):
@@ -66,7 +66,7 @@ def _periodo(modelo, data):
 def _turnos_del_periodo(modelo, desde, hasta):
     """Una sola consulta, ya ordenada: primero por fecha y después por hora de inicio (el id desempata)."""
     return modelo.env['upoferia.rrhh.turno'].search(
-        [('fecha', '>=', desde), ('fecha', '<=', hasta)], order='fecha, hora_inicio, id')
+        [('dFecha', '>=', desde), ('dFecha', '<=', hasta)], order='dFecha, fHoraInicio, id')
 
 
 def _cabecera(desde, hasta, hoy):
@@ -95,9 +95,9 @@ class ReportCuadranteTurnos(models.AbstractModel):
         sin_cubrir = {}
         for turno in turnos:
             for empleado in turno.empleado_ids:
-                por_celda.setdefault((empleado.id, turno.fecha), []).append(turno)
+                por_celda.setdefault((empleado.id, turno.dFecha), []).append(turno)
             if not turno.empleado_ids:
-                sin_cubrir.setdefault(turno.fecha, []).append(turno)
+                sin_cubrir.setdefault(turno.dFecha, []).append(turno)
 
         # Semanas de lunes a domingo que tocan el periodo; las que no tienen ningún turno no se imprimen
         semanas = []
@@ -153,7 +153,7 @@ class ReportCuadranteTurnos(models.AbstractModel):
             horas = 0.0
             for i, dia in enumerate(dias):
                 suyos = por_celda.get((empleado.id, dia['fecha']), [])
-                horas += sum(t.duracion for t in suyos)
+                horas += sum(t.fDuracion for t in suyos)
                 turnos_semana.update(t.id for t in suyos)
                 personas[i] += 1 if suyos else 0
                 celdas.append({
@@ -195,7 +195,7 @@ class ReportCuadranteTurnos(models.AbstractModel):
                 'nombre': empleado.sNombre or '?',
                 'puesto': _puesto(empleado),
                 'turnos': len(suyos),
-                'horas': sum(t.duracion for t in suyos),
+                'horas': sum(t.fDuracion for t in suyos),
             })
         filas.sort(key=lambda f: (-f['horas'], f['nombre']))
         for fila in filas:

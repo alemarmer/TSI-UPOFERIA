@@ -73,8 +73,8 @@ class Ausencia(models.Model):
     def _check_turnos_asignados(self):
         for record in self.filtered(lambda r: r.sEstado == 'aprobada'):
             turnos = self.env['upoferia.rrhh.turno'].search([('empleado_ids', 'in', record.empleado_id.ids),
-                                                        ('fecha', '>=', record.dFechaDesde),
-                                                        ('fecha', '<=', record.dFechaHasta or record.dFechaDesde)])
+                                                        ('dFecha', '>=', record.dFechaDesde),
+                                                        ('dFecha', '<=', record.dFechaHasta or record.dFechaDesde)])
             if turnos:
                 raise models.ValidationError('No se puede aprobar: %s tiene turnos asignados en esas fechas (%s).'
                                       % (record.empleado_id.sNombre, ', '.join(turnos.mapped('display_name'))))

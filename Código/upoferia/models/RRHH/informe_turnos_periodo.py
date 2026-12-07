@@ -32,7 +32,7 @@ class ReportTurnosPeriodo(models.AbstractModel):
 
         por_fecha = {}
         for turno in turnos:
-            por_fecha.setdefault(turno.fecha, []).append(turno)
+            por_fecha.setdefault(turno.dFecha, []).append(turno)
 
         # Si no hay ningún turno, no se dibuja ningún día: la plantilla muestra un único aviso «sin turnos»
         listar_todos = (hasta - desde).days < MAX_DIAS_TODOS
@@ -61,10 +61,10 @@ class ReportTurnosPeriodo(models.AbstractModel):
         for turno in turnos:
             filas.append({
                 'horario': _horario(turno),
-                'duracion_texto': _horas_texto(turno.duracion),
-                'estado': _etiqueta(turno, 'estado'),
-                'color': COLOR_ESTADO.get(turno.estado, 'muted'),
-                'num_empleados': turno.num_empleados,
+                'duracion_texto': _horas_texto(turno.fDuracion),
+                'estado': _etiqueta(turno, 'sEstado'),
+                'color': COLOR_ESTADO.get(turno.sEstado, 'muted'),
+                'num_empleados': turno.iNumEmpleados,
                 'empleados': [{'nombre': e.sNombre or '?', 'puesto': _puesto(e)}
                               for e in turno.empleado_ids.sorted(lambda e: e.sNombre or '')],
             })
@@ -73,16 +73,16 @@ class ReportTurnosPeriodo(models.AbstractModel):
             'es_hoy': fecha == hoy,
             'turnos': filas,
             'num_turnos': len(filas),
-            'horas_texto': _horas_texto(sum(t.duracion for t in turnos)),
+            'horas_texto': _horas_texto(sum(t.fDuracion for t in turnos)),
         }
 
     def _resumen(self, turnos):
         """Resumen del informe: número de empleados por turno y totales del periodo."""
-        cuenta = [t.num_empleados for t in turnos]
+        cuenta = [t.iNumEmpleados for t in turnos]
         asignaciones = sum(cuenta)
         return {
             'turnos': len(turnos),
-            'horas_texto': _horas_texto(sum(t.duracion for t in turnos)),
+            'horas_texto': _horas_texto(sum(t.fDuracion for t in turnos)),
             'empleados_distintos': len(turnos.mapped('empleado_ids')),
             'asignaciones': asignaciones,
             'media_texto': _horas_texto(asignaciones / float(len(cuenta))) if cuenta else '0',

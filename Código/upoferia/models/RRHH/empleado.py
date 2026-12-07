@@ -86,7 +86,7 @@ class Empleado(models.Model):
     def _check_archivar_con_turnos(self):
         hoy = fields.Date.context_today(self)
         for record in self:
-            if not record.bActivo and record.turno_ids.filtered(lambda t: t.fecha >= hoy):
+            if not record.bActivo and record.turno_ids.filtered(lambda t: t.dFecha >= hoy):
                 raise models.ValidationError('No se puede dar de baja a %s: tiene turnos futuros asignados.' % record.sNombre)
 
     @api.constrains('bActivo', 'contrato_laboral_ids')
