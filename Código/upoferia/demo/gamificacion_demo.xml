@@ -1,79 +1,89 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <odoo>
-    <record id="demo_gamificacion_recompensa_nivel_2" model="upoferia.recompensa">
+    <!-- Recompensa -->
+    <record id="recompensa_1" model="upoferia.recompensa">
         <field name="nombre">Insignia de feria</field>
-        <field name="descripcion">Recompensa de prueba para el nivel 2.</field>
+        <field name="descripcion">Recompensa por alcanzar el nivel 2.</field>
         <field name="nivel_requerido">2</field>
     </record>
-    <!-- Temporada de prueba -->
-    <record id="demo_gamificacion_temporada" model="upoferia.temporada_pase">
+    <!-- Temporada -->
+    <record id="temporada_pase_1" model="upoferia.temporada_pase">
         <field name="nombre">Feria de prueba 2026</field>
         <field name="fecha_inicio">2026-12-01</field>
         <field name="fecha_fin">2026-12-31</field>
     </record>
-    <!-- Clan de prueba -->
-    <record id="demo_gamificacion_clan_azul" model="upoferia.clan">
-        <field name="nombre">Clan Azul</field>
+    <!-- Clanes y miembros según el CSV de Socios -->
+    <record id="clan_1" model="upoferia.clan">
+        <field name="nombre">Familia Fernández</field>
+        <field name="socio_ids">socio_1</field>
     </record>
-    <!-- Registro de XP de prueba -->
-    <record id="demo_gamificacion_registro_ana" model="upoferia.registro_xp">
-        <field name="socio_id">Ana</field>
-        <field name="temporada_pase_id" ref="demo_gamificacion_temporada"/>
-        <field name="clan_id" ref="demo_gamificacion_clan_azul"/>
+    <record id="clan_2" model="upoferia.clan">
+        <field name="nombre">Familia Moreno</field>
+        <field name="socio_ids">socio_2</field>
     </record>
-    <!-- Misión de prueba -->
-    <record id="demo_gamificacion_mision_ana" model="upoferia.mision">
+    <record id="clan_3" model="upoferia.clan">
+        <field name="nombre">Los Béticos</field>
+        <field name="socio_ids">socio_3</field>
+    </record>
+    <!-- Un registro de experiencia por socio en la misma temporada -->
+    <record id="registro_xp_1" model="upoferia.registro_xp">
+        <field name="socio_id">socio_1</field>
+        <field name="temporada_pase_id" ref="temporada_pase_1"/>
+        <field name="clan_id" ref="clan_1"/>
+    </record>
+    <record id="registro_xp_2" model="upoferia.registro_xp">
+        <field name="socio_id">socio_2</field>
+        <field name="temporada_pase_id" ref="temporada_pase_1"/>
+        <field name="clan_id" ref="clan_2"/>
+    </record>
+    <record id="registro_xp_3" model="upoferia.registro_xp">
+        <field name="socio_id">socio_3</field>
+        <field name="temporada_pase_id" ref="temporada_pase_1"/>
+        <field name="clan_id" ref="clan_3"/>
+    </record>
+    <!-- Misión de descubrimiento de socio_1 -->
+    <record id="mision_1" model="upoferia.mision">
         <field name="titulo">Visitar la caseta</field>
         <field name="descripcion">Localiza la caseta junto a la entrada principal.</field>
         <field name="exp_adquirida">100</field>
-        <field name="registro_xp_id" ref="demo_gamificacion_registro_ana"/>
+        <field name="registro_xp_id" ref="registro_xp_1"/>
     </record>
-    <!-- Datos de descubrimiento de la misión de Ana -->
-    <record id="demo_gamificacion_descubrimiento_ana"
-            model="upoferia.mision_descubrimiento">
-        <field name="mision_id" ref="demo_gamificacion_mision_ana"/>
+    <record id="mision_descubrimiento_1" model="upoferia.mision_descubrimiento">
+        <field name="mision_id" ref="mision_1"/>
         <field name="tipo_busqueda">lugar</field>
         <field name="arsenal">Pista: busca la caseta junto a la entrada principal.</field>
     </record>
-    <!-- Misión de prueba para el concurso -->
-    <record id="demo_gamificacion_mision_concurso" model="upoferia.mision">
+    <!-- Misión de evento de socio_1 -->
+    <record id="mision_2" model="upoferia.mision">
         <field name="titulo">Asistir al concurso de la feria</field>
         <field name="exp_adquirida">20</field>
-        <field name="registro_xp_id" ref="demo_gamificacion_registro_ana"/>
+        <field name="registro_xp_id" ref="registro_xp_1"/>
     </record>
-    <!-- Datos del evento asociado a la misión -->
-    <record id="demo_gamificacion_evento_concurso" model="upoferia.mision_evento">
-        <field name="mision_id" ref="demo_gamificacion_mision_concurso"/>
+    <record id="mision_evento_1" model="upoferia.mision_evento">
+        <field name="mision_id" ref="mision_2"/>
         <field name="tipo_evento">concurso</field>
         <field name="fecha">2026-12-10</field>
     </record>
-    <!-- Misión social de prueba -->
-    <record id="demo_gamificacion_mision_reunir_clan" model="upoferia.mision">
-        <field name="titulo">Reunir al Clan Azul</field>
+    <!-- Misión social de socio_1 -->
+    <record id="mision_3" model="upoferia.mision">
+        <field name="titulo">Reunir a la Familia Fernández</field>
         <field name="exp_adquirida">30</field>
-        <field name="registro_xp_id" ref="demo_gamificacion_registro_ana"/>
+        <field name="registro_xp_id" ref="registro_xp_1"/>
     </record>
-    <!-- Datos del reto social -->
-    <record id="demo_gamificacion_social_reunir_clan" model="upoferia.mision_social">
-        <field name="mision_id" ref="demo_gamificacion_mision_reunir_clan"/>
+    <record id="mision_social_1" model="upoferia.mision_social">
+        <field name="mision_id" ref="mision_3"/>
         <field name="tipo_reto">clan</field>
         <field name="contador_personas">3</field>
     </record>
-    <!-- Registro de XP para probar la racha -->
-    <record id="demo_gamificacion_registro_luis" model="upoferia.registro_xp">
-        <field name="socio_id">Luis</field>
-        <field name="temporada_pase_id" ref="demo_gamificacion_temporada"/>
-    </record>
-    <!-- Racha de Luis -->
-    <record id="demo_gamificacion_racha_luis" model="upoferia.racha">
-        <field name="registro_xp_id" ref="demo_gamificacion_registro_luis"/>
+    <!-- Racha y misión de socio_2 -->
+    <record id="racha_1" model="upoferia.racha">
+        <field name="registro_xp_id" ref="registro_xp_2"/>
         <field name="multiplicador_exp">1.25</field>
         <field name="duracion">7</field>
     </record>
-    <!-- Misión para comprobar el multiplicador -->
-    <record id="demo_gamificacion_mision_luis" model="upoferia.mision">
+    <record id="mision_4" model="upoferia.mision">
         <field name="titulo">Participar en la bienvenida</field>
         <field name="exp_adquirida">20</field>
-        <field name="registro_xp_id" ref="demo_gamificacion_registro_luis"/>
+        <field name="registro_xp_id" ref="registro_xp_2"/>
     </record>
 </odoo>
