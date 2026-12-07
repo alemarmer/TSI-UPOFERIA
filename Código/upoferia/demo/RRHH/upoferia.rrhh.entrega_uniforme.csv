@@ -1,0 +1,5 @@
+id,empleado_id/id,prenda,talla,cantidad,estado,fecha_entrega,fecha_devolucion
+entrega_uniforme_1,empleado_1,Polo corporativo,M,2,entregado,2026-09-07,
+entrega_uniforme_2,empleado_2,Delantal de barra,L,1,entregado,2026-11-09,
+entrega_uniforme_3,empleado_3,Chaquetilla de cocina,40,2,devuelto,2026-10-08,2026-11-27
+entrega_uniforme_4,empleado_4,Chaleco reflectante,XL,1,perdido,2026-10-19,

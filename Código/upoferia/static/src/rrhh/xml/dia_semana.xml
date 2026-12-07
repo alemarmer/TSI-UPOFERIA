@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Autor: Juanjo (Personal - RRHH y Turnos) -->
+<templates xml:space="preserve">
+
+    <!-- Plantilla del widget upoferia_dia_semana (la clase está en js/dia_semana.js).
+         t-att-class con un objeto añade cada clase solo si su condición es verdadera. -->
+    <t t-name="upoferia.UpoDiaSemana">
+        <span class="o_upo_dias">
+            <span t-foreach="dias" t-as="dia" t-key="dia.clave"
+                  class="o_upo_dia"
+                  t-att-class="{ 'o_upo_dia--activo': dia.activo, 'o_upo_dia--editable': !props.readonly }"
+                  t-att-title="dia.nombre"
+                  t-att-data-clave="dia.clave"
+                  t-on-click="onClickDia"
+                  t-esc="dia.letra"/>
+        </span>
+    </t>
+
+</templates>

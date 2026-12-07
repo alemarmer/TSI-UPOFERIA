@@ -1,0 +1,21 @@
+/* Autor: Juanjo (Personal - RRHH y Turnos) */
+/* Widget upoferia_estado_badge: etiqueta de color para los campos de estado.
+   Los mismos colores los usan el informe IF-19 y el panel de personal. */
+
+.o_upo_badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.85em;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+    color: #ffffff;
+}
+
+.o_upo_badge--ok    { background-color: #2e9d5b; }
+.o_upo_badge--info  { background-color: #2f7fb5; }
+.o_upo_badge--ko    { background-color: #c8423c; }
+.o_upo_badge--muted { background-color: #8a99a3; }
+/* El ámbar necesita texto oscuro para que se lea bien */
+.o_upo_badge--warn  { background-color: #f2b01e; color: #3b2a00; }

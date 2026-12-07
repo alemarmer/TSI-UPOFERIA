@@ -1,0 +1,37 @@
+/* Autor: Juanjo (Personal - RRHH y Turnos) */
+/* Widget upoferia_dia_semana: siete círculos L M X J V S D con el día elegido resaltado. */
+
+.o_upo_dias {
+    display: inline-flex;
+    gap: 4px;
+}
+
+.o_upo_dia {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid #c9d6de;
+    background-color: #f3f7f9;
+    color: #52646f;
+    font-size: 0.8em;
+    font-weight: 600;
+    user-select: none;
+}
+
+.o_upo_dia--activo {
+    border-color: #0b4f6c;
+    background-color: #0b4f6c;
+    color: #ffffff;
+}
+
+/* Solo en modo edición: el círculo se puede pulsar */
+.o_upo_dia--editable {
+    cursor: pointer;
+}
+
+.o_upo_dia--editable:hover {
+    border-color: #0b4f6c;
+}

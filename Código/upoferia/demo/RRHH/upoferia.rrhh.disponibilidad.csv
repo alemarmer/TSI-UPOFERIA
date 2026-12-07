@@ -1,0 +1,12 @@
+id,empleado_id/id,dia_semana,hora_inicio,fecha_fin
+disponibilidad_1,empleado_1,0,9.0,2027-12-31
+disponibilidad_2,empleado_1,2,9.0,2027-12-31
+disponibilidad_3,empleado_1,4,16.0,2027-12-31
+disponibilidad_4,empleado_2,3,18.0,2027-12-31
+disponibilidad_5,empleado_2,5,12.0,2027-12-31
+disponibilidad_6,empleado_3,1,10.0,2027-12-31
+disponibilidad_7,empleado_3,6,10.0,2027-12-31
+disponibilidad_8,empleado_4,0,7.5,2027-12-31
+disponibilidad_9,empleado_4,1,7.5,2027-12-31
+disponibilidad_10,empleado_5,4,20.0,2027-12-31
+disponibilidad_11,empleado_5,5,20.0,2027-12-31

@@ -1,0 +1,9 @@
+id,fecha,hora_inicio,hora_fin,empleado_ids/id
+turno_1,2026-12-05,10.0,18.0,"empleado_1,empleado_2"
+turno_2,2026-12-06,18.0,23.0,"empleado_2,empleado_5"
+turno_3,2026-12-07,9.0,15.0,"empleado_1,empleado_3"
+turno_4,2026-12-07,16.0,23.0,"empleado_2,empleado_5"
+turno_5,2026-12-08,8.0,17.0,empleado_4
+turno_6,2026-12-09,12.0,20.0,
+turno_7,2026-12-10,7.5,18.5,"empleado_4,empleado_1"
+turno_8,2026-12-11,10.0,14.0,empleado_3

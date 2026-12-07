@@ -19,7 +19,6 @@ Long description of module's purpose
 
     # any module necessary for this one to work correctly
     'depends': ['base', 'web'],
-    'depends': ['base', 'web'],
 
     # always loaded
     'data': [
@@ -34,6 +33,8 @@ Long description of module's purpose
         'reports/registro_xp_report.xml',
         'reports/temporada_pase_report.xml',
         'reports/clan_report.xml',
+        'report/RRHH/cuadrante_turnos_report.xml',     
+        'report/RRHH/turnos_periodo_report.xml',       
         
         'views/socios/persona_view.xml',
         'views/socios/socio_view.xml',
@@ -56,6 +57,22 @@ Long description of module's purpose
         'views/gamificacion/registro_xp_view.xml',
         'views/gamificacion/temporada_pase_view.xml',
         'views/gamificacion/clan_view.xml',
+        # Personal (RRHH y Turnos) - Juanjo
+        'views/RRHH/empleado_views.xml',
+        'views/RRHH/disponibilidad_views.xml',
+        'views/RRHH/certificacion_views.xml',
+        'views/RRHH/ausencia_views.xml',
+        'views/RRHH/contrato_laboral_views.xml',
+        'views/RRHH/despido_views.xml',
+        'views/RRHH/entrega_uniforme_views.xml',
+        'views/RRHH/taquilla_views.xml',
+        'views/RRHH/asignacion_taquilla_views.xml',
+        'views/RRHH/curso_formacion_views.xml',
+        'views/RRHH/formacion_empleado_views.xml',
+        'views/RRHH/cuadrante_wizard_views.xml',   # antes que turno_views.xml (lo usa el botón de Turno)
+        'views/RRHH/turno_views.xml',
+        'views/RRHH/panel_views.xml',      # después de menus.xml: usa menu_personal como padre
+        'views/RRHH/cuadrante_web.xml',    # página del cuadrante semanal (la sirve el controlador)
         'views/menu.xml',
         
         'demo/socios/upoferia.socios.tipo_socio.csv',
@@ -79,11 +96,25 @@ Long description of module's purpose
         'demo/upoferia.mision_evento.csv',
         'demo/upoferia.mision_social.csv',
         'demo/upoferia.racha.csv',
+        'demo/RRHH/upoferia.rrhh.taquilla.csv',
+        'demo/RRHH/upoferia.rrhh.curso_formacion.csv',
+        'demo/RRHH/upoferia.rrhh.empleado.csv',
+        'demo/RRHH/upoferia.rrhh.disponibilidad.csv',
+        'demo/RRHH/upoferia.rrhh.certificacion.csv',
+        'demo/RRHH/upoferia.rrhh.contrato_laboral.csv',
+        'demo/RRHH/upoferia.rrhh.despido.csv',
+        'demo/RRHH/upoferia.rrhh.entrega_uniforme.csv',
+        'demo/RRHH/upoferia.rrhh.asignacion_taquilla.csv',
+        'demo/RRHH/upoferia.rrhh.formacion_empleado.csv',
+        'demo/RRHH/upoferia.rrhh.turno.csv',
+        'demo/RRHH/upoferia.rrhh.ausencia.csv',
+        
     ],
     # only loaded in demonstration mode
     'demo': [
 
     ],
+    
     'application': True,    
     'assets': {
         'web.assets_backend': [
@@ -103,7 +134,11 @@ Long description of module's purpose
             'upoferia/static/src/scss/identificacion_acceso.scss',
             'upoferia/static/src/js/fields/descriptor_facial.js',
             'upoferia/static/src/xml/descriptor_facial.xml',
+            'upoferia/static/src/rrhh/css/*.css',
+            'upoferia/static/src/rrhh/js/*.js',
+            'upoferia/static/src/rrhh/xml/*.xml',
         ],
     },
+        
 }
 
