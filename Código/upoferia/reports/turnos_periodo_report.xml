@@ -5,7 +5,7 @@
     abre el asistente del periodo, y su botón «Imprimir turnos» lo emite)
     - Es el listado de IF-19: agrupado por fecha, ordenado por hora de inicio, con los empleados de cada turno
       (nombre y puesto) y el resumen «número de empleados por turno». La rejilla empleados × días es el otro
-      informe de IF-19: report/RRHH/cuadrante_turnos_report.xml.
+      informe de IF-19: reports/cuadrante_turnos_report.xml.
     - Acción del informe (ir.actions.report) + plantilla QWeb + CSS propio dentro de la plantilla.
     - Se lanza desde el asistente upoferia.rrhh.cuadrante_wizard, que pasa el periodo en «data».
     - Los datos salen de models/rrhh/informe_turnos_periodo.py (modelo abstracto report.upoferia.report_turnos_periodo).

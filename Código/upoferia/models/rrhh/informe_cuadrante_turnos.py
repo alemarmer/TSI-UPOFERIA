@@ -10,7 +10,7 @@ IF-19 se imprime en dos documentos, los dos desde el asistente del periodo (cuad
 
 El modelo es «abstracto»: no crea tabla; Odoo lo busca por su nombre (report.<nombre_del_informe>) y llama a
 _get_report_values() para obtener las variables que usa la plantilla QWeb
-(report/RRHH/cuadrante_turnos_report.xml). Así la lógica queda en Python y la plantilla solo dibuja.
+(reports/cuadrante_turnos_report.xml). Así la lógica queda en Python y la plantilla solo dibuja.
 
 Las funciones auxiliares de arriba (periodo, horas, etiquetas) también las usa el informe de turnos.
 """

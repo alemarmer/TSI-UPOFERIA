@@ -48,11 +48,11 @@ class CuadranteWizard(models.TransientModel):
 
     # Acciones de los botones «Imprimir cuadrante» e «Imprimir turnos»
     def action_imprimir_cuadrante(self):
-        """Rejilla de empleados × días del periodo (report/RRHH/cuadrante_turnos_report.xml)."""
+        """Rejilla de empleados × días del periodo (reports/cuadrante_turnos_report.xml)."""
         return self._imprimir('upoferia.action_report_cuadrante_turnos')
 
     def action_imprimir_turnos(self):
-        """Turnos de cada día del periodo con sus empleados (report/RRHH/turnos_periodo_report.xml)."""
+        """Turnos de cada día del periodo con sus empleados (reports/turnos_periodo_report.xml)."""
         return self._imprimir('upoferia.action_report_turnos_periodo')
 
     def _imprimir(self, informe):

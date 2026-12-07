@@ -33,8 +33,8 @@ Long description of module's purpose
         'reports/registro_xp_report.xml',
         'reports/temporada_pase_report.xml',
         'reports/clan_report.xml',
-        'report/RRHH/cuadrante_turnos_report.xml',     
-        'report/RRHH/turnos_periodo_report.xml',       
+        'reports/cuadrante_turnos_report.xml',     
+        'reports/turnos_periodo_report.xml',       
         
         'views/socios/persona_view.xml',
         'views/socios/socio_view.xml',
