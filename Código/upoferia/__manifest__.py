@@ -45,18 +45,6 @@ Long description of module's purpose
         'views/RRHH/menus.xml',
         'views/RRHH/panel_views.xml',      # después de menus.xml: usa menu_personal como padre
         'views/RRHH/cuadrante_web.xml',    # página del cuadrante semanal (la sirve el controlador)
-    ],
-    # Componentes OWL de Personal (widgets y panel): los comodines recogen todos los ficheros de cada carpeta
-    'assets': {
-        'web.assets_backend': [
-            'upoferia/static/src/rrhh/css/*.css',
-            'upoferia/static/src/rrhh/js/*.js',
-            'upoferia/static/src/rrhh/xml/*.xml',
-        ],
-    },
-    # only loaded in demonstration mode
-    'demo': [
-        # Personal (RRHH y Turnos) - Juanjo: un CSV por modelo, en orden de dependencias
         'demo/RRHH/upoferia.rrhh.taquilla.csv',
         'demo/RRHH/upoferia.rrhh.curso_formacion.csv',
         'demo/RRHH/upoferia.rrhh.empleado.csv',
@@ -69,6 +57,18 @@ Long description of module's purpose
         'demo/RRHH/upoferia.rrhh.formacion_empleado.csv',
         'demo/RRHH/upoferia.rrhh.turno.csv',
         'demo/RRHH/upoferia.rrhh.ausencia.csv',
+    ],
+    # Componentes OWL de Personal (widgets y panel): los comodines recogen todos los ficheros de cada carpeta
+    'assets': {
+        'web.assets_backend': [
+            'upoferia/static/src/rrhh/css/*.css',
+            'upoferia/static/src/rrhh/js/*.js',
+            'upoferia/static/src/rrhh/xml/*.xml',
+        ],
+    },
+    # only loaded in demonstration mode
+    'demo': [
+        
     ],
 }
 
