@@ -1,0 +1,26 @@
+// Catálogo de productos (Carlos)
+.upo-catalogo {
+    .upo-ordenable {
+        cursor: pointer;
+        user-select: none;
+        white-space: nowrap;
+
+        &:hover {
+            color: #1f4e79;
+        }
+    }
+
+    .upo-retirado td {
+        color: #9aa0a6;
+    }
+
+    .upo-alergeno {
+        background-color: #fff3cd;
+        color: #8a6d3b;
+        font-weight: 500;
+    }
+
+    code {
+        color: #1f4e79;
+    }
+}

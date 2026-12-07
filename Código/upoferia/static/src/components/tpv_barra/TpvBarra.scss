@@ -1,0 +1,50 @@
+// TPV de barra (Carlos)
+.upo-tpv {
+    .upo-producto {
+        border: 1px solid transparent;
+        transition: transform 0.1s ease, border-color 0.1s ease, box-shadow 0.1s ease;
+        cursor: pointer;
+
+        &:hover {
+            border-color: #b8860b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+        }
+
+        &:active {
+            transform: translateY(0);
+        }
+
+        .upo-precio {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1f4e79;
+        }
+
+        .upo-alergenos {
+            color: #a0522d;
+            font-size: 0.7rem;
+        }
+    }
+
+    .upo-carrito {
+        position: sticky;
+        top: 0;
+
+        .upo-carrito-lineas {
+            max-height: 50vh;
+            overflow-y: auto;
+        }
+
+        .upo-cantidad {
+            min-width: 2.5rem;
+            opacity: 1;
+        }
+
+        .upo-total {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #2e7d32;
+        }
+    }
+}

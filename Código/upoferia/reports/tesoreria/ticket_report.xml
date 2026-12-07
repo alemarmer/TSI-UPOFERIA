@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="upoferia_ticket_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page upo-informe">
+                        <div class="oe_structure" />
+
+                        <div t-if="o.selEstado == 'anulado'" class="upo-marca-agua upo-marca-roja">ANULADO</div>
+
+                        <div class="upo-recibo">
+                            <div class="upo-recibo-titulo">BARRA · UPO FERIA</div>
+                            <div class="upo-centro upo-apagado">
+                                Ticket <strong t-field="o.sReferencia" /> ·
+                                <span t-field="o.dtFecha" t-options="{'format': 'dd/MM/yyyy HH:mm'}" />
+                            </div>
+                            <div class="upo-centro" style="margin-top: 6px;">
+                                <span t-attf-class="upo-estado upo-estado-{{ o.selEstado }}" t-field="o.selEstado" />
+                            </div>
+
+                            <div class="upo-recibo-separador" />
+
+                            <table class="upo-recibo-lineas">
+                                <t t-foreach="o.linea_ids" t-as="l">
+                                    <tr>
+                                        <td style="width: 12%;"><t t-esc="l.iCantidad" /> x</td>
+                                        <td>
+                                            <span t-field="l.producto_id" />
+                                            <div class="upo-apagado" style="font-size: 9.5px;">
+                                                <t t-esc="'%.2f' % l.fPrecioUnitario" /> € / ud.
+                                            </div>
+                                            <div t-if="l.producto_id.sAlergenos" class="upo-recibo-alergenos">
+                                                Contiene: <span t-field="l.producto_id.sAlergenos" />
+                                            </div>
+                                        </td>
+                                        <td class="upo-numero"><t t-esc="'%.2f' % l.fSubtotal" /> €</td>
+                                    </tr>
+                                </t>
+                                <tr t-if="not o.linea_ids">
+                                    <td colspan="3" class="upo-centro upo-apagado">Ticket sin líneas</td>
+                                </tr>
+                            </table>
+
+                            <div class="upo-recibo-separador" />
+
+                            <table class="upo-recibo-total">
+                                <tr>
+                                    <td>TOTAL</td>
+                                    <td class="upo-numero"><t t-esc="'%.2f' % o.fTotal" /> <t t-esc="o.tarifa_id.sMoneda or 'EUR'" /></td>
+                                </tr>
+                            </table>
+                            <div class="upo-apagado" style="font-size: 10px;">
+                                <t t-esc="o.iNumUnidades" /> unidad(es) · tarifa <span t-field="o.tarifa_id" />
+                                <t t-if="o.tarifa_id.fPorcentajeAjuste">
+                                    (<t t-esc="'%+.0f' % o.tarifa_id.fPorcentajeAjuste" /> % sobre precio socio)
+                                </t>
+                            </div>
+
+                            <div class="upo-recibo-separador" />
+
+                            <!-- Cobro en tesorería -->
+                            <t t-set="cobro" t-value="o.movimiento_ids.filtered(lambda m: m.selEstado != 'anulado')[:1]" />
+                            <table class="upo-ficha" style="margin-bottom: 8px;">
+                                <tr>
+                                    <td class="upo-ficha-etiqueta" style="width: 40%;">Cobro</td>
+                                    <td>
+                                        <t t-if="cobro">
+                                            <span t-field="cobro.sReferencia" /> ·
+                                            <span t-field="cobro.metodo_pago_id" />
+                                            <span t-if="cobro.selEstado == 'borrador'" class="upo-apagado"> (pendiente de confirmar)</span>
+                                        </t>
+                                        <span t-else="" class="upo-apagado">Sin cobrar</span>
+                                    </td>
+                                </tr>
+                                <tr t-if="cobro and cobro.caja_id">
+                                    <td class="upo-ficha-etiqueta">Caja</td>
+                                    <td><span t-field="cobro.caja_id" /></td>
+                                </tr>
+                            </table>
+
+                            <div class="upo-centro" t-if="o.iXpTotal">
+                                <span class="upo-xp">+<t t-esc="o.iXpTotal" /> XP</span>
+                                <div class="upo-apagado" style="font-size: 9.5px; margin-top: 3px;">
+                                    Experiencia para el pase de temporada del socio
+                                </div>
+                            </div>
+
+                            <div class="upo-centro upo-apagado" style="margin-top: 12px; font-size: 10px;">
+                                ¡Gracias por tu visita!
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

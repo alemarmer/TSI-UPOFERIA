@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Se ejecutan en cada instalación o actualización del módulo y dejan los datos antiguos
+         de acuerdo con las validaciones nuevas. Si no hay nada que corregir no hacen nada. -->
+    <function model="upoferia.cuota" name="_corregir_importes_base" />
+    <function model="upoferia.producto" name="_retirar_sin_precio" />
+</odoo>

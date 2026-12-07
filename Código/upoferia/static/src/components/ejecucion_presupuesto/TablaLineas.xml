@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.TablaLineas" owl="1">
+        <div class="card mb-3">
+            <div class="card-header bg-white fw-bold" t-esc="props.titulo"/>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Concepto</th>
+                            <th>Categoría</th>
+                            <th class="text-end" style="width: 14%;">Previsto</th>
+                            <th class="text-end">Realizado</th>
+                            <th class="text-end">Desviación</th>
+                            <th style="width: 18%;">Ejecución</th>
+                            <th/>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="props.lineas" t-as="linea" t-key="linea.id"
+                            t-attf-class="{{ linea.bExcedida ? 'table-danger' : '' }}">
+                            <td>
+                                <t t-esc="linea.sConcepto"/>
+                                <span t-if="linea.bExcedida" class="badge text-bg-danger ms-1">excedida</span>
+                            </td>
+                            <td class="text-muted" t-esc="linea.categoria_economica_id[1]"/>
+                            <td class="upo-numero">
+                                <t t-if="state.editandoId === linea.id">
+                                    <input type="number" step="0.01" min="0" class="form-control form-control-sm text-end"
+                                           t-model.number="state.valor" t-on-keyup="(ev) => this.teclaEdicion(ev, linea)"/>
+                                </t>
+                                <t t-else="">
+                                    <span t-esc="euros(linea.fImportePrevisto)"/>
+                                </t>
+                            </td>
+                            <td class="upo-numero" t-esc="euros(linea.fImporteRealizado)"/>
+                            <td t-attf-class="upo-numero {{ claseDesviacion(linea) }}"
+                                t-esc="(linea.fDesviacion &gt; 0 ? '+' : '') + euros(linea.fDesviacion)"/>
+                            <td><BarraProgreso porcentaje="linea.fPorcentajeEjecucion" excesoMalo="linea.selTipo === 'gasto'"/></td>
+                            <td class="text-end text-nowrap">
+                                <t t-if="state.editandoId === linea.id">
+                                    <button class="btn btn-sm btn-success me-1" title="Guardar" t-on-click="() => this.guardar(linea)">
+                                        <i class="fa fa-check"/>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary" title="Cancelar" t-on-click="cancelar">
+                                        <i class="fa fa-times"/>
+                                    </button>
+                                </t>
+                                <t t-else="">
+                                    <button t-if="props.editable" class="btn btn-sm btn-outline-primary me-1" title="Cambiar el previsto"
+                                            t-on-click="() => this.editar(linea)">
+                                        <i class="fa fa-pencil"/>
+                                    </button>
+                                    <button t-if="props.editable" class="btn btn-sm btn-outline-danger" title="Borrar línea"
+                                            t-on-click="() => props.onBorrar(linea)">
+                                        <i class="fa fa-trash"/>
+                                    </button>
+                                    <button t-if="props.imputable" class="btn btn-sm btn-outline-primary" title="Imputar movimientos"
+                                            t-on-click="() => props.onImputar(linea)">
+                                        <i class="fa fa-link"/> Imputar
+                                    </button>
+                                </t>
+                            </td>
+                        </tr>
+                        <tr t-if="!props.lineas.length">
+                            <td colspan="7" class="text-center text-muted py-3">No hay líneas de este tipo.</td>
+                        </tr>
+                    </tbody>
+                    <tfoot t-if="props.lineas.length" class="table-light fw-bold">
+                        <tr>
+                            <td colspan="2">Total</td>
+                            <td class="upo-numero" t-esc="euros(total.previsto)"/>
+                            <td class="upo-numero" t-esc="euros(total.realizado)"/>
+                            <td class="upo-numero" t-esc="(total.desviacion &gt; 0 ? '+' : '') + euros(total.desviacion)"/>
+                            <td colspan="2"/>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </t>
+</templates>

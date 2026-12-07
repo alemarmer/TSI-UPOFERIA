@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.BarraProgreso" owl="1">
+        <div class="upo-barra-progreso d-flex align-items-center">
+            <div class="progress flex-grow-1">
+                <div t-attf-class="progress-bar {{ clase }}" role="progressbar" t-attf-style="width: {{ ancho }}%;"/>
+            </div>
+            <small class="ms-2 text-muted" t-esc="Math.round(props.porcentaje) + ' %'"/>
+        </div>
+    </t>
+</templates>

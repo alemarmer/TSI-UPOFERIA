@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.TpvBarra" owl="1">
+        <div class="upo-owl upo-tpv">
+            <div class="upo-cabecera-owl">
+                <div>
+                    <h2><i class="fa fa-glass me-2"/>TPV de barra</h2>
+                    <div class="upo-subtitulo-owl">Productos a la venta con el precio de la tarifa elegida</div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <label class="text-muted small" for="upo-tpv-tarifa">Tarifa</label>
+                    <select id="upo-tpv-tarifa" class="form-select" t-on-change="cambiarTarifa">
+                        <t t-foreach="state.tarifas" t-as="opcion" t-key="opcion.id">
+                            <option t-att-value="opcion.id" t-att-selected="opcion.id === state.tarifaId">
+                                <t t-esc="opcion.sNombre"/>
+                                <t t-if="opcion.fPorcentajeAjuste"> (<t t-esc="(opcion.fPorcentajeAjuste &gt; 0 ? '+' : '') + opcion.fPorcentajeAjuste"/> %)</t>
+                            </option>
+                        </t>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Aviso con el último ticket guardado -->
+            <div t-if="state.ultimoTicket" class="alert alert-light border d-flex justify-content-between align-items-center">
+                <span>
+                    Último ticket: <strong t-esc="state.ultimoTicket.sReferencia"/> · <t t-esc="euros(state.ultimoTicket.fTotal)"/>
+                </span>
+                <span>
+                    <button class="btn btn-sm btn-outline-secondary me-1" t-on-click="abrirUltimo"><i class="fa fa-external-link"/> Abrir</button>
+                    <button class="btn btn-sm btn-outline-success" t-on-click="imprimirUltimo"><i class="fa fa-print"/> Imprimir</button>
+                </span>
+            </div>
+
+            <div class="row g-3">
+                <!-- Catálogo -->
+                <div class="col-lg-8">
+                    <input type="text" class="form-control form-control-lg mb-3" placeholder="Buscar producto por nombre o código..."
+                           t-ref="search-input" t-on-input="buscar"/>
+
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <button t-attf-class="btn btn-sm rounded-pill {{ !state.tipoId ? 'btn-dark' : 'btn-outline-dark' }}"
+                                t-on-click="() => this.elegirTipo(false)">Todos</button>
+                        <t t-foreach="tipos" t-as="tipo" t-key="tipo.id">
+                            <button t-attf-class="btn btn-sm rounded-pill {{ state.tipoId === tipo.id ? 'btn-dark' : 'btn-outline-dark' }}"
+                                    t-on-click="() => this.elegirTipo(tipo.id)" t-esc="tipo.nombre"/>
+                        </t>
+                    </div>
+
+                    <div class="row g-2">
+                        <t t-foreach="productosVisibles" t-as="producto" t-key="producto.id">
+                            <div class="col-6 col-md-4 col-xl-3">
+                                <button class="card upo-producto w-100 text-start" t-on-click="() => this.anadir(producto)">
+                                    <div class="card-body p-3">
+                                        <div class="fw-bold text-truncate" t-esc="producto.sNombre"/>
+                                        <small class="text-muted d-block text-truncate" t-esc="producto.tipo_producto_id[1]"/>
+                                        <div class="d-flex justify-content-between align-items-end mt-2">
+                                            <span class="upo-precio" t-esc="euros(precio(producto))"/>
+                                            <small t-if="producto.iXpOtorgada" class="text-warning"><i class="fa fa-star"/> <t t-esc="producto.iXpOtorgada"/></small>
+                                        </div>
+                                        <small t-if="producto.sAlergenos" class="upo-alergenos d-block text-truncate mt-1"
+                                               t-att-title="producto.sAlergenos">
+                                            <i class="fa fa-exclamation-triangle"/> <t t-esc="producto.sAlergenos"/>
+                                        </small>
+                                    </div>
+                                </button>
+                            </div>
+                        </t>
+                        <div t-if="!productosVisibles.length" class="col-12 text-center text-muted py-5">
+                            No hay productos a la venta que coincidan.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ticket (componente hijo: recibe datos y funciones por props) -->
+                <div class="col-lg-4">
+                    <CarritoTicket lineas="state.lineas"
+                                   tarifaNombre="tarifa ? tarifa.sNombre : ''"
+                                   guardando="state.guardando"
+                                   onCambiarCantidad.bind="cambiarCantidad"
+                                   onQuitar.bind="quitar"
+                                   onVaciar.bind="vaciar"
+                                   onGuardar.bind="guardar"/>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

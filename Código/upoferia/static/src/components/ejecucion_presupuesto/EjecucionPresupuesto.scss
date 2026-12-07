@@ -1,0 +1,11 @@
+// Ejecución del presupuesto (Carlos)
+.upo-presupuesto {
+    .table-danger td {
+        --bs-table-bg: #fdecea;
+    }
+
+    td input.form-control-sm {
+        max-width: 8rem;
+        margin-left: auto;
+    }
+}

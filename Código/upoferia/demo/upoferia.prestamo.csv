@@ -1,0 +1,4 @@
+id,sReferencia,dFechaInicio,dFechaFinPrevista,dFechaDevolucion,fImporte,selEstado,sResponsable
+prestamo_1,PR-2027-001,2027-03-25,2027-04-25,,150.00,en_curso,Elías Fernández Baeza
+prestamo_2,PR-2027-002,2027-03-28,2027-04-24,2027-04-23,80.00,devuelto,Elías Fernández Baeza
+prestamo_3,PR-2027-003,2027-04-02,2027-04-16,,0.00,solicitado,Elías Fernández Baeza

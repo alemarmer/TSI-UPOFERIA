@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.PanelTesoreria" owl="1">
+        <div class="upo-owl upo-panel-tesoreria">
+            <div class="upo-cabecera-owl">
+                <div>
+                    <h2><i class="fa fa-university me-2"/>Panel de tesorería</h2>
+                    <div class="upo-subtitulo-owl">
+                        Actualizado a las <t t-esc="state.actualizado"/> · se refresca solo cada minuto
+                    </div>
+                </div>
+                <div>
+                    <button class="btn btn-outline-secondary me-2" t-on-click="cargar" t-att-disabled="state.cargando">
+                        <i t-attf-class="fa fa-refresh {{ state.cargando ? 'fa-spin' : '' }}"/> Refrescar
+                    </button>
+                    <button class="btn btn-primary" t-on-click="nuevoMovimiento">
+                        <i class="fa fa-plus"/> Nuevo movimiento
+                    </button>
+                </div>
+            </div>
+
+            <!-- Indicadores (componente hijo con props) -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-6 col-xl-3">
+                    <TarjetaKpi titulo="'Efectivo en cajas'" valor="euros(saldoCajas)" icono="'fa-money'" color="'verde'"
+                                detalle="state.cajas.length + ' caja(s) activa(s)'"/>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <TarjetaKpi titulo="'Saldo en bancos'" valor="euros(saldoBancos)" icono="'fa-university'" color="'azul'"
+                                detalle="state.cuentas.length + ' cuenta(s) activa(s)'"/>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <TarjetaKpi titulo="'Cuotas por cobrar'" valor="euros(pendienteCuotas)" icono="'fa-users'"
+                                color="numCuotasVencidas ? 'rojo' : 'dorado'"
+                                detalle="state.cuotas.length + ' cuota(s), ' + numCuotasVencidas + ' vencida(s)'"/>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <TarjetaKpi titulo="'Ventas de barra hoy'" valor="euros(ventasHoy)" icono="'fa-glass'" color="'dorado'"
+                                detalle="state.tickets.length + ' ticket(s) cobrado(s)'"/>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <!-- Saldos por caja y cuenta -->
+                <div class="col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-header bg-white fw-bold">Saldos</div>
+                        <ul class="list-group list-group-flush">
+                            <t t-foreach="state.cajas" t-as="caja" t-key="caja.id">
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span><i class="fa fa-money text-success me-2"/><t t-esc="caja.sNombre"/>
+                                        <small class="text-muted d-block" t-esc="caja.sUbicacion"/></span>
+                                    <span t-attf-class="upo-numero fw-bold {{ caja.fSaldo &lt; 0 ? 'upo-negativo' : '' }}" t-esc="euros(caja.fSaldo)"/>
+                                </li>
+                            </t>
+                            <t t-foreach="state.cuentas" t-as="cuenta" t-key="cuenta.id">
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span><i class="fa fa-university text-primary me-2"/><t t-esc="cuenta.sBanco"/>
+                                        <small class="text-muted d-block" t-esc="cuenta.sIbanFormateado"/></span>
+                                    <span t-attf-class="upo-numero fw-bold {{ cuenta.fSaldo &lt; 0 ? 'upo-negativo' : '' }}" t-esc="euros(cuenta.fSaldo)"/>
+                                </li>
+                            </t>
+                            <li t-if="!state.cajas.length and !state.cuentas.length" class="list-group-item text-muted">
+                                No hay cajas ni cuentas activas.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Últimos movimientos -->
+                <div class="col-lg-8">
+                    <div class="card h-100">
+                        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                            <span class="fw-bold">Últimos movimientos</span>
+                            <div class="btn-group btn-group-sm">
+                                <t t-foreach="[['borrador', 'Borrador'], ['confirmado', 'Confirmados'], ['anulado', 'Anulados'], ['todos', 'Todos']]" t-as="opcion" t-key="opcion[0]">
+                                    <button t-attf-class="btn {{ state.filtroEstado === opcion[0] ? 'btn-primary' : 'btn-outline-primary' }}"
+                                            t-on-click="() => this.cambiarFiltro(opcion[0])" t-esc="opcion[1]"/>
+                                </t>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Referencia</th>
+                                        <th>Fecha</th>
+                                        <th>Concepto</th>
+                                        <th class="text-end">Importe</th>
+                                        <th>Estado</th>
+                                        <th/>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="state.movimientos" t-as="mov" t-key="mov.id">
+                                        <td class="text-nowrap"><a href="#" t-on-click.prevent="() => this.abrir(mov)" t-esc="mov.sReferencia"/></td>
+                                        <td t-esc="fecha(mov.dFecha)"/>
+                                        <td class="text-truncate" style="max-width: 16rem;" t-esc="mov.sConcepto or ''"/>
+                                        <td t-attf-class="upo-numero {{ mov.selNaturaleza === 'gasto' ? 'upo-negativo' : 'upo-positivo' }}">
+                                            <t t-esc="(mov.selNaturaleza === 'gasto' ? '-' : '+') + euros(mov.fImporte)"/>
+                                        </td>
+                                        <td>
+                                            <span t-attf-class="badge {{ mov.selEstado === 'confirmado' ? 'text-bg-success' : mov.selEstado === 'anulado' ? 'text-bg-secondary' : 'text-bg-warning' }}"
+                                                  t-esc="mov.selEstado"/>
+                                        </td>
+                                        <td class="text-end text-nowrap">
+                                            <button t-if="mov.selEstado === 'borrador'" class="btn btn-sm btn-success me-1"
+                                                    title="Confirmar" t-on-click="() => this.confirmar(mov)">
+                                                <i class="fa fa-check"/>
+                                            </button>
+                                            <button t-if="mov.selEstado !== 'anulado'" class="btn btn-sm btn-outline-danger"
+                                                    title="Anular" t-on-click="() => this.anular(mov)">
+                                                <i class="fa fa-ban"/>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr t-if="!state.movimientos.length">
+                                        <td colspan="6" class="text-center text-muted py-4">No hay movimientos con ese estado.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

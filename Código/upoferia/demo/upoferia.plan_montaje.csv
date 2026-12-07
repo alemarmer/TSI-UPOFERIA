@@ -1,0 +1,3 @@
+id,sNombre,sEdicion,dFechaInicio,dFechaFin,selEstado,sResponsable
+plan_montaje_1,Montaje Feria de Abril 2027,2027,2027-04-01,2027-04-10,en_curso,Elías Fernández Baeza
+plan_montaje_2,Desmontaje Feria de Abril 2027,2027,2027-04-18,2027-04-22,planificado,Elías Fernández Baeza

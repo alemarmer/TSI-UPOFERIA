@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.CarritoTicket" owl="1">
+        <div class="card upo-carrito h-100">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <span class="fw-bold"><i class="fa fa-shopping-cart me-2"/>Ticket actual</span>
+                <small t-if="props.tarifaNombre" class="text-muted">Tarifa <t t-esc="props.tarifaNombre"/></small>
+            </div>
+
+            <ul class="list-group list-group-flush upo-carrito-lineas">
+                <li t-foreach="props.lineas" t-as="linea" t-key="linea.producto.id" class="list-group-item">
+                    <div class="d-flex justify-content-between">
+                        <span class="fw-semibold" t-esc="linea.producto.sNombre"/>
+                        <span class="upo-numero" t-esc="euros(linea.precio * linea.cantidad)"/>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-1">
+                        <small class="text-muted"><t t-esc="euros(linea.precio)"/> / ud.</small>
+                        <div class="btn-group btn-group-sm">
+                            <button class="btn btn-outline-secondary" t-on-click="() => props.onCambiarCantidad(linea, -1)">
+                                <i class="fa fa-minus"/>
+                            </button>
+                            <span class="btn btn-light disabled upo-cantidad" t-esc="linea.cantidad"/>
+                            <button class="btn btn-outline-secondary" t-on-click="() => props.onCambiarCantidad(linea, 1)">
+                                <i class="fa fa-plus"/>
+                            </button>
+                            <button class="btn btn-outline-danger" title="Quitar" t-on-click="() => props.onQuitar(linea)">
+                                <i class="fa fa-trash"/>
+                            </button>
+                        </div>
+                    </div>
+                </li>
+                <li t-if="!props.lineas.length" class="list-group-item text-center text-muted py-5">
+                    <i class="fa fa-hand-pointer-o fa-2x d-block mb-2"/>
+                    Pulsa un producto para añadirlo
+                </li>
+            </ul>
+
+            <div class="card-footer bg-white">
+                <div class="d-flex justify-content-between text-muted small">
+                    <span><t t-esc="unidades"/> unidad(es)</span>
+                    <span t-if="xp"><i class="fa fa-star text-warning"/> <t t-esc="xp"/> XP</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-baseline my-2">
+                    <span class="fs-5">Total</span>
+                    <span class="upo-total" t-esc="euros(total)"/>
+                </div>
+                <div class="d-grid gap-2">
+                    <button class="btn btn-success btn-lg" t-att-disabled="!props.lineas.length or props.guardando"
+                            t-on-click="() => props.onGuardar(true)">
+                        <i class="fa fa-check"/> Cobrar
+                    </button>
+                    <div class="btn-group">
+                        <button class="btn btn-outline-primary" t-att-disabled="!props.lineas.length or props.guardando"
+                                t-on-click="() => props.onGuardar(false)">
+                            <i class="fa fa-floppy-o"/> Dejar abierto
+                        </button>
+                        <button class="btn btn-outline-secondary" t-att-disabled="!props.lineas.length or props.guardando"
+                                t-on-click="props.onVaciar">
+                            <i class="fa fa-times"/> Vaciar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

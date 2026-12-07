@@ -1,0 +1,73 @@
+<odoo>
+  <record id="upoferia_tipo_cuota_form_view" model="ir.ui.view">
+    <field name="name">upoferia.tipo_cuota.form</field>
+    <field name="model">upoferia.tipo_cuota</field>
+    <field name="arch" type="xml">
+      <form string="Tipos de cuota">
+        <header>
+          <button name="btn_actualizar_cuotas_pendientes" type="object" string="Aplicar importe a cuotas sin pagar" class="oe_highlight" />
+          <button name="btn_desactivar" type="object" string="Desactivar" invisible="not bActivo" />
+          <button name="btn_activar" type="object" string="Activar" invisible="bActivo" />
+        </header>
+        <sheet layout="auto">
+          <group>
+            <group>
+              <field name="sNombre" placeholder="Cuota anual" />
+              <field name="fImporte" />
+              <field name="bActivo" widget="boolean_toggle" />
+            </group>
+            <group>
+              <field name="iNumCuotas" />
+              <field name="fRecaudado" />
+              <field name="fPendienteCobro" />
+            </group>
+          </group>
+          <notebook>
+            <page name="cuotas" string="Cuotas">
+              <field name="cuota_ids" readonly="1" />
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="upoferia_tipo_cuota_list_view" model="ir.ui.view">
+    <field name="name">upoferia.tipo_cuota.list</field>
+    <field name="model">upoferia.tipo_cuota</field>
+    <field name="arch" type="xml">
+      <list string="Tipos de cuota" decoration-muted="not bActivo">
+        <field name="sNombre" />
+        <field name="fImporte" />
+        <field name="iNumCuotas" />
+        <field name="fRecaudado" sum="Total" />
+        <field name="fPendienteCobro" sum="Total" />
+        <field name="bActivo" widget="boolean_toggle" />
+      </list>
+    </field>
+  </record>
+
+  <record id="upoferia_tipo_cuota_kanban_view" model="ir.ui.view">
+    <field name="name">upoferia.tipo_cuota.kanban</field>
+    <field name="model">upoferia.tipo_cuota</field>
+    <field name="arch" type="xml">
+      <kanban string="Tipos de cuota">
+        <templates>
+          <t t-name="card">
+            <field name="sNombre" class="fw-bold fs-5" />
+            <field name="fImporte" />
+          </t>
+        </templates>
+      </kanban>
+    </field>
+  </record>
+
+  <record id="tipo_cuota_list_action" model="ir.actions.act_window">
+    <field name="name">Tipos de cuota</field>
+    <field name="res_model">upoferia.tipo_cuota</field>
+    <field name="view_mode">list,form,kanban</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">Crea el primer tipo de cuota</p>
+    </field>
+  </record>
+</odoo>

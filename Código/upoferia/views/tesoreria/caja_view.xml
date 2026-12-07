@@ -1,0 +1,72 @@
+<odoo>
+  <record id="upoferia_caja_form_view" model="ir.ui.view">
+    <field name="name">upoferia.caja.form</field>
+    <field name="model">upoferia.caja</field>
+    <field name="arch" type="xml">
+      <form string="Cajas">
+        <header>
+          <button name="btn_desactivar" type="object" string="Desactivar" invisible="not bActiva" />
+          <button name="btn_activar" type="object" string="Activar" invisible="bActiva" />
+        </header>
+        <sheet layout="auto">
+          <group>
+            <group>
+              <field name="sNombre" placeholder="Caja barra principal" />
+              <field name="sUbicacion" required="bActiva" />
+              <field name="bActiva" widget="boolean_toggle" />
+            </group>
+            <group>
+              <field name="fIngresos" />
+              <field name="fGastos" />
+              <field name="fSaldo" />
+              <field name="iNumMovimientos" />
+            </group>
+          </group>
+          <notebook>
+            <page name="movimientos" string="Movimientos">
+              <field name="movimiento_ids" readonly="1" />
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="upoferia_caja_list_view" model="ir.ui.view">
+    <field name="name">upoferia.caja.list</field>
+    <field name="model">upoferia.caja</field>
+    <field name="arch" type="xml">
+      <list string="Cajas" decoration-muted="not bActiva">
+        <field name="sNombre" />
+        <field name="sUbicacion" />
+        <field name="fSaldo" sum="Total" />
+        <field name="bActiva" widget="boolean_toggle" />
+      </list>
+    </field>
+  </record>
+
+  <record id="upoferia_caja_kanban_view" model="ir.ui.view">
+    <field name="name">upoferia.caja.kanban</field>
+    <field name="model">upoferia.caja</field>
+    <field name="arch" type="xml">
+      <kanban string="Cajas">
+        <templates>
+          <t t-name="card">
+            <field name="sNombre" class="fw-bold fs-5" />
+            <field name="sUbicacion" />
+            <field name="fSaldo" />
+          </t>
+        </templates>
+      </kanban>
+    </field>
+  </record>
+
+  <record id="caja_list_action" model="ir.actions.act_window">
+    <field name="name">Cajas</field>
+    <field name="res_model">upoferia.caja</field>
+    <field name="view_mode">list,form,kanban</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">Crea la primera caja</p>
+    </field>
+  </record>
+</odoo>
