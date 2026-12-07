@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="upoferia.ProgresoNivel">
+        <div class="d-flex align-items-center gap-2">
+            <progress max="100" t-att-value="porcentaje"
+                      aria-label="Progreso al siguiente nivel"/>
+            <span><t t-esc="porcentaje"/> %</span>
+        </div>
+    </t>
+</templates>

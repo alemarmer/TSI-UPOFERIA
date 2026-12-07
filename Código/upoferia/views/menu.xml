@@ -1,10 +1,10 @@
 <odoo>
     <menuitem name="UPO Feria" id="main_upoferia_menu" groups="group_upoferia_manager"/>
 
-    <menuitem name="Escaner" id="upoferia_identificacion_acceso_menu" parent="main_upoferia_menu" action="upoferia_identificacion_acceso_action" groups="group_upoferia_manager"/>
-    
     <menuitem name="Socios" id="upoferia_socios_menu" parent="main_upoferia_menu" groups="group_upoferia_manager"/>
 
+    <menuitem name="Escaner" id="upoferia_identificacion_acceso_menu" parent="main_upoferia_menu" action="upoferia_identificacion_acceso_action" groups="group_upoferia_manager"/>
+    
     <menuitem name="Socios" id="socios_menu" parent="upoferia_socios_menu" groups="group_upoferia_manager" action="upoferia_socios_socio_action"/>
     <menuitem name="Beneficiario" id="beneficiario_menu" parent="upoferia_socios_menu" groups="group_upoferia_manager" action="upoferia_socios_beneficiario_action"/>
     <menuitem name="Tipo de socio" id="tipo_socio_menu" parent="upoferia_socios_menu" groups="group_upoferia_manager" action="upoferia_socios_tipo_socio_action"/>
@@ -22,4 +22,16 @@
 
     <menuitem name="Fichajes" id="fichajes_menu" parent="upoferia_turnos_menu" groups="group_upoferia_manager" action="upoferia_turnos_fichajes_action"/>
 
+    <menuitem name="Gamificación" id="upoferia_gamificacion_menu" parent="main_upoferia_menu" groups="group_upoferia_manager"/>
+
+    <menuitem name="Temporadas de Pase" id="temporadas_pase_menu" parent="upoferia_gamificacion_menu" groups="group_upoferia_manager" action="upoferia_gamificacion_temporada_pase_action"/>
+    <menuitem name="Misiones de Descubrimiento" id="misiones_descubrimiento_menu" parent="upoferia_gamificacion_menu" groups="group_upoferia_manager" action="upoferia_gamificacion_mision_descubrimiento_action"/>
+    <menuitem name="Misiones de Evento" id="misiones_evento_menu" parent="upoferia_gamificacion_menu" groups="group_upoferia_manager" action="upoferia_gamificacion_mision_evento_action"/>
+    <menuitem name="Misiones Sociales" id="misiones_sociales_menu" parent="upoferia_gamificacion_menu" groups="group_upoferia_manager" action="upoferia_gamificacion_mision_social_action"/>
+    <menuitem name="Mision" id="misiones_mision_menu" parent="upoferia_gamificacion_menu" groups="group_upoferia_manager" action="upoferia_gamificacion_mision_action"/>
+    <menuitem name="Racha" id="misiones_racha_menu" parent="upoferia_gamificacion_menu" groups="group_upoferia_manager" action="upoferia_gamificacion_racha_action"/>
+    <menuitem name="Recompensas" id="misiones_recompensas_menu" parent="upoferia_gamificacion_menu" groups="group_upoferia_manager" action="upoferia_gamificacion_recompensa_action"/>
+    <menuitem name="Registros" id="misiones_registros_menu" parent="upoferia_gamificacion_menu" groups="group_upoferia_manager" action="upoferia_gamificacion_registro_xp_action"/>
+    <menuitem name="Clanes" id="upoferia_gamificacion_clan_menu" parent="upoferia_gamificacion_menu" groups="group_upoferia_manager" action="upoferia_gamificacion_clan_action"/>
+    
 </odoo>

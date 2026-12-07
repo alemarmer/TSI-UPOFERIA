@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="upoferia.BonificacionRacha">
+        <span t-if="porcentaje > 0" class="badge rounded-pill bg-success">
+            +<t t-esc="porcentaje"/> %
+        </span>
+        <span t-else="">Sin bonificación</span>
+    </t>
+</templates>

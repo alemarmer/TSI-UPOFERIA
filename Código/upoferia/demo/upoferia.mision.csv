@@ -1,0 +1,5 @@
+id,titulo,descripcion,exp_adquirida,registro_xp_id/id
+mision_1,Visitar la caseta,Localiza la caseta junto a la entrada principal.,100,registro_xp_1
+mision_2,Asistir al concurso de la feria,,20,registro_xp_1
+mision_3,Reunir a la Familia Fernández,,30,registro_xp_1
+mision_4,Participar en la bienvenida,,20,registro_xp_2

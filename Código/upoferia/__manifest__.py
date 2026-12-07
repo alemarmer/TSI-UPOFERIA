@@ -19,16 +19,22 @@ Long description of module's purpose
 
     # any module necessary for this one to work correctly
     'depends': ['base', 'web'],
+    'depends': ['base', 'web'],
 
     # always loaded
     'data': [
         'security/security.xml',
         'security/ir.model.access.csv',
+        
         'reports/reports.xml',
         'reports/socio_report.xml',
         'reports/registro_accesos_report.xml',
         'reports/consentimiento_biometrico_report.xml',
         'reports/tipo_socio_report.xml',
+        'reports/registro_xp_report.xml',
+        'reports/temporada_pase_report.xml',
+        'reports/clan_report.xml',
+        
         'views/socios/persona_view.xml',
         'views/socios/socio_view.xml',
         'views/socios/beneficiario_view.xml',
@@ -41,7 +47,17 @@ Long description of module's purpose
         'views/control_accesos/registro_accesos_view.xml',
         'views/turnos/fichaje_view.xml',
         'views/control_accesos/identificacion_acceso_view.xml',
+        'views/gamificacion/mision_view.xml',
+        'views/gamificacion/mision_descubrimiento_view.xml',
+        'views/gamificacion/mision_evento_view.xml',
+        'views/gamificacion/mision_social_view.xml',
+        'views/gamificacion/racha_view.xml',
+        'views/gamificacion/recompensa_view.xml',
+        'views/gamificacion/registro_xp_view.xml',
+        'views/gamificacion/temporada_pase_view.xml',
+        'views/gamificacion/clan_view.xml',
         'views/menu.xml',
+        
         'demo/socios/upoferia.socios.tipo_socio.csv',
         'demo/socios/upoferia.socios.persona.csv',
         'demo/socios/upoferia.socios.socio.csv',
@@ -54,13 +70,33 @@ Long description of module's purpose
         'demo/control_accesos/upoferia.control_accesos.registro_accesos.csv',
         'demo/control_accesos/upoferia.control_accesos.incidencia_puerta.csv',
         'demo/turnos/upoferia.turnos.fichaje.csv',
+        'demo/upoferia.clan.csv',
+        'demo/upoferia.temporada_pase.csv',
+        'demo/upoferia.recompensa.csv',
+        'demo/upoferia.registro_xp.csv',
+        'demo/upoferia.mision.csv',
+        'demo/upoferia.mision_descubrimiento.csv',
+        'demo/upoferia.mision_evento.csv',
+        'demo/upoferia.mision_social.csv',
+        'demo/upoferia.racha.csv',
     ],
     # only loaded in demonstration mode
     'demo': [
-        #'demo/demo.xml',
+
     ],
+    'application': True,    
     'assets': {
         'web.assets_backend': [
+            'upoferia/static/src/gamificacion/nivel_socio.js',
+            'upoferia/static/src/gamificacion/nivel_socio.xml',
+            'upoferia/static/src/gamificacion/estado_mision.js',
+            'upoferia/static/src/gamificacion/estado_mision.xml',
+            'upoferia/static/src/gamificacion/bonificacion_racha.js',
+            'upoferia/static/src/gamificacion/bonificacion_racha.xml',
+            'upoferia/static/src/gamificacion/detalle_mision.js',
+            'upoferia/static/src/gamificacion/detalle_mision.xml',
+            'upoferia/static/src/gamificacion/progreso_nivel.js',
+            'upoferia/static/src/gamificacion/progreso_nivel.xml',
             'upoferia/static/src/js/main.js',
             'upoferia/static/src/js/components/identificacion_acceso.js',
             'upoferia/static/src/xml/identificacion_acceso.xml',
@@ -69,6 +105,5 @@ Long description of module's purpose
             'upoferia/static/src/xml/descriptor_facial.xml',
         ],
     },
-    'application': True,
 }
 
