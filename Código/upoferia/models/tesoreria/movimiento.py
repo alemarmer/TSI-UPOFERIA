@@ -65,7 +65,7 @@ class Movimiento(models.Model):
     empleado_id = fields.Many2one('upoferia.rrhh.empleado', string="Empleado")  # EMPLEADO (dni_empleado)
     # FICHAJE (referencia_nomina): pendiente de que upoferia.turnos.fichaje tenga un Many2one nomina_id
     # hacia upoferia.movimiento; hoy solo tiene referencia_nomina (Char) y el One2many rompería la instalación.
-    # fichaje_ids = fields.One2many('upoferia.turnos.fichaje', 'nomina_id', string="Fichajes retribuidos")
+    fichaje_ids = fields.One2many('upoferia.turnos.fichaje', 'nomina_id', string="Fichajes retribuidos")
 
     _sql_constraints = [
         ('referencia_unique', 'UNIQUE("sReferencia")', 'Ya existe un movimiento con esa referencia.'),
