@@ -5,7 +5,7 @@
 // etiqueta de color. En modo lectura pinta la etiqueta; en modo edición enseña un desplegable
 // con las opciones del campo, para que se pueda seguir cambiando el estado como siempre.
 //
-// Uso en una vista:   <field name="estado" widget="upoferia_estado_badge"/>
+// Uso en una vista:   <field name="sEstado" widget="upoferia_estado_badge"/>
 //
 // Cómo encajan las piezas:
 //   1. Este fichero define la clase del componente y la registra en registry.category("fields").

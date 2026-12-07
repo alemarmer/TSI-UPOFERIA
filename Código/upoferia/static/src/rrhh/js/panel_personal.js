@@ -105,22 +105,22 @@ export class UpoPanelPersonal extends Component {
         // Todas las consultas a la vez
         const [empleados, turnosHoy, turnosSemana, pendientes, ausencias, libres, ocupadas, mantenimiento, sinDevolver] =
             await Promise.all([
-                this.consultar("empleados activos", contar("upoferia.rrhh.empleado", [["activo", "=", true]]), 0),
+                this.consultar("empleados activos", contar("upoferia.rrhh.empleado", [["bActivo", "=", true]]), 0),
                 this.consultar("turnos de hoy", () => this.orm.searchRead(
-                    "upoferia.rrhh.turno", [["fecha", "=", hoyIso]],
-                    ["hora_inicio", "hora_fin", "duracion", "estado", "num_empleados"],
-                    { order: "hora_inicio asc, id asc" }), []),
+                    "upoferia.rrhh.turno", [["dFecha", "=", hoyIso]],
+                    ["fHoraInicio", "fHoraFin", "fDuracion", "sEstado", "iNumEmpleados"],
+                    { order: "fHoraInicio asc, id asc" }), []),
                 this.consultar("turnos de la semana", () => this.orm.searchRead(
-                    "upoferia.rrhh.turno", [["fecha", ">=", fechaIso(lunes)], ["fecha", "<=", fechaIso(domingo)]],
-                    ["fecha", "duracion"]), []),
-                this.consultar("ausencias pendientes", contar("upoferia.rrhh.ausencia", [["estado", "=", "pendiente"]]), 0),
+                    "upoferia.rrhh.turno", [["dFecha", ">=", fechaIso(lunes)], ["dFecha", "<=", fechaIso(domingo)]],
+                    ["dFecha", "fDuracion"]), []),
+                this.consultar("ausencias pendientes", contar("upoferia.rrhh.ausencia", [["sEstado", "=", "pendiente"]]), 0),
                 this.consultar("lista de ausencias", () => this.orm.searchRead(
-                    "upoferia.rrhh.ausencia", [["estado", "=", "pendiente"]], ["display_name"],
+                    "upoferia.rrhh.ausencia", [["sEstado", "=", "pendiente"]], ["display_name"],
                     { limit: 5, order: "id desc" }), []),
-                this.consultar("taquillas disponibles", contar("upoferia.rrhh.taquilla", [["estado", "=", "disponible"]]), 0),
-                this.consultar("taquillas ocupadas", contar("upoferia.rrhh.taquilla", [["estado", "=", "ocupada"]]), 0),
-                this.consultar("taquillas en mantenimiento", contar("upoferia.rrhh.taquilla", [["estado", "=", "mantenimiento"]]), 0),
-                this.consultar("uniformes sin devolver", contar("upoferia.rrhh.entrega_uniforme", [["estado", "=", "entregado"]]), 0),
+                this.consultar("taquillas disponibles", contar("upoferia.rrhh.taquilla", [["sEstado", "=", "disponible"]]), 0),
+                this.consultar("taquillas ocupadas", contar("upoferia.rrhh.taquilla", [["sEstado", "=", "ocupada"]]), 0),
+                this.consultar("taquillas en mantenimiento", contar("upoferia.rrhh.taquilla", [["sEstado", "=", "mantenimiento"]]), 0),
+                this.consultar("uniformes sin devolver", contar("upoferia.rrhh.entrega_uniforme", [["sEstado", "=", "entregado"]]), 0),
             ]);
 
         this.state.empleadosActivos = empleados;
@@ -130,12 +130,12 @@ export class UpoPanelPersonal extends Component {
         this.state.uniformesSinDevolver = sinDevolver;
 
         this.state.turnosHoy = turnosHoy.map((turno) => {
-            const estado = ESTADO_TURNO[turno.estado] || { texto: turno.estado || "", color: "muted" };
+            const estado = ESTADO_TURNO[turno.sEstado] || { texto: turno.sEstado || "", color: "muted" };
             return {
                 id: turno.id,
-                horario: `${horaTexto(turno.hora_inicio)} – ${horaTexto(turno.hora_fin)}`,
-                duracion: horasTexto(turno.duracion),
-                numEmpleados: turno.num_empleados,
+                horario: `${horaTexto(turno.fHoraInicio)} – ${horaTexto(turno.fHoraFin)}`,
+                duracion: horasTexto(turno.fDuracion),
+                numEmpleados: turno.iNumEmpleados,
                 estadoTexto: estado.texto,
                 color: estado.color,
             };
@@ -144,7 +144,7 @@ export class UpoPanelPersonal extends Component {
         // Horas programadas por día de la semana (se suman en el navegador)
         const horasPorFecha = {};
         for (const turno of turnosSemana) {
-            horasPorFecha[turno.fecha] = (horasPorFecha[turno.fecha] || 0) + (turno.duracion || 0);
+            horasPorFecha[turno.dFecha] = (horasPorFecha[turno.dFecha] || 0) + (turno.fDuracion || 0);
         }
         const semana = DIAS_CORTOS.map((letra, i) => {
             const dia = new Date(lunes.getFullYear(), lunes.getMonth(), lunes.getDate() + i);
@@ -200,11 +200,11 @@ export class UpoPanelPersonal extends Component {
     get destinos() {
         const hoyIso = fechaIso(new Date());
         return {
-            empleados: { titulo: "Empleados activos", modelo: "upoferia.rrhh.empleado", dominio: [["activo", "=", true]] },
-            turnos: { titulo: "Turnos de hoy", modelo: "upoferia.rrhh.turno", dominio: [["fecha", "=", hoyIso]] },
-            ausencias: { titulo: "Ausencias pendientes", modelo: "upoferia.rrhh.ausencia", dominio: [["estado", "=", "pendiente"]] },
-            taquillas: { titulo: "Taquillas libres", modelo: "upoferia.rrhh.taquilla", dominio: [["estado", "=", "disponible"]] },
-            uniformes: { titulo: "Uniformes sin devolver", modelo: "upoferia.rrhh.entrega_uniforme", dominio: [["estado", "=", "entregado"]] },
+            empleados: { titulo: "Empleados activos", modelo: "upoferia.rrhh.empleado", dominio: [["bActivo", "=", true]] },
+            turnos: { titulo: "Turnos de hoy", modelo: "upoferia.rrhh.turno", dominio: [["dFecha", "=", hoyIso]] },
+            ausencias: { titulo: "Ausencias pendientes", modelo: "upoferia.rrhh.ausencia", dominio: [["sEstado", "=", "pendiente"]] },
+            taquillas: { titulo: "Taquillas libres", modelo: "upoferia.rrhh.taquilla", dominio: [["sEstado", "=", "disponible"]] },
+            uniformes: { titulo: "Uniformes sin devolver", modelo: "upoferia.rrhh.entrega_uniforme", dominio: [["sEstado", "=", "entregado"]] },
         };
     }
 

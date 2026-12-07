@@ -4,7 +4,7 @@
 // Widget de campo «upoferia_nota_barra»: enseña una nota (campo Float de 0 a 10) como una barra
 // de color con el número al lado. En modo edición enseña una casilla numérica normal.
 //
-// Uso en una vista:   <field name="nota" widget="upoferia_nota_barra"/>
+// Uso en una vista:   <field name="fNota" widget="upoferia_nota_barra"/>
 //
 // Sigue el mismo esquema que el widget de estado: clase + plantilla OWL + CSS + registro en «fields».
 import { Component } from "@odoo/owl";

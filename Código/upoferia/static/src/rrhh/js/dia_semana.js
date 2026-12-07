@@ -5,7 +5,7 @@
 // círculos L M X J V S D con el día elegido resaltado. En modo edición los círculos se pueden
 // pulsar para cambiar de día.
 //
-// Uso en una vista:   <field name="dia_semana" widget="upoferia_dia_semana"/>
+// Uso en una vista:   <field name="sDiaSemana" widget="upoferia_dia_semana"/>
 import { Component } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";

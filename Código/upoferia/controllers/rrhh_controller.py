@@ -91,7 +91,7 @@ def _periodo(desde, hasta):
 def _turnos_del_periodo(desde, hasta):
     """Turnos entre dos fechas, ordenados por fecha y hora de inicio."""
     return request.env['upoferia.rrhh.turno'].search(
-        [('fecha', '>=', desde), ('fecha', '<=', hasta)], order='fecha, hora_inicio, id')
+        [('dFecha', '>=', desde), ('dFecha', '<=', hasta)], order='dFecha, fHoraInicio, id')
 
 
 def _etiquetas(modelo, campo):
@@ -118,16 +118,16 @@ class RrhhController(http.Controller):
         try:
             limite = _entero(limit, 'limit', LIMITE_POR_DEFECTO, 1, LIMITE_MAXIMO)
             desplazamiento = _entero(offset, 'offset', 0, 0, 10 ** 9)
-            roles = _etiquetas('upoferia.rrhh.empleado', 'rol')
+            roles = _etiquetas('upoferia.rrhh.empleado', 'sRol')
 
             # El dominio se construye solo con los filtros que vienen en la URL
             dominio = []
             if rol:
                 if rol not in roles:
                     raise PeticionNoValida('Rol no válido. Valores posibles: %s.' % ', '.join(sorted(roles)))
-                dominio.append(('rol', '=', rol))
+                dominio.append(('sRol', '=', rol))
             if activo not in (None, ''):
-                dominio.append(('activo', '=', _booleano(activo, 'activo')))
+                dominio.append(('bActivo', '=', _booleano(activo, 'activo')))
             if q:
                 dominio.append(('sNombre', 'ilike', q))
 
@@ -141,10 +141,10 @@ class RrhhController(http.Controller):
                 'empleados': [{
                     'id': e.id,
                     'nombre': e.sNombre,
-                    'puesto': e.puesto or '',
-                    'rol': e.rol or '',
-                    'rol_texto': roles.get(e.rol, ''),
-                    'activo': e.activo,
+                    'puesto': e.sPuesto or '',
+                    'rol': e.sRol or '',
+                    'rol_texto': roles.get(e.sRol, ''),
+                    'activo': e.bActivo,
                 } for e in registros],
             })
         except PeticionNoValida as error:
@@ -160,7 +160,7 @@ class RrhhController(http.Controller):
     def turnos(self, desde=None, hasta=None, **kwargs):
         try:
             desde, hasta = _periodo(desde, hasta)
-            estados = _etiquetas('upoferia.rrhh.turno', 'estado')
+            estados = _etiquetas('upoferia.rrhh.turno', 'sEstado')
             turnos = _turnos_del_periodo(desde, hasta)
             return request.make_json_response({
                 'desde': fields.Date.to_string(desde),
@@ -168,15 +168,15 @@ class RrhhController(http.Controller):
                 'total': len(turnos),
                 'turnos': [{
                     'id': t.id,
-                    'fecha': fields.Date.to_string(t.fecha),
-                    'dia': DIAS_SEMANA[t.fecha.weekday()],
-                    'hora_inicio': _hora(t.hora_inicio),
-                    'hora_fin': _hora(t.hora_fin),
-                    'duracion': t.duracion,
-                    'estado': t.estado,
-                    'estado_texto': estados.get(t.estado, ''),
-                    'num_empleados': t.num_empleados,
-                    'empleados': [{'id': e.id, 'nombre': e.sNombre, 'puesto': e.puesto or ''}
+                    'fecha': fields.Date.to_string(t.dFecha),
+                    'dia': DIAS_SEMANA[t.dFecha.weekday()],
+                    'hora_inicio': _hora(t.fHoraInicio),
+                    'hora_fin': _hora(t.fHoraFin),
+                    'duracion': t.fDuracion,
+                    'estado': t.sEstado,
+                    'estado_texto': estados.get(t.sEstado, ''),
+                    'num_empleados': t.iNumEmpleados,
+                    'empleados': [{'id': e.id, 'nombre': e.sNombre, 'puesto': e.sPuesto or ''}
                                   for e in t.empleado_ids],
                 } for t in turnos],
             })
@@ -198,11 +198,11 @@ class RrhhController(http.Controller):
             lunes = referencia - timedelta(days=referencia.weekday())
             domingo = lunes + timedelta(days=6)
 
-            estados = _etiquetas('upoferia.rrhh.turno', 'estado')
+            estados = _etiquetas('upoferia.rrhh.turno', 'sEstado')
             turnos = _turnos_del_periodo(lunes, domingo)
             por_fecha = {}
             for turno in turnos:
-                por_fecha.setdefault(turno.fecha, []).append(turno)
+                por_fecha.setdefault(turno.dFecha, []).append(turno)
 
             # Los siete días de la semana, también los que no tienen turnos
             dias = []
@@ -213,10 +213,10 @@ class RrhhController(http.Controller):
                     'fecha_texto': fecha.strftime('%d/%m'),
                     'es_hoy': fecha == hoy,
                     'turnos': [{
-                        'horario': '%s – %s' % (_hora(t.hora_inicio), _hora(t.hora_fin)),
-                        'estado_texto': estados.get(t.estado, ''),
-                        'color': COLOR_ESTADO.get(t.estado, 'muted'),
-                        'empleados': [{'nombre': e.sNombre or '?', 'puesto': e.puesto or ''}
+                        'horario': '%s – %s' % (_hora(t.fHoraInicio), _hora(t.fHoraFin)),
+                        'estado_texto': estados.get(t.sEstado, ''),
+                        'color': COLOR_ESTADO.get(t.sEstado, 'muted'),
+                        'empleados': [{'nombre': e.sNombre or '?', 'puesto': e.sPuesto or ''}
                                       for e in t.empleado_ids.sorted(lambda e: e.sNombre or '')],
                     } for t in por_fecha.get(fecha, [])],
                 })

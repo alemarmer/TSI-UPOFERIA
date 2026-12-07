@@ -6,7 +6,7 @@
 // Si el campo es editable, en modo edición enseña una casilla numérica normal (en Turno la duración
 // es un campo calculado, así que siempre se ve la barra).
 //
-// Uso en una vista:   <field name="duracion" widget="upoferia_duracion_barra"/>
+// Uso en una vista:   <field name="fDuracion" widget="upoferia_duracion_barra"/>
 //
 // Las clases CSS de la barra (o_upo_barra...) están en css/nota_barra.css: son las mismas.
 import { Component } from "@odoo/owl";
