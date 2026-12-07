@@ -1,0 +1,9 @@
+id,tarea_montaje_id/id,sNumero,dtFechaPrevista,dtFechaRealizada,selEstado,sTipoOperacion,sUbicacionOrigen,sUbicacionDestino
+transporte_1,tarea_montaje_1,T-001,2026-04-01 06:00:00,2026-04-01 06:30:00,entregado,Transferencia interna,Almacén de la asociación,Caseta (Real de la Feria)
+transporte_2,tarea_montaje_3,T-002,2026-04-03 07:00:00,2026-04-03 07:20:00,entregado,Transferencia interna,Almacén de la asociación,Caseta (Real de la Feria)
+transporte_3,tarea_montaje_5,T-003,2026-04-06 08:00:00,2026-04-06 08:45:00,entregado,Recepción de alquiler,Proveedor de iluminación,Caseta (Real de la Feria)
+transporte_4,tarea_montaje_9,T-004,2026-04-24 06:00:00,2026-04-24 06:40:00,entregado,Transferencia interna,Caseta (Real de la Feria),Almacén de la asociación
+transporte_5,tarea_montaje_10,T-005,2026-11-30 07:00:00,2026-11-30 07:30:00,entregado,Transferencia interna,Almacén de la asociación,Caseta
+transporte_6,tarea_montaje_11,T-006,2026-12-07 08:00:00,,en_ruta,Recepción de alquiler,Proveedor de iluminación,Caseta
+transporte_7,tarea_montaje_12,T-007,2026-12-09 09:00:00,,pendiente,Transferencia interna,Almacén de la asociación,Caseta
+transporte_8,tarea_montaje_14,T-008,2027-04-01 06:00:00,,pendiente,Transferencia interna,Almacén de la asociación,Caseta (Real de la Feria)

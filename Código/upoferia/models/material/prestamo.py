@@ -5,7 +5,7 @@ from datetime import timedelta
 
 class Prestamo(models.Model):
 
-    _name = 'upoferia.prestamo'
+    _name = 'upoferia.material.prestamo'
     _description = 'Préstamo de material'
     _rec_name = 'sReferencia'
     _order = 'dFechaInicio desc, id desc'
@@ -23,9 +23,10 @@ class Prestamo(models.Model):
 
     # Relaciones
     # Relaciones con Compras (Pablo)
-    proveedor_id = fields.Many2one('upoferia.proveedor', string='Proveedor')
-    transaccion_id = fields.Many2one('upoferia.transaccion', string='Transacción (contrato)')
-    prestamo_linea_ids = fields.One2many('upoferia.prestamo_linea', 'prestamo_id', string='Líneas')
+    # PENDIENTE DE MERGE (Pablo, Compras): descomentar cuando existan los modelos de proveedor y transacción
+    # proveedor_id = fields.Many2one('upoferia.proveedor', string='Proveedor')
+    # transaccion_id = fields.Many2one('upoferia.transaccion', string='Transacción (contrato)')
+    prestamo_linea_ids = fields.One2many('upoferia.material.prestamo_linea', 'prestamo_id', string='Líneas')
 
     _sql_constraints = [
         ('referencia_unique', 'UNIQUE("sReferencia")', 'Ya existe un préstamo con esa referencia.'),

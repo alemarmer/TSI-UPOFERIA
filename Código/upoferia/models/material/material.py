@@ -4,7 +4,7 @@ from odoo import models, fields, api
 
 class Material(models.Model):
 
-    _name = 'upoferia.material'
+    _name = 'upoferia.material.material'
     _description = 'Material'
     _rec_name = 'sNombre'
     _order = 'sCodigoInterno'
@@ -25,9 +25,9 @@ class Material(models.Model):
     sObservaciones = fields.Text(string='Observaciones')
 
     # Relaciones
-    categoria_material_id = fields.Many2one('upoferia.categoria_material', string='Categoría', required=True)
-    uso_material_ids = fields.One2many('upoferia.uso_material', 'material_id', string='Usos en tareas')
-    prestamo_linea_ids = fields.One2many('upoferia.prestamo_linea', 'material_id', string='Préstamos')
+    categoria_material_id = fields.Many2one('upoferia.material.categoria_material', string='Categoría', required=True)
+    uso_material_ids = fields.One2many('upoferia.material.uso_material', 'material_id', string='Usos en tareas')
+    prestamo_linea_ids = fields.One2many('upoferia.material.prestamo_linea', 'material_id', string='Préstamos')
 
     _sql_constraints = [
         ('codigo_interno_unique', 'UNIQUE("sCodigoInterno")', 'Ya existe un material con ese código interno.'),

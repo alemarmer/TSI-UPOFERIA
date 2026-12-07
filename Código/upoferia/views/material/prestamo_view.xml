@@ -2,8 +2,8 @@
 
   <!-- Vistas de Préstamo -->
   <record id="upoferia_prestamo_list_view" model="ir.ui.view">
-    <field name="name">upoferia.prestamo.list</field>
-    <field name="model">upoferia.prestamo</field>
+    <field name="name">upoferia.material.prestamo.list</field>
+    <field name="model">upoferia.material.prestamo</field>
     <field name="arch" type="xml">
       <list string="Préstamos">
         <field name="sReferencia"/>
@@ -18,8 +18,8 @@
   </record>
 
   <record id="upoferia_prestamo_form_view" model="ir.ui.view">
-    <field name="name">upoferia.prestamo.form</field>
-    <field name="model">upoferia.prestamo</field>
+    <field name="name">upoferia.material.prestamo.form</field>
+    <field name="model">upoferia.material.prestamo</field>
     <field name="arch" type="xml">
       <form string="Préstamo">
         <header>
@@ -36,8 +36,10 @@
               <field name="sReferencia"/>
               <field name="sResponsable"/>
               <field name="fImporte"/>
+              <!-- PENDIENTE DE MERGE (Pablo, Compras):
               <field name="proveedor_id"/>
               <field name="transaccion_id"/>
+              -->
             </group>
             <group string="Fechas">
               <field name="dFechaInicio"/>
@@ -63,8 +65,8 @@
   </record>
 
   <record id="upoferia_prestamo_calendar_view" model="ir.ui.view">
-    <field name="name">upoferia.prestamo.calendar</field>
-    <field name="model">upoferia.prestamo</field>
+    <field name="name">upoferia.material.prestamo.calendar</field>
+    <field name="model">upoferia.material.prestamo</field>
     <field name="arch" type="xml">
       <calendar string="Préstamos" date_start="dFechaInicio" date_stop="dFechaFinPrevista" color="selEstado" mode="month">
         <field name="sReferencia"/>
@@ -74,8 +76,8 @@
   </record>
 
   <record id="upoferia_prestamo_graph_view" model="ir.ui.view">
-    <field name="name">upoferia.prestamo.graph</field>
-    <field name="model">upoferia.prestamo</field>
+    <field name="name">upoferia.material.prestamo.graph</field>
+    <field name="model">upoferia.material.prestamo</field>
     <field name="arch" type="xml">
       <graph string="Importe de préstamos por estado" type="bar">
         <field name="selEstado"/>
@@ -85,8 +87,8 @@
   </record>
 
   <record id="upoferia_prestamo_search_view" model="ir.ui.view">
-    <field name="name">upoferia.prestamo.search</field>
-    <field name="model">upoferia.prestamo</field>
+    <field name="name">upoferia.material.prestamo.search</field>
+    <field name="model">upoferia.material.prestamo</field>
     <field name="arch" type="xml">
       <search>
         <field name="sReferencia"/>
@@ -100,7 +102,7 @@
 
   <record id="upoferia_prestamo_action" model="ir.actions.act_window">
     <field name="name">Préstamos</field>
-    <field name="res_model">upoferia.prestamo</field>
+    <field name="res_model">upoferia.material.prestamo</field>
     <field name="search_view_id" ref="upoferia_prestamo_search_view"/>
     <field name="view_mode">list,form,calendar,graph</field>
     <field name="help" type="html">

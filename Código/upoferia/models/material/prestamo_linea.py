@@ -4,7 +4,7 @@ from odoo import models, fields, api
 
 class PrestamoLinea(models.Model):
 
-    _name = 'upoferia.prestamo_linea'
+    _name = 'upoferia.material.prestamo_linea'
     _description = 'Línea de préstamo'
 
     iCantidad = fields.Integer(string='Cantidad', default=1, help='Unidades prestadas del material')
@@ -16,8 +16,8 @@ class PrestamoLinea(models.Model):
                                            'Estado de devolución', compute='_compute_estado_devolucion', store=True)
 
     # Relaciones
-    prestamo_id = fields.Many2one('upoferia.prestamo', string='Préstamo', required=True)
-    material_id = fields.Many2one('upoferia.material', string='Material', required=True)
+    prestamo_id = fields.Many2one('upoferia.material.prestamo', string='Préstamo', required=True)
+    material_id = fields.Many2one('upoferia.material.material', string='Material', required=True)
 
     _sql_constraints = [
         ('prestamo_material_unique', 'UNIQUE(prestamo_id, material_id)', 'Ese material ya está en el préstamo.'),

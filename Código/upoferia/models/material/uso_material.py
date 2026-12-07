@@ -4,15 +4,15 @@ from odoo import models, fields, api
 
 class UsoMaterial(models.Model):
 
-    _name = 'upoferia.uso_material'
+    _name = 'upoferia.material.uso_material'
     _description = 'Uso de material en una tarea'
 
     iCantidad = fields.Integer(string='Cantidad', default=1, help='Unidades del material que usa la tarea')
     sObservaciones = fields.Text(string='Observaciones')
 
     # Relaciones
-    material_id = fields.Many2one('upoferia.material', string='Material', required=True)
-    tarea_montaje_id = fields.Many2one('upoferia.tarea_montaje', string='Tarea de montaje', required=True)
+    material_id = fields.Many2one('upoferia.material.material', string='Material', required=True)
+    tarea_montaje_id = fields.Many2one('upoferia.montaje.tarea_montaje', string='Tarea de montaje', required=True)
     plan_montaje_id = fields.Many2one(related='tarea_montaje_id.plan_montaje_id', string='Plan de montaje', store=True)
 
     _sql_constraints = [

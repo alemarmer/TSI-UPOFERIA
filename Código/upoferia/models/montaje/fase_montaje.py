@@ -4,7 +4,7 @@ from odoo import models, fields, api
 
 class FaseMontaje(models.Model):
 
-    _name = 'upoferia.fase_montaje'
+    _name = 'upoferia.montaje.fase_montaje'
     _description = 'Fase de montaje'
     _rec_name = 'sNombre'
     _order = 'plan_montaje_id, iSecuencia, id'
@@ -14,8 +14,8 @@ class FaseMontaje(models.Model):
     sDescripcion = fields.Text(string='Descripción')
 
     # Relaciones
-    plan_montaje_id = fields.Many2one('upoferia.plan_montaje', string='Plan de montaje', required=True)
-    tarea_montaje_ids = fields.One2many('upoferia.tarea_montaje', 'fase_montaje_id', string='Tareas')
+    plan_montaje_id = fields.Many2one('upoferia.montaje.plan_montaje', string='Plan de montaje', required=True)
+    tarea_montaje_ids = fields.One2many('upoferia.montaje.tarea_montaje', 'fase_montaje_id', string='Tareas')
 
     _sql_constraints = [
         ('nombre_plan_unique', 'UNIQUE(plan_montaje_id, "sNombre")', 'Ya existe una fase con ese nombre en este plan.'),

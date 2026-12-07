@@ -2,8 +2,8 @@
 
   <!-- Vistas de Transporte -->
   <record id="upoferia_transporte_list_view" model="ir.ui.view">
-    <field name="name">upoferia.transporte.list</field>
-    <field name="model">upoferia.transporte</field>
+    <field name="name">upoferia.montaje.transporte.list</field>
+    <field name="model">upoferia.montaje.transporte</field>
     <field name="arch" type="xml">
       <list string="Transportes">
         <field name="sNumero"/>
@@ -18,8 +18,8 @@
   </record>
 
   <record id="upoferia_transporte_form_view" model="ir.ui.view">
-    <field name="name">upoferia.transporte.form</field>
-    <field name="model">upoferia.transporte</field>
+    <field name="name">upoferia.montaje.transporte.form</field>
+    <field name="model">upoferia.montaje.transporte</field>
     <field name="arch" type="xml">
       <form string="Transporte">
         <header>
@@ -45,8 +45,8 @@
   </record>
 
   <record id="upoferia_transporte_kanban_view" model="ir.ui.view">
-    <field name="name">upoferia.transporte.kanban</field>
-    <field name="model">upoferia.transporte</field>
+    <field name="name">upoferia.montaje.transporte.kanban</field>
+    <field name="model">upoferia.montaje.transporte</field>
     <field name="arch" type="xml">
       <kanban default_group_by="selEstado" quick_create="false">
         <templates>
@@ -65,7 +65,7 @@
 
   <record id="upoferia_transporte_action" model="ir.actions.act_window">
     <field name="name">Transportes</field>
-    <field name="res_model">upoferia.transporte</field>
+    <field name="res_model">upoferia.montaje.transporte</field>
     <field name="view_mode">kanban,list,form</field>
     <field name="help" type="html">
       <p class="o_view_nocontent_smiling_face">Crea el primer transporte</p>

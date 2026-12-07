@@ -1,0 +1,11 @@
+id,plan_montaje_id/id,sNombre,iSecuencia,sDescripcion
+fase_montaje_1,plan_montaje_1,Estructura,1,"Estructura metálica, suelo y toldos de la caseta"
+fase_montaje_2,plan_montaje_1,Instalación eléctrica,2,Cuadro eléctrico e iluminación interior
+fase_montaje_3,plan_montaje_1,Decoración,3,"Farolillos, flores y mantones"
+fase_montaje_4,plan_montaje_2,Retirada de decoración,1,Retirar y guardar la decoración
+fase_montaje_5,plan_montaje_2,Desmontaje de estructura,2,"Desmontar toldos, suelo y estructura"
+fase_montaje_6,plan_montaje_3,Iluminación navideña,1,Guirnaldas de luces y focos del escenario para la zambombá y el coro
+fase_montaje_7,plan_montaje_3,Decoración navideña,2,Belén y decoración de la barra
+fase_montaje_8,plan_montaje_4,Estructura,1,"Estructura metálica, suelo y toldos de la caseta"
+fase_montaje_9,plan_montaje_4,Instalación eléctrica,2,Cuadro eléctrico e iluminación interior
+fase_montaje_10,plan_montaje_4,Decoración,3,"Farolillos, flores y mantones"

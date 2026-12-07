@@ -2,8 +2,8 @@
 
   <!-- Vistas de Plan de montaje -->
   <record id="upoferia_plan_montaje_list_view" model="ir.ui.view">
-    <field name="name">upoferia.plan_montaje.list</field>
-    <field name="model">upoferia.plan_montaje</field>
+    <field name="name">upoferia.montaje.plan_montaje.list</field>
+    <field name="model">upoferia.montaje.plan_montaje</field>
     <field name="arch" type="xml">
       <list string="Planes de montaje">
         <field name="sNombre"/>
@@ -17,8 +17,8 @@
   </record>
 
   <record id="upoferia_plan_montaje_form_view" model="ir.ui.view">
-    <field name="name">upoferia.plan_montaje.form</field>
-    <field name="model">upoferia.plan_montaje</field>
+    <field name="name">upoferia.montaje.plan_montaje.form</field>
+    <field name="model">upoferia.montaje.plan_montaje</field>
     <field name="arch" type="xml">
       <form string="Plan de montaje">
         <header>
@@ -31,7 +31,7 @@
               <field name="sNombre"/>
               <field name="sEdicion"/>
               <field name="sResponsable"/>
-              <field name="zona_caseta_id"/>
+              <!-- PENDIENTE DE MERGE (Antonio, Caseta): <field name="zona_caseta_id"/> -->
             </group>
             <group string="Fechas">
               <field name="dFechaInicio"/>
@@ -55,8 +55,8 @@
   </record>
 
   <record id="upoferia_plan_montaje_calendar_view" model="ir.ui.view">
-    <field name="name">upoferia.plan_montaje.calendar</field>
-    <field name="model">upoferia.plan_montaje</field>
+    <field name="name">upoferia.montaje.plan_montaje.calendar</field>
+    <field name="model">upoferia.montaje.plan_montaje</field>
     <field name="arch" type="xml">
       <calendar string="Planes de montaje" date_start="dFechaInicio" date_stop="dFechaFin" color="selEstado" mode="month">
         <field name="sNombre"/>
@@ -67,7 +67,7 @@
 
   <record id="upoferia_plan_montaje_action" model="ir.actions.act_window">
     <field name="name">Planes de montaje</field>
-    <field name="res_model">upoferia.plan_montaje</field>
+    <field name="res_model">upoferia.montaje.plan_montaje</field>
     <field name="view_mode">list,form,calendar</field>
     <field name="help" type="html">
       <p class="o_view_nocontent_smiling_face">Crea el primer plan de montaje</p>

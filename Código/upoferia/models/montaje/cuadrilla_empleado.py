@@ -4,13 +4,13 @@ from odoo import models, fields, api
 
 class CuadrillaEmpleado(models.Model):
 
-    _name = 'upoferia.cuadrilla_empleado'
+    _name = 'upoferia.montaje.cuadrilla_empleado'
     _description = 'Miembro de cuadrilla'
 
     bEsJefe = fields.Boolean(string='Es jefe', default=False, help='Una cuadrilla solo puede tener un jefe')
 
     # Relaciones
-    cuadrilla_id = fields.Many2one('upoferia.cuadrilla', string='Cuadrilla', required=True)
+    cuadrilla_id = fields.Many2one('upoferia.montaje.cuadrilla', string='Cuadrilla', required=True)
     empleado_id = fields.Many2one('upoferia.rrhh.empleado', string='Empleado', required=True)
 
     _sql_constraints = [

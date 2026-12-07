@@ -1,0 +1,18 @@
+id,fase_montaje_id/id,cuadrilla_id/id,sNombre,dFechaInicio,dFechaLimite,fHorasPrevistas,selPrioridad,selEstado
+tarea_montaje_1,fase_montaje_1,cuadrilla_1,Montar estructura metálica,2026-04-01,2026-04-02,16,alta,hecha
+tarea_montaje_2,fase_montaje_1,cuadrilla_1,Colocar suelo de tarima,2026-04-02,2026-04-03,10,alta,hecha
+tarea_montaje_3,fase_montaje_1,cuadrilla_1,Montar toldos,2026-04-03,2026-04-04,8,media,hecha
+tarea_montaje_4,fase_montaje_2,cuadrilla_2,Instalar cuadro eléctrico,2026-04-05,2026-04-06,6,alta,hecha
+tarea_montaje_5,fase_montaje_2,cuadrilla_2,Colocar iluminación interior,2026-04-06,2026-04-07,8,media,hecha
+tarea_montaje_6,fase_montaje_3,cuadrilla_3,Colgar farolillos,2026-04-08,2026-04-10,6,media,hecha
+tarea_montaje_7,fase_montaje_3,cuadrilla_3,Decorar con flores y mantones,2026-04-10,2026-04-12,5,baja,hecha
+tarea_montaje_8,fase_montaje_4,cuadrilla_3,Retirar farolillos y decoración,2026-04-20,2026-04-21,6,media,hecha
+tarea_montaje_9,fase_montaje_5,cuadrilla_1,Desmontar estructura,2026-04-21,2026-04-24,16,alta,hecha
+tarea_montaje_10,fase_montaje_6,cuadrilla_2,Colocar guirnaldas de luces,2026-11-30,2026-12-02,6,media,hecha
+tarea_montaje_11,fase_montaje_6,cuadrilla_2,Instalar focos del escenario,2026-12-05,2026-12-08,4,alta,en_curso
+tarea_montaje_12,fase_montaje_7,cuadrilla_3,Montar el belén,2026-12-09,2026-12-11,5,media,pendiente
+tarea_montaje_13,fase_montaje_7,cuadrilla_3,Decorar la barra,2026-12-10,2026-12-12,3,baja,pendiente
+tarea_montaje_14,fase_montaje_8,cuadrilla_1,Montar estructura metálica,2027-04-01,2027-04-02,16,alta,pendiente
+tarea_montaje_15,fase_montaje_8,cuadrilla_1,Montar toldos,2027-04-03,2027-04-04,8,media,pendiente
+tarea_montaje_16,fase_montaje_9,cuadrilla_2,Instalar cuadro eléctrico,2027-04-05,2027-04-06,6,alta,pendiente
+tarea_montaje_17,fase_montaje_10,cuadrilla_3,Colgar farolillos,2027-04-08,2027-04-10,6,media,pendiente

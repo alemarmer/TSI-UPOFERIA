@@ -5,7 +5,7 @@ from datetime import timedelta
 
 class PlanMontaje(models.Model):
 
-    _name = 'upoferia.plan_montaje'
+    _name = 'upoferia.montaje.plan_montaje'
     _description = 'Plan de montaje'
     _rec_name = 'sNombre'
 
@@ -21,8 +21,9 @@ class PlanMontaje(models.Model):
 
     # Relaciones
     # Relación con Caseta e instalaciones (Antonio)
-    zona_caseta_id = fields.Many2one('upoferia.zona_caseta', string='Zona de caseta')
-    fase_montaje_ids = fields.One2many('upoferia.fase_montaje', 'plan_montaje_id', string='Fases')
+    # PENDIENTE DE MERGE (Antonio, Caseta): descomentar cuando exista el modelo de zona de caseta
+    # zona_caseta_id = fields.Many2one('upoferia.zona_caseta', string='Zona de caseta')
+    fase_montaje_ids = fields.One2many('upoferia.montaje.fase_montaje', 'plan_montaje_id', string='Fases')
 
     _sql_constraints = [
         ('nombre_unique', 'UNIQUE("sNombre")', 'Ya existe un plan de montaje con ese nombre.'),

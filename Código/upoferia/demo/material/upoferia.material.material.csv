@@ -1,0 +1,12 @@
+id,categoria_material_id/id,sCodigoInterno,sNombre,selTipoPropiedad,iCantidadTotal,selEstadoConservacion,dFechaAdquisicion,sObservaciones
+material_1,categoria_material_2,M-001,Silla plegable de madera,propio,120,bueno,2022-03-15,
+material_2,categoria_material_3,M-002,Mesa de tijera,propio,25,bueno,2022-03-15,
+material_3,categoria_material_3,M-003,Mesa alta de barra,alquilado,6,nuevo,2026-03-25,Se alquilan para cada feria
+material_4,categoria_material_5,M-004,Farolillo de papel,propio,200,regular,2019-04-01,Revisar los rotos antes de colgarlos
+material_5,categoria_material_4,M-005,Guirnalda de bombillas LED,propio,30,bueno,2023-03-10,
+material_6,categoria_material_4,M-006,Foco halógeno,alquilado,8,nuevo,2026-03-25,Se alquilan para la feria y para Navidad
+material_7,categoria_material_5,M-007,Mantón de Manila,propio,12,bueno,2020-04-05,
+material_8,categoria_material_6,M-008,Toldo de lona,fijo,4,regular,2018-03-01,
+material_9,categoria_material_6,M-009,Tarima de madera,fijo,40,bueno,2018-03-01,
+material_10,categoria_material_4,M-010,Cuadro eléctrico portátil,alquilado,1,nuevo,2026-03-28,
+material_11,categoria_material_7,M-011,Figuras del belén,propio,25,bueno,2021-11-20,Guardadas en cajas en el almacén

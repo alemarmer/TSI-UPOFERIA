@@ -1,6 +1,0 @@
-id,sNumero,dtFechaPrevista,dtFechaRealizada,selEstado,sTipoOperacion,sUbicacionOrigen,sUbicacionDestino,tarea_montaje_id/id
-transporte_1,T-001,2027-04-01 06:00:00,2027-04-01 06:30:00,entregado,Transferencia interna,Almacén de la asociación,Caseta (Real de la Feria),tarea_montaje_1
-transporte_2,T-002,2027-04-03 07:00:00,2027-04-03 07:20:00,entregado,Transferencia interna,Almacén de la asociación,Caseta (Real de la Feria),tarea_montaje_3
-transporte_3,T-003,2027-04-05 08:00:00,,en_ruta,Transferencia interna,Proveedor de iluminación,Caseta (Real de la Feria),tarea_montaje_5
-transporte_4,T-004,2027-04-06 07:00:00,,pendiente,Transferencia interna,Almacén de la asociación,Caseta (Real de la Feria),tarea_montaje_6
-transporte_5,T-005,2027-04-20 06:00:00,,pendiente,Transferencia interna,Caseta (Real de la Feria),Almacén de la asociación,tarea_montaje_9

@@ -1,6 +1,0 @@
-id,prestamo_id/id,material_id/id,iCantidad,iCantidadDevuelta
-prestamo_linea_1,prestamo_1,material_3,6,0
-prestamo_linea_2,prestamo_1,material_6,8,0
-prestamo_linea_3,prestamo_2,material_10,1,1
-prestamo_linea_4,prestamo_2,material_2,10,10
-prestamo_linea_5,prestamo_3,material_1,30,0

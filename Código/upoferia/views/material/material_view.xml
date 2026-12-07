@@ -2,8 +2,8 @@
 
   <!-- Vistas de Material -->
   <record id="upoferia_material_list_view" model="ir.ui.view">
-    <field name="name">upoferia.material.list</field>
-    <field name="model">upoferia.material</field>
+    <field name="name">upoferia.material.material.list</field>
+    <field name="model">upoferia.material.material</field>
     <field name="arch" type="xml">
       <list string="Materiales">
         <field name="sCodigoInterno"/>
@@ -17,8 +17,8 @@
   </record>
 
   <record id="upoferia_material_form_view" model="ir.ui.view">
-    <field name="name">upoferia.material.form</field>
-    <field name="model">upoferia.material</field>
+    <field name="name">upoferia.material.material.form</field>
+    <field name="model">upoferia.material.material</field>
     <field name="arch" type="xml">
       <form string="Material">
         <header>
@@ -65,8 +65,8 @@
   </record>
 
   <record id="upoferia_material_graph_view" model="ir.ui.view">
-    <field name="name">upoferia.material.graph</field>
-    <field name="model">upoferia.material</field>
+    <field name="name">upoferia.material.material.graph</field>
+    <field name="model">upoferia.material.material</field>
     <field name="arch" type="xml">
       <graph string="Cantidad de material por categoría" type="bar">
         <field name="categoria_material_id"/>
@@ -77,8 +77,8 @@
   </record>
 
   <record id="upoferia_material_pivot_view" model="ir.ui.view">
-    <field name="name">upoferia.material.pivot</field>
-    <field name="model">upoferia.material</field>
+    <field name="name">upoferia.material.material.pivot</field>
+    <field name="model">upoferia.material.material</field>
     <field name="arch" type="xml">
       <pivot string="Resumen de material">
         <field name="categoria_material_id" type="row"/>
@@ -90,7 +90,7 @@
 
   <record id="upoferia_material_action" model="ir.actions.act_window">
     <field name="name">Materiales</field>
-    <field name="res_model">upoferia.material</field>
+    <field name="res_model">upoferia.material.material</field>
     <field name="view_mode">list,form,graph,pivot</field>
     <field name="help" type="html">
       <p class="o_view_nocontent_smiling_face">Crea el primer material</p>

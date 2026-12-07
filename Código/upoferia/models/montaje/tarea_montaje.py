@@ -5,7 +5,7 @@ from datetime import timedelta
 
 class TareaMontaje(models.Model):
 
-    _name = 'upoferia.tarea_montaje'
+    _name = 'upoferia.montaje.tarea_montaje'
     _description = 'Tarea de montaje'
     _rec_name = 'sNombre'
 
@@ -23,12 +23,12 @@ class TareaMontaje(models.Model):
                                  'Estado', default='pendiente')
 
     # Relaciones
-    fase_montaje_id = fields.Many2one('upoferia.fase_montaje', string='Fase', required=True)
+    fase_montaje_id = fields.Many2one('upoferia.montaje.fase_montaje', string='Fase', required=True)
     # el plan se obtiene a través de la fase (cadena Plan -> Fase -> Tarea)
     plan_montaje_id = fields.Many2one(related='fase_montaje_id.plan_montaje_id', string='Plan de montaje', store=True)
-    cuadrilla_id = fields.Many2one('upoferia.cuadrilla', string='Cuadrilla')
-    transporte_ids = fields.One2many('upoferia.transporte', 'tarea_montaje_id', string='Transportes')
-    uso_material_ids = fields.One2many('upoferia.uso_material', 'tarea_montaje_id', string='Material utilizado')
+    cuadrilla_id = fields.Many2one('upoferia.montaje.cuadrilla', string='Cuadrilla')
+    transporte_ids = fields.One2many('upoferia.montaje.transporte', 'tarea_montaje_id', string='Transportes')
+    uso_material_ids = fields.One2many('upoferia.material.uso_material', 'tarea_montaje_id', string='Material utilizado')
 
     _sql_constraints = [
         ('nombre_fase_unique', 'UNIQUE(fase_montaje_id, "sNombre")', 'Ya existe una tarea con ese nombre en esta fase.'),

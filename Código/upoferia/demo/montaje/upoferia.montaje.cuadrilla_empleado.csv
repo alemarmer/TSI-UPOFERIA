@@ -1,0 +1,8 @@
+id,cuadrilla_id/id,empleado_id/id,bEsJefe
+cuadrilla_empleado_1,cuadrilla_1,empleado_4,1
+cuadrilla_empleado_2,cuadrilla_1,empleado_5,0
+cuadrilla_empleado_3,cuadrilla_2,empleado_4,1
+cuadrilla_empleado_4,cuadrilla_2,empleado_2,0
+cuadrilla_empleado_5,cuadrilla_3,empleado_1,1
+cuadrilla_empleado_6,cuadrilla_3,empleado_2,0
+cuadrilla_empleado_7,cuadrilla_4,empleado_3,1

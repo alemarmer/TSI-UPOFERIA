@@ -14,13 +14,13 @@ class GestorMaterial extends Component {
             activeId: false,
         })
         this.orm = useService("orm")
-        this.model = "upoferia.material"
+        this.model = "upoferia.material.material"
         this.campos = ["sCodigoInterno", "sNombre", "categoria_material_id", "iCantidadTotal"]
         this.searchInput = useRef("search-input")
 
         onWillStart(async () => {
             await this.getAllMateriales()
-            this.state.categoriaList = await this.orm.searchRead("upoferia.categoria_material", [], ["sNombre"])
+            this.state.categoriaList = await this.orm.searchRead("upoferia.material.categoria_material", [], ["sNombre"])
         })
     }
 
