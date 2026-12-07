@@ -62,5 +62,5 @@ class Mision(models.Model):
                 dias_transcurridos = (hoy - racha.fecha_inicio).days
                 if 0 <= dias_transcurridos < racha.duracion:
                     xp = int(round(record.exp_adquirida * racha.multiplicador_exp))
-        record.completada = True
-        record.registro_xp_id.sumar_xp(xp)
+            record.completada = True
+            record.registro_xp_id.sumar_xp(xp)      
