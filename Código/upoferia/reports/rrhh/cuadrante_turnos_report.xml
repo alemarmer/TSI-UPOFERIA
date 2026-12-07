@@ -5,7 +5,7 @@
     abre el asistente del periodo, y su botón «Imprimir cuadrante» lo emite)
     - Es la rejilla de IF-19: una tabla por semana (lunes a domingo) con los empleados en las filas, los días en
       las columnas y en cada celda el horario de sus turnos; al final, las horas de cada empleado en el periodo.
-      El listado de turnos por día es el otro informe de IF-19: reports/turnos_periodo_report.xml.
+      El listado de turnos por día es el otro informe de IF-19: reports/rrhh/turnos_periodo_report.xml.
     - Acción del informe (ir.actions.report) + plantilla QWeb + CSS propio dentro de la plantilla.
     - Se lanza desde el asistente upoferia.rrhh.cuadrante_wizard, que pasa el periodo en «data».
     - Los datos salen de models/rrhh/informe_cuadrante_turnos.py (modelo abstracto report.upoferia.upoferia_cuadrante_turnos_template).

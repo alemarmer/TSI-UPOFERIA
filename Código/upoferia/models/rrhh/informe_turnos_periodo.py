@@ -9,7 +9,7 @@ IF-19: turnos de un periodo con los empleados asignados.
 
 La rejilla empleados × días es el otro documento de IF-19 (informe_cuadrante_turnos.py), de donde se
 importan las funciones auxiliares que comparten los dos. La plantilla QWeb de este informe está en
-reports/turnos_periodo_report.xml.
+reports/rrhh/turnos_periodo_report.xml.
 """
 from datetime import timedelta
 
