@@ -1,0 +1,9 @@
+id,material_id/id,tarea_montaje_id/id,iCantidad,sObservaciones
+uso_material_1,material_9,tarea_montaje_2,40,
+uso_material_2,material_8,tarea_montaje_3,4,
+uso_material_3,material_10,tarea_montaje_4,1,
+uso_material_4,material_5,tarea_montaje_5,30,
+uso_material_5,material_6,tarea_montaje_5,8,Para la zona de baile
+uso_material_6,material_4,tarea_montaje_6,150,
+uso_material_7,material_7,tarea_montaje_7,12,
+uso_material_8,material_4,tarea_montaje_8,150,

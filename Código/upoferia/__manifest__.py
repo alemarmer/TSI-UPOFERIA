@@ -4,7 +4,7 @@
 
     'summary': "Gestión del modulo de UPOFERIA",
 
-    'description': """Gestion de tesoreria: movimientos, cuotas, presupuestos, cajas, cuentas bancarias, metodos de pago, tickets y productos de barra.""",
+    'description': """Gestion de tesoreria (movimientos, cuotas, presupuestos, cajas, cuentas bancarias, metodos de pago, tickets y productos de barra) y de montaje y material (cuadrillas, planes de montaje, transportes, material y prestamos).""",
 
     'author': "TSI - UPOFERIA",
     'website': "https://www.upo.es",
@@ -28,6 +28,11 @@
         'reports/tesoreria/presupuesto_report.xml',
         'reports/tesoreria/cuota_report.xml',
         'reports/tesoreria/ticket_report.xml',
+        # Informes de Montaje y Material - Elias
+        'reports/reports.xml',
+        'reports/prestamo_report.xml',
+        'reports/plan_montaje_report.xml',
+        'reports/material_report.xml',
         # Tesorería - Carlos
         'views/tesoreria/movimiento_view.xml',
         'views/tesoreria/cuota_view.xml',
@@ -45,10 +50,36 @@
         'views/tesoreria/tipo_producto_view.xml',
         'views/tesoreria/tarifa_view.xml',
         'views/tesoreria/carta_template.xml',
-        # Menús (al final: referencian las acciones)
+        # Montaje y Material - Elias
+        'views/views.xml',
+        'views/templates.xml',
+        'views/cuadrilla_views.xml',
+        'views/plan_montaje_views.xml',
+        'views/fase_montaje_views.xml',
+        'views/tarea_montaje_views.xml',
+        'views/transporte_views.xml',
+        # Material y préstamos
+        'views/categoria_material_views.xml',
+        'views/material_views.xml',
+        'views/uso_material_views.xml',
+        'views/prestamo_views.xml',
+        'views/prestamo_linea_views.xml',
+        # Menús (al final: referencian las acciones). Primero el raíz común (menu.xml)
         'views/menu.xml',
+        'views/menu_montaje_material.xml',
         # Corrige datos antiguos al actualizar el módulo - Carlos
         'data/tesoreria/actualizar_datos.xml',
+        # Datos de prueba de Montaje y Material - Elias (en orden de dependencias)
+        'demo/upoferia.cuadrilla.csv',
+        'demo/upoferia.plan_montaje.csv',
+        'demo/upoferia.fase_montaje.csv',
+        'demo/upoferia.tarea_montaje.csv',
+        'demo/upoferia.transporte.csv',
+        'demo/upoferia.categoria_material.csv',
+        'demo/upoferia.material.csv',
+        'demo/upoferia.uso_material.csv',
+        'demo/upoferia.prestamo.csv',
+        'demo/upoferia.prestamo_linea.csv',
     ],
     'assets': {
         # Componentes OWL (static/src/components/<componente>/)

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_upoferia_prestamo_report" model="ir.actions.report">
+        <field name="name">Informe de préstamo</field>
+        <field name="model">upoferia.prestamo</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">upoferia.upoferia_prestamo_template</field>
+        <field name="print_report_name">'Préstamo - %s' % (object.sReferencia)</field>
+        <field name="binding_model_id" ref="model_upoferia_prestamo" />
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_upoferia_plan_montaje_report" model="ir.actions.report">
+        <field name="name">Informe de plan de montaje</field>
+        <field name="model">upoferia.plan_montaje</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">upoferia.upoferia_plan_montaje_template</field>
+        <field name="print_report_name">'Plan de montaje - %s' % (object.sNombre)</field>
+        <field name="binding_model_id" ref="model_upoferia_plan_montaje" />
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="action_upoferia_material_report" model="ir.actions.report">
+        <field name="name">Informe de material</field>
+        <field name="model">upoferia.material</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">upoferia.upoferia_material_template</field>
+        <field name="print_report_name">'Material - %s' % (object.sCodigoInterno)</field>
+        <field name="binding_model_id" ref="model_upoferia_material" />
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

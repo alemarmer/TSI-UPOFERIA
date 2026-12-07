@@ -1,0 +1,7 @@
+id,sNombre,padre_id/id
+categoria_material_1,Mobiliario,
+categoria_material_2,Sillas,categoria_material_1
+categoria_material_3,Mesas,categoria_material_1
+categoria_material_4,Iluminación,
+categoria_material_5,Decoración,
+categoria_material_6,Estructura,

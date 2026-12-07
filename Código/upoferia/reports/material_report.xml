@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="upoferia_material_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>[<span t-field="o.sCodigoInterno" />] <span t-field="o.sNombre" /></h2>
+                        <table class="table table-sm" style="margin-top: 20px;">
+                            <tr>
+                                <td><strong>Categoría: </strong> <span t-field="o.categoria_material_id" /></td>
+                                <td><strong>Tipo de propiedad: </strong> <span t-field="o.selTipoPropiedad" /></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cantidad total: </strong> <span t-field="o.iCantidadTotal" /></td>
+                                <td><strong>Estado de conservación: </strong> <span t-field="o.selEstadoConservacion" /></td>
+                            </tr>
+                            <tr>
+                                <td colspan="2"><strong>Fecha de adquisición: </strong> <span t-field="o.dFechaAdquisicion" /></td>
+                            </tr>
+                        </table>
+                        <p t-if="o.sObservaciones"><strong>Observaciones: </strong> <span t-field="o.sObservaciones" /></p>
+
+                        <h4 style="margin-top: 30px;">Tareas en las que se usa</h4>
+                        <p t-if="not o.uso_material_ids">No se usa en ninguna tarea.</p>
+                        <table t-if="o.uso_material_ids" class="table">
+                            <thead>
+                                <tr>
+                                    <th>Plan</th>
+                                    <th>Tarea</th>
+                                    <th>Cantidad</th>
+                                    <th>Observaciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.uso_material_ids" t-as="uso">
+                                    <tr>
+                                        <td><span t-field="uso.plan_montaje_id" /></td>
+                                        <td><span t-field="uso.tarea_montaje_id" /></td>
+                                        <td><span t-field="uso.iCantidad" /></td>
+                                        <td><span t-field="uso.sObservaciones" /></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <h4 style="margin-top: 30px;">Préstamos</h4>
+                        <p t-if="not o.prestamo_linea_ids">No ha estado en ningún préstamo.</p>
+                        <table t-if="o.prestamo_linea_ids" class="table">
+                            <thead>
+                                <tr>
+                                    <th>Préstamo</th>
+                                    <th>Cantidad</th>
+                                    <th>Devuelta</th>
+                                    <th>Estado de devolución</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.prestamo_linea_ids" t-as="linea">
+                                    <tr>
+                                        <td><span t-field="linea.prestamo_id" /></td>
+                                        <td><span t-field="linea.iCantidad" /></td>
+                                        <td><span t-field="linea.iCantidadDevuelta" /></td>
+                                        <td><span t-field="linea.selEstadoDevolucion" /></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
