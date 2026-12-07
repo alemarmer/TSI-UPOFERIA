@@ -18,7 +18,7 @@
                 <field name="sDireccionCiudad"/>
                 <field name="sDireccionCodigoPostal"/>
                 <field name="tipo_socio_id"/>
-                <field name="clan_id.sName"/>
+                <field name="clan_id"/>
                 <field name="bTieneRostro" readonly="1" widget="boolean"/>
                 <field name="binImagenQR" widget="binary" filename="sQrNombre"/>
             </list>

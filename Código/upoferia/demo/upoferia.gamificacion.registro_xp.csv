@@ -1,4 +1,6 @@
-id,socio_id/id,temporada_pase_id/id
-registro_xp_1,socio_1,temporada_pase_1
-registro_xp_2,socio_2,temporada_pase_1
-registro_xp_3,socio_3,temporada_pase_1
+id,socio_id/id,temporada_pase_id/id,iXpGanada,iExperienciaAcumulada,premio_id/id,recompensa_ids/id
+registro_xp_1,socio_1,temporada_pase_1,180,180,recompensa_1,
+registro_xp_2,socio_2,temporada_pase_1,100,100,,
+registro_xp_3,socio_1,temporada_pase_2,60,240,recompensa_1,recompensa_2
+registro_xp_4,socio_2,temporada_pase_2,120,220,recompensa_1,recompensa_2
+registro_xp_5,socio_3,temporada_pase_2,0,0,,

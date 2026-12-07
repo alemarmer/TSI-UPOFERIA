@@ -1,2 +1,3 @@
 id,sNombre,dFechaInicio,dFechaFin,clan_ids/id
-temporada_pase_1,Feria de prueba 2026,2026-12-01,2026-12-31,"clan_1,clan_2,clan_3"
+temporada_pase_1,Feria de Abril 2026,2026-04-13,2026-04-19,"clan_1,clan_2"
+temporada_pase_2,Pase de Navidad 2026,2026-12-01,2026-12-31,"clan_1,clan_2,clan_3"

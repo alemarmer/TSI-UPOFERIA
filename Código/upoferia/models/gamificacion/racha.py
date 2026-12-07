@@ -2,7 +2,7 @@ from odoo import models, fields, api
 
 class Racha(models.Model):
 
-    _name = 'upoferia.racha'
+    _name = 'upoferia.gamificacion.racha'
     _description = 'Racha de experiencia del socio'
 
     MULTIPLICADOR_MAX = 5.0
@@ -13,7 +13,7 @@ class Racha(models.Model):
     dFechaInicio = fields.Date(string="Fecha de inicio", required=True, default=fields.Date.context_today)
 
     # Relaciones
-    registro_xp_id = fields.Many2one('upoferia.registro_xp', string="Registro de experiencia", required=True,
+    registro_xp_id = fields.Many2one('upoferia.gamificacion.registro_xp', string="Registro de experiencia", required=True,
                                      ondelete='cascade')
 
     _sql_constraints = [

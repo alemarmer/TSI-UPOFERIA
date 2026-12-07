@@ -3,7 +3,7 @@
     <!-- Vista Lista -->
     <record id="upoferia_gamificacion_mision_list_view" model="ir.ui.view">
         <field name="name">upoferia.gamificacion.mision.list</field>
-        <field name="model">upoferia.mision</field>
+        <field name="model">upoferia.gamificacion.mision</field>
         <field name="arch" type="xml">
             <list string="Misiones">
                 <field name="sTitulo"/>
@@ -18,7 +18,7 @@
     <!-- Vista Formulario -->
     <record id="upoferia_gamificacion_mision_form_view" model="ir.ui.view">
         <field name="name">upoferia.gamificacion.mision.form</field>
-        <field name="model">upoferia.mision</field>
+        <field name="model">upoferia.gamificacion.mision</field>
         <field name="arch" type="xml">
             <form string="Misiones">
                 <header>
@@ -46,7 +46,7 @@
     <!-- Vista Calendario -->
     <record id="upoferia_gamificacion_mision_calendar_view" model="ir.ui.view">
         <field name="name">upoferia.gamificacion.mision.calendar</field>
-        <field name="model">upoferia.mision</field>
+        <field name="model">upoferia.gamificacion.mision</field>
         <field name="arch" type="xml">
             <calendar string="Vencimiento de misiones" date_start="dFechaMax">
                 <field name="sTitulo"/>
@@ -58,7 +58,7 @@
     <!-- Vista de búsqueda -->
     <record id="upoferia_gamificacion_mision_search_view" model="ir.ui.view">
         <field name="name">upoferia.gamificacion.mision.search</field>
-        <field name="model">upoferia.mision</field>
+        <field name="model">upoferia.gamificacion.mision</field>
         <field name="arch" type="xml">
             <search string="Buscar misiones">
                 <field name="sTitulo"/>
@@ -72,7 +72,7 @@
     <!-- Acción de Ventana -->
     <record id="upoferia_gamificacion_mision_action" model="ir.actions.act_window">
         <field name="name">Misiones</field>
-        <field name="res_model">upoferia.mision</field>
+        <field name="res_model">upoferia.gamificacion.mision</field>
         <field name="view_mode">list,form,calendar</field>
         <field name="search_view_id" ref="upoferia_gamificacion_mision_search_view"/>
         <field name="help" type="html">

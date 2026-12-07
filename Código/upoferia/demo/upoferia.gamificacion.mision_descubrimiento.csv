@@ -1,2 +1,5 @@
 id,mision_id/id,sTipoBusqueda,sArsenal
-mision_descubrimiento_1,mision_1,lugar,Busca la caseta junto a la entrada principal.
+mision_descubrimiento_1,mision_1,lugar,Está en la calle Pascual Márquez junto a la portada.
+mision_descubrimiento_2,mision_4,lugar,Está en la calle Pascual Márquez junto a la portada.
+mision_descubrimiento_3,mision_7,objeto,Pista: mira detrás de la barra.
+mision_descubrimiento_4,mision_12,objeto,Pista: mira detrás de la barra.

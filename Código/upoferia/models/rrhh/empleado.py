@@ -38,6 +38,7 @@ class Empleado(models.Model):
     formacion_ids = fields.One2many('upoferia.rrhh.formacion_empleado', 'empleado_id', string="Formación")
     turno_ids = fields.Many2many('upoferia.rrhh.turno', 'upoferia_rrhh_empleado_turno_rel', 'empleado_id', 'turno_id',
                               string="Turnos asignados")
+    fichaje_ids = fields.One2many('upoferia.turnos.fichaje', 'empleado_id', string="Fichajes del empleado")
 
     # Calculados
     taquilla_actual_id = fields.Many2one('upoferia.rrhh.taquilla', string="Taquilla actual", compute='_compute_taquilla_actual')

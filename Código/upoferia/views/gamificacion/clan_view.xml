@@ -3,7 +3,7 @@
     <!-- Vista Lista -->
     <record id="upoferia_gamificacion_clan_list_view" model="ir.ui.view">
         <field name="name">upoferia.gamificacion.clan.list</field>
-        <field name="model">upoferia.clan</field>
+        <field name="model">upoferia.gamificacion.clan</field>
         <field name="arch" type="xml">
             <list string="Clanes">
                 <field name="sNombre"/>
@@ -16,7 +16,7 @@
     <!-- Vista Formulario -->
     <record id="upoferia_gamificacion_clan_form_view" model="ir.ui.view">
         <field name="name">upoferia.gamificacion.clan.form</field>
-        <field name="model">upoferia.clan</field>
+        <field name="model">upoferia.gamificacion.clan</field>
         <field name="arch" type="xml">
             <form string="Clanes">
                 <sheet>
@@ -35,7 +35,7 @@
     <!-- Vista Gráfico -->
     <record id="upoferia_gamificacion_clan_graph_view" model="ir.ui.view">
         <field name="name">upoferia.gamificacion.clan.graph</field>
-        <field name="model">upoferia.clan</field>
+        <field name="model">upoferia.gamificacion.clan</field>
         <field name="arch" type="xml">
             <graph string="Experiencia por clan" type="bar">
                 <field name="sNombre" type="row"/>
@@ -47,7 +47,7 @@
     <!-- Vista de búsqueda -->
     <record id="upoferia_gamificacion_clan_search_view" model="ir.ui.view">
         <field name="name">upoferia.gamificacion.clan.search</field>
-        <field name="model">upoferia.clan</field>
+        <field name="model">upoferia.gamificacion.clan</field>
         <field name="arch" type="xml">
             <search string="Buscar clanes">
                 <field name="sNombre"/>
@@ -60,7 +60,7 @@
     <!-- Acción de Ventana -->
     <record id="upoferia_gamificacion_clan_action" model="ir.actions.act_window">
         <field name="name">Clanes</field>
-        <field name="res_model">upoferia.clan</field>
+        <field name="res_model">upoferia.gamificacion.clan</field>
         <field name="view_mode">list,form,graph</field>
         <field name="search_view_id" ref="upoferia_gamificacion_clan_search_view"/>
         <field name="help" type="html">

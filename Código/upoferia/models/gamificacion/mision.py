@@ -2,7 +2,7 @@ from odoo import models, fields, api
 
 class Mision(models.Model):
 
-    _name = 'upoferia.mision'
+    _name = 'upoferia.gamificacion.mision'
     _description = 'Misión del pase de feria'
     _rec_name = 'sTitulo'
 
@@ -13,7 +13,7 @@ class Mision(models.Model):
     bCompletada = fields.Boolean(string="Completada", default=False, copy=False)
 
     # Relaciones
-    registro_xp_id = fields.Many2one('upoferia.registro_xp', string="Registro de experiencia", required=True,
+    registro_xp_id = fields.Many2one('upoferia.gamificacion.registro_xp', string="Registro de experiencia", required=True,
                                      ondelete='cascade')
 
     _sql_constraints = [
@@ -38,8 +38,8 @@ class Mision(models.Model):
         """Una misión es de un único tipo: descubrimiento, evento o social. Lo llaman los tres subtipos."""
         for record in self:
             total = sum(self.env[modelo].search_count([('mision_id', '=', record.id)])
-                        for modelo in ('upoferia.mision_descubrimiento', 'upoferia.mision_evento',
-                                       'upoferia.mision_social'))
+                        for modelo in ('upoferia.gamificacion.mision_descubrimiento', 'upoferia.gamificacion.mision_evento',
+                                       'upoferia.gamificacion.mision_social'))
             if total > 1:
                 raise models.ValidationError('La misión «%s» solo puede ser de un tipo.' % record.sTitulo)
 

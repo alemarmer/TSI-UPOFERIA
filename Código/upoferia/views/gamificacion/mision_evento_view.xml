@@ -3,7 +3,7 @@
     <!-- Vista Lista -->
     <record id="upoferia_gamificacion_mision_evento_list_view" model="ir.ui.view">
         <field name="name">upoferia.gamificacion.mision_evento.list</field>
-        <field name="model">upoferia.mision_evento</field>
+        <field name="model">upoferia.gamificacion.mision_evento</field>
         <field name="arch" type="xml">
             <list string="Misiones de Evento">
                 <field name="mision_id"/>
@@ -16,7 +16,7 @@
     <!-- Vista Formulario -->
     <record id="upoferia_gamificacion_mision_evento_form_view" model="ir.ui.view">
         <field name="name">upoferia.gamificacion.mision_evento.form</field>
-        <field name="model">upoferia.mision_evento</field>
+        <field name="model">upoferia.gamificacion.mision_evento</field>
         <field name="arch" type="xml">
             <form string="Misiones de Evento">
                 <header>
@@ -41,7 +41,7 @@
         <!-- Vista Calendar --> 
     <record id="upoferia_gamificacion_mision_evento_calendar_view" model="ir.ui.view">
         <field name="name">upoferia.gamificacion.mision_evento.calendar</field>
-        <field name="model">upoferia.mision_evento</field>
+        <field name="model">upoferia.gamificacion.mision_evento</field>
         <field name="arch" type="xml">  
             <calendar string="Misiones de Evento" date_start="dFecha">
                 <field name="mision_id"/>
@@ -53,7 +53,7 @@
     <!-- Vista de búsqueda -->
     <record id="upoferia_gamificacion_mision_evento_search_view" model="ir.ui.view">
         <field name="name">upoferia.gamificacion.mision_evento.search</field>
-        <field name="model">upoferia.mision_evento</field>
+        <field name="model">upoferia.gamificacion.mision_evento</field>
         <field name="arch" type="xml">
             <search string="Buscar misiones de evento">
                 <field name="sTitulo"/>
@@ -67,7 +67,7 @@
     <!-- Acción de Ventana -->
     <record id="upoferia_gamificacion_mision_evento_action" model="ir.actions.act_window">
         <field name="name">Misiones de Evento</field>
-        <field name="res_model">upoferia.mision_evento</field>
+        <field name="res_model">upoferia.gamificacion.mision_evento</field>
         <field name="view_mode">list,form,calendar</field>
         <field name="search_view_id" ref="upoferia_gamificacion_mision_evento_search_view"/>
         <field name="help" type="html">

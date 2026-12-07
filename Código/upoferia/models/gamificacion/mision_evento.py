@@ -3,12 +3,12 @@ from odoo import models, fields, api
 
 class MisionEvento(models.Model):
 
-    _name = 'upoferia.mision_evento'
+    _name = 'upoferia.gamificacion.mision_evento'
     _description = 'Misión de evento'
-    _inherits = {'upoferia.mision': 'mision_id'}
+    _inherits = {'upoferia.gamificacion.mision': 'mision_id'}
     _rec_name = 'sTitulo'
 
-    mision_id = fields.Many2one('upoferia.mision', string="Misión", required=True, ondelete='cascade')
+    mision_id = fields.Many2one('upoferia.gamificacion.mision', string="Misión", required=True, ondelete='cascade')
     sTipoEvento = fields.Selection([('actuacion', 'Actuación'), ('concurso', 'Concurso'),
                                     ('fiesta', 'Fiesta'), ('otro', 'Otro')], string="Tipo de evento")
     dFecha = fields.Date(string="Fecha del evento")
@@ -25,8 +25,8 @@ class MisionEvento(models.Model):
     def _check_fecha_en_temporada(self):
         for record in self:
             temporada = record.registro_xp_id.temporada_pase_id
-            if record.dFecha and not (temporada.fecha_inicio <= record.dFecha <= temporada.fecha_fin):
-                raise models.ValidationError('La fecha del evento debe estar dentro de la temporada «%s».' % temporada.nombre)
+            if record.dFecha and not (temporada.dFechaInicio <= record.dFecha <= temporada.dFechaFin):
+                raise models.ValidationError('La fecha del evento debe estar dentro de la temporada «%s».' % temporada.sNombre)
 
     @api.onchange('dFecha')
     def onchange_dFecha(self):

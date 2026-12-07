@@ -3,7 +3,7 @@
     <!-- Vista Lista -->
     <record id="upoferia_gamificacion_recompensa_list_view" model="ir.ui.view">
         <field name="name">upoferia.gamificacion.recompensa.list</field>
-        <field name="model">upoferia.recompensa</field>
+        <field name="model">upoferia.gamificacion.recompensa</field>
         <field name="arch" type="xml">
             <list string="Recompensas">
                 <field name="sNombre"/>
@@ -17,7 +17,7 @@
     <!-- Vista Formulario -->
     <record id="upoferia_gamificacion_recompensa_form_view" model="ir.ui.view">
         <field name="name">upoferia.gamificacion.recompensa.form</field>
-        <field name="model">upoferia.recompensa</field>
+        <field name="model">upoferia.gamificacion.recompensa</field>
         <field name="arch" type="xml">
             <form string="Recompensas">
                 <sheet>
@@ -35,7 +35,7 @@
     <!-- Vista de búsqueda -->
     <record id="upoferia_gamificacion_recompensa_search_view" model="ir.ui.view">
         <field name="name">upoferia.gamificacion.recompensa.search</field>
-        <field name="model">upoferia.recompensa</field>
+        <field name="model">upoferia.gamificacion.recompensa</field>
         <field name="arch" type="xml">
             <search string="Buscar recompensas">
                 <field name="sNombre"/>
@@ -51,7 +51,7 @@
     <!-- Vista Gráfico -->
     <record id="upoferia_gamificacion_recompensa_graph_view" model="ir.ui.view">
         <field name="name">upoferia.gamificacion.recompensa.graph</field>
-        <field name="model">upoferia.recompensa</field>
+        <field name="model">upoferia.gamificacion.recompensa</field>
         <field name="arch" type="xml">
             <graph string="Recompensas por nivel" type="bar">
                 <field name="iNivelRequerido" type="row"/>
@@ -62,7 +62,7 @@
     <!-- Acción de Ventana -->
     <record id="upoferia_gamificacion_recompensa_action" model="ir.actions.act_window">
         <field name="name">Recompensas</field>
-        <field name="res_model">upoferia.recompensa</field>
+        <field name="res_model">upoferia.gamificacion.recompensa</field>
         <field name="view_mode">list,form,graph</field>
         <field name="search_view_id" ref="upoferia_gamificacion_recompensa_search_view"/>
         <field name="help" type="html">

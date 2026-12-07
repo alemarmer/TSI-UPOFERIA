@@ -3,12 +3,12 @@ from odoo import models, fields, api
 
 class MisionSocial(models.Model):
 
-    _name = 'upoferia.mision_social'
+    _name = 'upoferia.gamificacion.mision_social'
     _description = 'Misión social'
-    _inherits = {'upoferia.mision': 'mision_id'}
+    _inherits = {'upoferia.gamificacion.mision': 'mision_id'}
     _rec_name = 'sTitulo'
 
-    mision_id = fields.Many2one('upoferia.mision', string="Misión", required=True, ondelete='cascade')
+    mision_id = fields.Many2one('upoferia.gamificacion.mision', string="Misión", required=True, ondelete='cascade')
     sTipoReto = fields.Selection([('invitar', 'Invitar amigos'), ('clan', 'Reunir al clan'),
                                   ('coincidir', 'Coincidir en la caseta')], string="Tipo de reto")
     iContadorPersonas = fields.Integer(string="Personas a reunir", default=2,

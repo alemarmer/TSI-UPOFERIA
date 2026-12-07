@@ -1,2 +1,6 @@
 id,mision_id/id,sTipoReto,iContadorPersonas
-mision_social_1,mision_3,clan,3
+mision_social_1,mision_3,invitar,3
+mision_social_2,mision_6,clan,4
+mision_social_3,mision_9,clan,3
+mision_social_4,mision_11,coincidir,2
+mision_social_5,mision_14,invitar,1

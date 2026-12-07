@@ -1,4 +1,4 @@
-id,sNombre
-clan_1,Familia Fernández
-clan_2,Familia Moreno
-clan_3,Los Béticos
+id,sNombre,dFechaCreacion,lider_id/id,socio_ids/id
+clan_1,Familia Fernández,2026-03-20,socio_1,socio_1
+clan_2,Familia Moreno,2026-03-28,socio_2,socio_2
+clan_3,Los Béticos,2026-11-15,socio_3,socio_3

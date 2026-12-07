@@ -3,7 +3,7 @@
     <!-- Vista Lista -->
     <record id="upoferia_gamificacion_mision_social_list_view" model="ir.ui.view">
         <field name="name">upoferia.gamificacion.mision_social.list</field>
-        <field name="model">upoferia.mision_social</field>
+        <field name="model">upoferia.gamificacion.mision_social</field>
         <field name="arch" type="xml">
             <list string="Misiones Sociales">
                 <field name="mision_id"/>
@@ -16,7 +16,7 @@
     <!-- Vista Formulario -->
     <record id="upoferia_gamificacion_mision_social_form_view" model="ir.ui.view">
         <field name="name">upoferia.gamificacion.mision_social.form</field>
-        <field name="model">upoferia.mision_social</field>
+        <field name="model">upoferia.gamificacion.mision_social</field>
         <field name="arch" type="xml">
             <form string="Misiones Sociales">
                 <header>
@@ -41,7 +41,7 @@
     <!-- Vista de búsqueda -->
     <record id="upoferia_gamificacion_mision_social_search_view" model="ir.ui.view">
         <field name="name">upoferia.gamificacion.mision_social.search</field>
-        <field name="model">upoferia.mision_social</field>
+        <field name="model">upoferia.gamificacion.mision_social</field>
         <field name="arch" type="xml">
             <search string="Buscar misiones sociales">
                 <field name="sTitulo"/>
@@ -55,7 +55,7 @@
     <!-- Vista Gráfico -->
     <record id="upoferia_gamificacion_mision_social_graph_view" model="ir.ui.view">
         <field name="name">upoferia.gamificacion.mision_social.graph</field>
-        <field name="model">upoferia.mision_social</field>
+        <field name="model">upoferia.gamificacion.mision_social</field>
         <field name="arch" type="xml">
             <graph string="Misiones sociales por tipo de reto" type="bar">
                 <field name="sTipoReto" type="row"/>
@@ -66,7 +66,7 @@
     <!-- Acción de Ventana -->
     <record id="upoferia_gamificacion_mision_social_action" model="ir.actions.act_window">
         <field name="name">Misiones Sociales</field>
-        <field name="res_model">upoferia.mision_social</field>
+        <field name="res_model">upoferia.gamificacion.mision_social</field>
         <field name="view_mode">list,form,graph</field>
         <field name="search_view_id" ref="upoferia_gamificacion_mision_social_search_view"/>
         <field name="help" type="html">

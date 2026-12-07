@@ -3,7 +3,7 @@ from odoo import models, fields, api
 
 class RegistroXp(models.Model):
 
-    _name = 'upoferia.registro_xp'
+    _name = 'upoferia.gamificacion.registro_xp'
     _description = 'Registro de experiencia de un socio en una temporada'
 
     XP_POR_NIVEL = 100  # Provisional hasta cerrar TA-18
@@ -15,14 +15,14 @@ class RegistroXp(models.Model):
     iProgresoNivel = fields.Integer(string="Progreso al siguiente nivel", compute="_compute_progreso_nivel")
     
     # Relaciones
-    temporada_pase_id = fields.Many2one('upoferia.temporada_pase', string="Temporada", required=True,
+    temporada_pase_id = fields.Many2one('upoferia.gamificacion.temporada_pase', string="Temporada", required=True,
                                         ondelete='cascade')
     socio_id = fields.Many2one('upoferia.socios.socio', string="Socio", required=True, ondelete='cascade')
     premio_id = fields.Many2one('upoferia.gamificacion.recompensa', string="Premio obtenido")   
     clan_id = fields.Many2one(related='socio_id.clan_id', string="Clan", store=True)
-    mision_ids = fields.One2many('upoferia.mision', 'registro_xp_id', string="Misiones")
-    racha_ids = fields.One2many('upoferia.racha', 'registro_xp_id', string="Rachas")
-    recompensa_ids = fields.Many2many('upoferia.recompensa', 'upoferia_registro_xp_recompensa_rel',
+    mision_ids = fields.One2many('upoferia.gamificacion.mision', 'registro_xp_id', string="Misiones")
+    racha_ids = fields.One2many('upoferia.gamificacion.racha', 'registro_xp_id', string="Rachas")
+    recompensa_ids = fields.Many2many('upoferia.gamificacion.recompensa', 'upoferia_registro_xp_recompensa_rel',
                                       'registro_xp_id', 'recompensa_id', string="Recompensas pendientes")
 
     _sql_constraints = [
@@ -69,5 +69,5 @@ class RegistroXp(models.Model):
             xp_obtenida = round(cantidad * multiplicador)
             record.write({'iXpGanada': record.iXpGanada + xp_obtenida, 
                           'iExperienciaAcumulada': record.iExperienciaAcumulada + xp_obtenida,})
-            nuevas = self.env['upoferia.recompensa'].search([('iNivelRequerido', '>', nivel_anterior), ('iNivelRequerido', '<=', record.iNivel)])
+            nuevas = self.env['upoferia.gamificacion.recompensa'].search([('iNivelRequerido', '>', nivel_anterior), ('iNivelRequerido', '<=', record.iNivel)])
             record.recompensa_ids = [fields.Command.link(r.id) for r in nuevas]

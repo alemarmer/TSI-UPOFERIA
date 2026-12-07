@@ -10,7 +10,7 @@ class Fichaje(models.Model):
     
     sReferenciaNomina = fields.Char("Referencia a la nomina del trabajador")
     
-    empleado_id = fields.Many2one('upoferia.rrhh.empleado', string="Empleado", required=True)
+    empleado_id = fields.Many2one('upoferia.rrhh.empleado', string="Empleado")
     
     @api.constrains('dFechaTurno')
     def _check_fecha_turno(self):

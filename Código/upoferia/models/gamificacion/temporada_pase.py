@@ -4,7 +4,7 @@ from datetime import timedelta
 
 class TemporadaPase(models.Model):
 
-    _name = 'upoferia.temporada_pase'
+    _name = 'upoferia.gamificacion.temporada_pase'
     _description = 'Temporada del pase de feria'
     _rec_name = 'sNombre'
 
@@ -13,8 +13,8 @@ class TemporadaPase(models.Model):
     dFechaFin = fields.Date(string="Fecha de fin", required=True)
 
     # Relaciones
-    registro_xp_ids = fields.One2many('upoferia.registro_xp', 'temporada_pase_id', string="Registros de experiencia")
-    clan_ids = fields.Many2many('upoferia.clan', 'upoferia_clan_temporada_pase_rel',
+    registro_xp_ids = fields.One2many('upoferia.gamificacion.registro_xp', 'temporada_pase_id', string="Registros de experiencia")
+    clan_ids = fields.Many2many('upoferia.gamificacion.clan', 'upoferia_clan_temporada_pase_rel',
                                 'temporada_pase_id', 'clan_id', string="Clanes participantes")
 
     _sql_constraints = [

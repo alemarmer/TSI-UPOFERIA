@@ -2,7 +2,7 @@ from odoo import models, fields, api
 
 class Recompensa(models.Model):
 
-    _name = 'upoferia.recompensa'
+    _name = 'upoferia.gamificacion.recompensa'
     _description = 'Recompensa del pase de feria'
     _rec_name = 'sNombre'
 
@@ -12,7 +12,7 @@ class Recompensa(models.Model):
                                      help="Nivel del pase que hay que alcanzar para obtenerla")
 
     # Relaciones
-    registro_xp_ids = fields.Many2many('upoferia.registro_xp', 'upoferia_registro_xp_recompensa_rel',
+    registro_xp_ids = fields.Many2many('upoferia.gamificacion.registro_xp', 'upoferia_registro_xp_recompensa_rel',
                                        'recompensa_id', 'registro_xp_id', string="Pendiente de canjear en")
 
     _sql_constraints = [
