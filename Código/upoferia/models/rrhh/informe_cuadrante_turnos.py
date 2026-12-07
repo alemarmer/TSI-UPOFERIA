@@ -1,4 +1,4 @@
-# Autor: Juanjo (Personal - RRHH y Turnos)
+# -*- coding: utf-8 -*-
 """Datos del informe IF-19 «Cuadrante de turnos» (definido en el Anexo II): la rejilla.
 
 IF-19 se imprime en dos documentos, los dos desde el asistente del periodo (cuadrante_wizard.py):

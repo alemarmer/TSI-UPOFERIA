@@ -1,4 +1,4 @@
-# Autor: Juanjo (Personal - RRHH y Turnos)
+# -*- coding: utf-8 -*-
 """Datos del informe IF-19 «Turnos por día» (definido en el Anexo II): el listado.
 
 IF-19: turnos de un periodo con los empleados asignados.

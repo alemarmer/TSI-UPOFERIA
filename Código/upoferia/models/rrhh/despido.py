@@ -1,4 +1,4 @@
-# Autor: Juanjo (Personal - RRHH y Turnos)
+# -*- coding: utf-8 -*-
 from odoo import models, fields, api
 
 # Propuesta de cálculo para TA-20 (pendiente de validar por el equipo): días de salario por año trabajado

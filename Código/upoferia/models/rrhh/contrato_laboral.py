@@ -1,4 +1,4 @@
-# Autor: Juanjo (Personal - RRHH y Turnos)
+# -*- coding: utf-8 -*-
 from odoo import models, fields, api
 from datetime import timedelta
 

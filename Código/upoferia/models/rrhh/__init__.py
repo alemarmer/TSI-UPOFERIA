@@ -1,4 +1,4 @@
-# Autor: Juanjo (Personal - RRHH y Turnos)
+# -*- coding: utf-8 -*-
 # -*- coding: utf-8 -*-
 
 from . import empleado

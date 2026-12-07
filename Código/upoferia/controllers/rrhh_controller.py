@@ -1,4 +1,4 @@
-# Autor: Juanjo (Personal - RRHH y Turnos)
+# -*- coding: utf-8 -*-
 """Controladores web de Personal (RRHH y Turnos).
 
 Un controlador es una clase de Python que responde a direcciones web (URL) de Odoo. Aquí hay tres rutas
