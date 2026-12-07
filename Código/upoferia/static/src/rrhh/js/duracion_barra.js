@@ -14,7 +14,7 @@ import { registry } from "@web/core/registry";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
 
 // Máximo de horas que puede sumar un empleado en un día (el modelo Turno valida este mismo
-// límite con MAX_HORAS_DIA en models/RRHH/turno.py)
+// límite con MAX_HORAS_DIA en models/rrhh/turno.py)
 const HORAS_MAXIMAS_DIA = 12;
 
 export class UpoDuracionBarra extends Component {

@@ -8,7 +8,7 @@
       El listado de turnos por día es el otro informe de IF-19: report/RRHH/turnos_periodo_report.xml.
     - Acción del informe (ir.actions.report) + plantilla QWeb + CSS propio dentro de la plantilla.
     - Se lanza desde el asistente upoferia.rrhh.cuadrante_wizard, que pasa el periodo en «data».
-    - Los datos salen de models/RRHH/informe_cuadrante_turnos.py (modelo abstracto report.upoferia.report_cuadrante_turnos).
+    - Los datos salen de models/rrhh/informe_cuadrante_turnos.py (modelo abstracto report.upoferia.report_cuadrante_turnos).
     - El CSS está escrito para wkhtmltopdf (el motor que usa Odoo para el PDF): tablas, bloques en línea y
       colores planos; sin flexbox, grid ni variables CSS porque su motor de renderizado es antiguo.
 -->
