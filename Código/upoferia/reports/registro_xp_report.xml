@@ -45,7 +45,7 @@
                         <h2>Informe de gamificación</h2>
                         <p>
                             <strong>Socio:</strong>
-                            <span t-field="o.socio_id"/>
+                            <span t-field="o.socio_id.sNombre"/>
                         </p>
                         <p>
                             <strong>Temporada:</strong>
