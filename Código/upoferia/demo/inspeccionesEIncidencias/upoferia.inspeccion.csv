@@ -1,8 +1,0 @@
-id,sReferencia,caseta_id/id,sTipo,sOrganismo,dFecha,sEstado,sResultado,microchip/id,sDocumento
-inspeccion_1,INS-2026-001,caseta_1,seguridad,"Ayuntamiento de Sevilla",2026-11-28,realizada,favorable_condiciones,,acta_ins_2026_001.pdf
-inspeccion_2,INS-2026-002,caseta_2,sanitaria,"Distrito Sanitario Sevilla",2026-11-30,realizada,desfavorable,,
-inspeccion_3,INS-2026-003,caseta_3,aforo,"Ayuntamiento de Sevilla",2026-12-01,realizada,favorable,,
-inspeccion_4,INS-2026-004,caseta_4,seguridad,"Bomberos de Sevilla",2026-11-20,cancelada,,,
-inspeccion_5,INS-2027-001,caseta_1,electrica,"Ayuntamiento de Sevilla",2027-04-10,programada,,,
-inspeccion_6,INS-2027-002,caseta_4,estructural,"Ayuntamiento de Sevilla",2027-04-12,programada,,,
-inspeccion_7,INS-2027-003,caseta_1,veterinaria,"Delegación de Fiestas Mayores",2027-04-20,programada,,caballo_1,

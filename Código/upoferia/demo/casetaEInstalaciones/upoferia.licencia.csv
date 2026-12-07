@@ -1,8 +1,0 @@
-id,sNumeroExpediente,caseta_id/id,sTipo,sOrganismo,sEstado,dFechaConcesion,dFechaCaducidad,num_registro/id,sDocumento
-licencia_1,EXP-2026/0101,caseta_1,apertura,"Ayuntamiento de Sevilla",concedida,2026-11-02,2027-05-31,,licencia_apertura_rebujito.pdf
-licencia_2,EXP-2026/0102,caseta_1,musica,"Ayuntamiento de Sevilla",solicitada,,,,
-licencia_3,EXP-2026/0103,caseta_2,apertura,"Ayuntamiento de Sevilla",concedida,2026-11-05,2027-05-31,,licencia_apertura_pecera.pdf
-licencia_4,EXP-2025/0187,caseta_2,sanitaria,"Distrito Sanitario Sevilla",concedida,2025-04-01,2025-05-15,,
-licencia_5,EXP-2026/0105,caseta_1,carruaje,"Delegación de Fiestas Mayores",concedida,2026-11-20,2027-04-30,carruaje_1,
-licencia_6,EXP-2026/0106,caseta_3,apertura,"Ayuntamiento de Sevilla",denegada,,,,
-licencia_7,EXP-2026/0107,caseta_4,apertura,"Ayuntamiento de Sevilla",concedida,2026-11-12,2027-05-31,,

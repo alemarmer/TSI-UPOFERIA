@@ -1,6 +1,0 @@
-id,sCodigo,sNombre,sDescripcion
-tipo_transaccion_1,PED,"Pedido","Pedido de material o servicios a un proveedor"
-tipo_transaccion_2,ALB,"Albarán","Entrega de lo pedido"
-tipo_transaccion_3,FAC,"Factura","Factura del proveedor"
-tipo_transaccion_4,ABO,"Abono","Devolución o rectificación de una factura"
-tipo_transaccion_5,CON,"Contrato","Contrato con un proveedor"

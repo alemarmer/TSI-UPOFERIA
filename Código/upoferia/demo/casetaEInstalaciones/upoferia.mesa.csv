@@ -1,7 +1,0 @@
-id,iNumero,iCapacidad,zona_id/id
-mesa_1,1,10,zona_caseta_1
-mesa_2,2,8,zona_caseta_1
-mesa_3,3,6,zona_caseta_4
-mesa_4,4,12,zona_caseta_4
-mesa_5,5,8,zona_caseta_6
-mesa_6,6,4,

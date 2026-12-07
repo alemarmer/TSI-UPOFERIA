@@ -1,8 +1,0 @@
-id,sNombre,iColor,padre_id/id
-categoria_proveedor_1,"Bebidas",1,
-categoria_proveedor_2,"Cerveza",3,categoria_proveedor_1
-categoria_proveedor_3,"Refrescos",4,categoria_proveedor_1
-categoria_proveedor_4,"Hielo",8,
-categoria_proveedor_5,"Alimentación",2,
-categoria_proveedor_6,"Sonido e iluminación",5,
-categoria_proveedor_7,"Decoración y montaje",9,

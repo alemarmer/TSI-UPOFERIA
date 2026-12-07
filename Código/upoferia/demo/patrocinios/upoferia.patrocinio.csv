@@ -1,6 +1,0 @@
-id,marca_id/id,evento_id/id,sTipoAportacion,fImporteAportacion
-patrocinio_1,marca_1,evento_2,economica,1500.0
-patrocinio_2,marca_1,evento_3,economica,600.0
-patrocinio_3,marca_2,evento_5,economica,800.0
-patrocinio_4,marca_3,evento_2,especie,0.0
-patrocinio_5,marca_4,evento_6,especie,0.0

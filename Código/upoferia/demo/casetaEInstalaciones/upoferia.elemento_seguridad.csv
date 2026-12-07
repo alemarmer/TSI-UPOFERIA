@@ -1,9 +1,0 @@
-id,sNumeroSerie,sNombre,caseta_id/id,dFechaAsignacion,fCoste,sTipo,dFechaUltimaRevision,dFechaProximaRevision
-elemento_seguridad_1,EXT-2026-0001,"Extintor de CO2 de 5 kg",caseta_1,2026-11-15,85.0,extintor,2025-10-15,2026-10-15
-elemento_seguridad_2,BOT-2026-0001,"Botiquín de primeros auxilios",caseta_1,2026-11-15,40.0,botiquin,2026-11-20,2027-05-20
-elemento_seguridad_3,EXT-2026-0002,"Extintor de polvo ABC de 6 kg",caseta_2,2026-11-18,60.0,extintor,2026-11-10,2027-11-10
-elemento_seguridad_4,LUZ-2026-0001,"Luz de emergencia de la salida",caseta_2,2026-11-18,35.0,luz_emergencia,2025-11-20,2026-11-20
-elemento_seguridad_5,DET-2026-0001,"Detector de humo de la cocina",caseta_2,2026-11-18,25.0,detector_humo,2026-09-01,2027-09-01
-elemento_seguridad_6,EXT-2026-0003,"Extintor de CO2 de 2 kg",caseta_3,2026-11-20,55.0,extintor,2026-11-25,2027-11-25
-elemento_seguridad_7,SEN-2026-0001,"Señal de evacuación",caseta_4,2026-11-22,12.0,senal_evacuacion,2026-06-01,2027-06-01
-elemento_seguridad_8,MAN-2026-0001,"Manta ignífuga de la cocina",caseta_3,2026-11-20,30.0,manta_ignifuga,2025-04-01,2026-04-01

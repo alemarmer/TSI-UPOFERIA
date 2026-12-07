@@ -1,5 +1,0 @@
-id,sNombre,sCalle,sNumero,iModulos,iAforoAutorizado,fHoraApertura,fHoraCierre
-caseta_1,"El Rebujito","Pascual Márquez",45-47,3,350,13.0,4.0
-caseta_2,"La Pecera","Antonio Bienvenida",12,2,250,13.0,3.0
-caseta_3,"Los Remolinos","Juan Belmonte",7,2,200,12.5,3.5
-caseta_4,"Er Tío Pepe","Gitanillo de Triana",20,1,120,13.0,2.0

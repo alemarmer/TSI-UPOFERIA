@@ -1,5 +1,0 @@
-id,sCodigoLlave,sTipo,sDescripcion
-llave_1,LL-MAESTRA,maestra,"Llave maestra de todas las taquillas"
-llave_2,LL-T-001,original,"Taquilla del personal de barra"
-llave_3,LL-T-002,original,"Taquilla del personal de cocina"
-llave_4,LL-T-003,original,"Taquilla de los camareros"

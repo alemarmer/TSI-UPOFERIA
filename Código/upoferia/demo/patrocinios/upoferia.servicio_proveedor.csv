@@ -1,6 +1,0 @@
-id,servicio_id/id,proveedor_id/id,fPrecioTarifa
-servicio_proveedor_1,servicio_1,proveedor_4,250.0
-servicio_proveedor_2,servicio_2,proveedor_4,180.0
-servicio_proveedor_3,servicio_5,proveedor_4,60.0
-servicio_proveedor_4,servicio_3,proveedor_5,900.0
-servicio_proveedor_5,servicio_2,proveedor_5,150.0
