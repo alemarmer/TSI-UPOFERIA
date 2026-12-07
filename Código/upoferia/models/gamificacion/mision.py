@@ -17,8 +17,8 @@ class Mision(models.Model):
                                      ondelete='cascade')
 
     _sql_constraints = [
-        ('natural_uniq', 'UNIQUE(registro_xp_id, sTitulo)', 'El socio ya tiene una misión con ese título.'),
-        ('exp_positiva', 'CHECK(iExpAdquirida >= 0)', 'La experiencia de la misión no puede ser negativa.'),
+        ('natural_uniq', 'UNIQUE(registro_xp_id, "sTitulo")', 'El socio ya tiene una misión con ese título.'),
+        ('exp_positiva', 'CHECK("iExpAdquirida" >= 0)', 'La experiencia de la misión no puede ser negativa.'),
     ]
 
     @api.constrains('sTitulo')
