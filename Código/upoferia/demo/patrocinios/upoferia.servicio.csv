@@ -1,0 +1,6 @@
+id,sCodigo,sNombre,sUnidadFacturacion,bRequiereTecnico
+servicio_1,SONIDO,"Equipo de sonido",dia,1
+servicio_2,ILUMINACION,"Iluminación de la caseta",dia,1
+servicio_3,MONTAJE,"Montaje de lonas y vallas",precio_cerrado,1
+servicio_4,LIMPIEZA,"Limpieza diaria",dia,0
+servicio_5,DJ,"DJ para la noche",hora,0

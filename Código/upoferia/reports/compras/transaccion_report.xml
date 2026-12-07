@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="upoferia_transaccion_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="oe_structure" />
+                        <div style="font-size: 24px; margin-bottom: 20px;">
+                            <span style="font-weight: bold; text-decoration: underline;">Transacción:</span>
+                            <span style="color: #999999;" t-field="o.sIdTransaccion" />
+                        </div>
+                        <div class="row">
+                            <table>
+                                <tr>
+                                    <td>
+                                        <p><strong>Tipo: </strong></p>
+                                        <p><strong>Proveedor: </strong></p>
+                                        <p><strong>Estado: </strong></p>
+                                    </td>
+                                    <td style="padding-left: 10px;">
+                                        <p t-field="o.tipo_transaccion_id.sNombre" />
+                                        <p t-field="o.proveedor_id" />
+                                        <p t-field="o.sEstado" />
+                                    </td>
+                                    <td style="padding-left: 60px;">
+                                        <p><strong>Fecha inicial: </strong></p>
+                                        <p><strong>Vencimiento: </strong></p>
+                                        <p><strong>Ref. proveedor: </strong></p>
+                                    </td>
+                                    <td style="padding-left: 10px;">
+                                        <p t-field="o.dFechaInicial" />
+                                        <p t-field="o.dVencimiento" />
+                                        <p t-field="o.sRefProveedor" />
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div t-if="o.linea_ids" style="margin-top:40px; font-weight: bold; font-size: 19px;">
+                            Líneas de <span t-field="o.sIdTransaccion" />
+                        </div>
+                        <div t-if="o.linea_ids" class="row" style="margin-top: 10px;">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Nº</th>
+                                        <th>Producto</th>
+                                        <th>Cantidad</th>
+                                        <th>Precio unitario</th>
+                                        <th>Subtotal</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="o.linea_ids" t-as="linea">
+                                        <tr>
+                                            <td><p t-field="linea.iNumeroLinea" /></td>
+                                            <td><p t-field="linea.producto_id" /></td>
+                                            <td><p t-field="linea.iCantidad" /></td>
+                                            <td><p t-field="linea.fPrecioUnitario" /></td>
+                                            <td><p t-field="linea.fSubtotal" /></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div style="font-size: 18px; text-align: right;">
+                            <span style="font-weight: bold;">Importe total: </span>
+                            <span t-field="o.fImporte" />
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

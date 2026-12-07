@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="action_upoferia_salida_report" model="ir.actions.report">
+    <field name="name">Informe de la salida</field>
+    <field name="model">upoferia.salida</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">upoferia.upoferia_salida_template</field>
+    <field name="print_report_name">'Salida - %s' % (object.carruaje_id.sNum_registro)</field>
+    <field name="attachment_use">False</field>
+    <field name="attachment" eval="False"/>
+    <field name="binding_model_id" ref="model_upoferia_salida"/>
+    <field name="binding_type">report</field>
+  </record>
+</odoo>
