@@ -31,8 +31,8 @@ class Mision(models.Model):
     def _check_fecha_max_temporada(self):
         for record in self:
             temporada = record.registro_xp_id.temporada_pase_id
-            if record.dFechaMax and not (temporada.fecha_inicio <= record.dFechaMax <= temporada.fecha_fin):
-                raise models.ValidationError('La fecha máxima debe estar dentro de la temporada «%s».' % temporada.nombre)
+            if record.dFechaMax and not (temporada.dFechaInicio <= record.dFechaMax <= temporada.dFechaFin):
+                raise models.ValidationError('La fecha máxima debe estar dentro de la temporada «%s».' % temporada.sNombre)
 
     def _check_subtipo_unico(self):
         """Una misión es de un único tipo: descubrimiento, evento o social. Lo llaman los tres subtipos."""
@@ -46,7 +46,7 @@ class Mision(models.Model):
     @api.onchange('registro_xp_id')
     def onchange_registro_xp_id(self):
         if self.registro_xp_id and not self.dFechaMax:
-            self.dFechaMax = self.registro_xp_id.temporada_pase_id.fecha_fin
+            self.dFechaMax = self.registro_xp_id.temporada_pase_id.dFechaFin
 
     def action_completar(self):
         """Marca la misión como completada y suma su experiencia (con el multiplicador de la racha, si hay)."""
@@ -59,8 +59,8 @@ class Mision(models.Model):
             racha = record.registro_xp_id.racha_ids[:1]
             xp = record.iExpAdquirida
             if racha:
-                dias_transcurridos = (hoy - racha.fecha_inicio).days
-                if 0 <= dias_transcurridos < racha.duracion:
-                    xp = int(round(record.iExpAdquirida * racha.multiplicador_exp))
+                dias_transcurridos = (hoy - racha.dFechaInicio).days
+                if 0 <= dias_transcurridos < racha.iDuracion:
+                    xp = int(round(record.iExpAdquirida * racha.fMultiplicadorExp))
             record.bCompletada = True
             record.registro_xp_id.sumar_xp(xp)      
