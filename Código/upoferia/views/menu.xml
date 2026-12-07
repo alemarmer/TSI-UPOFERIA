@@ -49,4 +49,5 @@
     <menuitem id="menu_entrega_uniforme" name="Entregas de uniforme" parent="menu_personal" action="upoferia_rrhh_entrega_uniforme_action" sequence="100"/>
     <menuitem id="menu_taquilla" name="Taquillas" parent="menu_personal" action="upoferia_rrhh_taquilla_action" sequence="110"/>
     <menuitem id="menu_asignacion_taquilla" name="Asignaciones de taquilla" parent="menu_personal" action="upoferia_rrhh_asignacion_taquilla_action" sequence="120"/>
+    <menuitem id="menu_panel_personal" name="Panel de personal" parent="menu_personal" action="upoferia_rrhh_panel_action" sequence="5"/>
 </odoo>

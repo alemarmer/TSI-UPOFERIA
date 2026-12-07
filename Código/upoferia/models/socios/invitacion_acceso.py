@@ -19,7 +19,7 @@ class InvitacionAcceso(models.Model):
     def create(self, vals_list):
         for vals in vals_list:
             socio = self.env['upoferia.socios.socio'].search(
-                [('persona_id', '=', vals.get('socio_id'))], limit=1)
+                [('id', '=', vals.get('socio_id'))], limit=1)
             if socio:
                 vigentes = len(self.search([
                     ('socio_id', '=', vals['socio_id']),

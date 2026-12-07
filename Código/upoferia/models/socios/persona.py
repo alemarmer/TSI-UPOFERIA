@@ -88,7 +88,7 @@ class Persona(models.Model):
             if record.sEmail and not re.match(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$", record.sEmail):
                 raise models.ValidationError('El correo no es válido.')
             
-    _sql_constraints = [('dni_unique', 'UNIQUE(sDni)', 'Ya existe un registro con este DNI.'),('codigo_persona_unique', 'UNIQUE(sCodigoPersona)', 'Ya existe un registro con este Código Persona.')]
+    _sql_constraints = [('dni_unique', 'UNIQUE("sDni")', 'Ya existe un registro con este DNI.'),('codigo_persona_unique', 'UNIQUE("sCodigoPersona")', 'Ya existe un registro con este Código Persona.')]
     
     def action_registrar_cara(self):
         self.ensure_one()
