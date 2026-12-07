@@ -18,7 +18,7 @@ Long description of module's purpose
     'version': '0.1',
 
     # any module necessary for this one to work correctly
-    'depends': ['base'],
+    'depends': ['base', 'web'],
 
     # always loaded
     
@@ -49,16 +49,16 @@ Long description of module's purpose
     'application': True,    
     'assets': {
     'web.assets_backend': [
-        'upoferia/static/src/gamificacion/nivel_socio.js',
-        'upoferia/static/src/gamificacion/nivel_socio.xml',
-        'upoferia/static/src/gamificacion/estado_mision.js',
-        'upoferia/static/src/gamificacion/estado_mision.xml',
-        'upoferia/static/src/gamificacion/bonificacion_racha.js',
-        'upoferia/static/src/gamificacion/bonificacion_racha.xml',
-        'upoferia/static/src/gamificacion/detalle_mision.js',
-        'upoferia/static/src/gamificacion/detalle_mision.xml',
-        'upoferia/static/src/gamificacion/progreso_nivel.js',
-        'upoferia/static/src/gamificacion/progreso_nivel.xml',
+        'upoferia/static/nivel_socio.js',
+        'upoferia/static/nivel_socio.xml',
+        'upoferia/static/estado_mision.js',
+        'upoferia/static/estado_mision.xml',
+        'upoferia/static/bonificacion_racha.js',
+        'upoferia/static/bonificacion_racha.xml',
+        'upoferia/static/detalle_mision.js',
+        'upoferia/static/detalle_mision.xml',
+        'upoferia/static/progreso_nivel.js',
+        'upoferia/static/progreso_nivel.xml',
     ],
 },
 }
