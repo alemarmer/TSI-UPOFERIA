@@ -19,19 +19,22 @@
         <field name="model">upoferia.mision_evento</field>
         <field name="arch" type="xml">
             <form string="Misiones de Evento">
+                <header>
+                    <button name="action_completar"
+                            string="Completar misión"
+                            type="object"
+                            class="oe_highlight"
+                            invisible="completada"/>
+                </header>
                 <sheet>
-                    <header>
-                        <button name="action_completar"
-                                string="Completar misión"
-                                type="object"
-                                class="oe_highlight"
-                                invisible="completada"/>
-                    </header>
                     <group>
+                        <field name="mision_id"/>
+                        <field name="tipo_evento"/>
+                        <field name="fecha"/>
                         <field name="completada" readonly="1"/>
                     </group>
                 </sheet>
-            </form>     
+            </form>  
         </field>
     </record>
 
