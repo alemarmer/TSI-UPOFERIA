@@ -19,7 +19,7 @@ class Clan(models.Model):
                                           'clan_id', 'temporada_pase_id', string="Temporadas")
 
     _sql_constraints = [
-        ('sNombre_unique', 'UNIQUE(sNombre)', 'Ya existe un clan con ese nombre.'),
+        ('sNombre_unique', 'UNIQUE("sNombre")', 'Ya existe un clan con ese nombre.'),
         ('lider_id_uniq', 'UNIQUE(lider_id)', 'Ese socio ya es líder de otro clan.'),
     ]
 
@@ -29,7 +29,7 @@ class Clan(models.Model):
             if not record.sNombre.strip():
                 raise models.ValidationError('El nombre del clan no puede estar vacío.')
 
-    @api.depends('registro_xp_ids.xp_ganada')
+    @api.depends('registro_xp_ids.iXpGanada')
     def _compute_experiencia_total(self):
         for record in self:
-            record.iExperienciaTotal = sum(record.registro_xp_ids.mapped('xp_ganada'))
+            record.iExperienciaTotal = sum(record.registro_xp_ids.mapped('iXpGanada'))

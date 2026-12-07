@@ -24,14 +24,14 @@
                             string="Completar misión"
                             type="object"
                             class="oe_highlight"
-                            invisible="completada"/>
+                            invisible="bCompletada"/>
                 </header>
                 <sheet>
                     <group>
                         <field name="mision_id"/>
                         <field name="sTipoEvento"/>
                         <field name="dFecha"/>
-                        <field name="completada" readonly="1"/>
+                        <field name="bCompletada" readonly="1"/>
                     </group>
                 </sheet>
             </form>  
@@ -59,7 +59,7 @@
                 <field name="sTitulo"/>
                 <field name="sTipoEvento"/>
                 <filter name="pendientes" string="Pendientes"
-                        domain="[('completada', '=', False)]"/>
+                        domain="[('bCompletada', '=', False)]"/>
             </search>
         </field>
     </record>

@@ -4,7 +4,7 @@
         <t t-call="web.html_container">
 
             <t t-set="recompensas"
-               t-value="docs.env['upoferia.recompensa'].search([], order='nivel_requerido, nombre')"/>
+               t-value="docs.env['upoferia.recompensa'].search([], order='iNivelRequerido, sNombre')"/>
 
             <t t-foreach="docs" t-as="o">
                 <t t-call="web.external_layout">
@@ -47,15 +47,15 @@
 
                         <p>
                             <strong>Temporada:</strong>
-                            <span t-field="o.nombre"/>
+                            <span t-field="o.sNombre"/>
                         </p>
                         <p>
                             <strong>Fecha de inicio:</strong>
-                            <span t-field="o.fecha_inicio"/>
+                            <span t-field="o.dFechaInicio"/>
                         </p>
                         <p>
                             <strong>Fecha de fin:</strong>
-                            <span t-field="o.fecha_fin"/>
+                            <span t-field="o.dFechaFin"/>
                         </p>
 
                         <h3>Participantes de la temporada</h3>
@@ -71,8 +71,8 @@
                             <tbody>
                                 <tr t-foreach="o.registro_xp_ids" t-as="registro">
                                     <td><span t-field="registro.socio_id.sNombre"/></td>
-                                    <td><span t-field="registro.xp_ganada"/></td>
-                                    <td><span t-field="registro.nivel"/></td>
+                                    <td><span t-field="registro.iXpGanada"/></td>
+                                    <td><span t-field="registro.iNivel"/></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -90,9 +90,9 @@
                             </thead>
                             <tbody>
                                 <tr t-foreach="recompensas" t-as="recompensa">
-                                    <td><span t-field="recompensa.nivel_requerido"/></td>
-                                    <td><span t-field="recompensa.nombre"/></td>
-                                    <td><span t-field="recompensa.descripcion"/></td>
+                                    <td><span t-field="recompensa.iNivelRequerido"/></td>
+                                    <td><span t-field="recompensa.sNombre"/></td>
+                                    <td><span t-field="recompensa.sDescripcion"/></td>
                                 </tr>
                             </tbody>
                         </table>

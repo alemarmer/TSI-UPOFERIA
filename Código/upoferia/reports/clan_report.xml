@@ -41,11 +41,11 @@
                             <tbody>
                                 <tr>
                                     <th>Nombre del clan</th>
-                                    <td><span t-field="o.nombre"/></td>
+                                    <td><span t-field="o.sNombre"/></td>
                                 </tr>
                                 <tr>
                                     <th>Fecha de creación</th>
-                                    <td><span t-field="o.fecha_creacion"/></td>
+                                    <td><span t-field="o.dFechaCreacion"/></td>
                                 </tr>
                                 <tr>
                                     <th>Líder</th>
@@ -56,7 +56,7 @@
                                 </tr>
                                 <tr>
                                     <th>Experiencia total</th>
-                                    <td><span t-field="o.experiencia_total"/> XP</td>
+                                    <td><span t-field="o.iExperienciaTotal"/> XP</td>
                                 </tr>
                             </tbody>
                         </table>

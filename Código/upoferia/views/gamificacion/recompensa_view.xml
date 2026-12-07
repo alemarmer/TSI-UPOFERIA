@@ -6,9 +6,9 @@
         <field name="model">upoferia.recompensa</field>
         <field name="arch" type="xml">
             <list string="Recompensas">
-                <field name="nombre"/>
-                <field name="descripcion"/>
-                <field name="nivel_requerido"/>
+                <field name="sNombre"/>
+                <field name="sDescripcion"/>
+                <field name="iNivelRequerido"/>
                 <field name="registro_xp_ids"/>
             </list>
         </field>
@@ -22,9 +22,9 @@
             <form string="Recompensas">
                 <sheet>
                     <group>
-                        <field name="nombre"/>
-                        <field name="descripcion"/>
-                        <field name="nivel_requerido"/>
+                        <field name="sNombre"/>
+                        <field name="sDescripcion"/>
+                        <field name="iNivelRequerido"/>
                         <field name="registro_xp_ids"/>
                     </group>
                 </sheet>
@@ -38,11 +38,11 @@
         <field name="model">upoferia.recompensa</field>
         <field name="arch" type="xml">
             <search string="Buscar recompensas">
-                <field name="nombre"/>
-                <field name="nivel_requerido"/>
+                <field name="sNombre"/>
+                <field name="iNivelRequerido"/>
                 <group expand="0" string="Agrupar por">
                     <filter name="agrupar_por_nivel" string="Nivel requerido"
-                            context="{'group_by': 'nivel_requerido'}"/>
+                            context="{'group_by': 'iNivelRequerido'}"/>
                 </group>
             </search>
         </field>
@@ -54,7 +54,7 @@
         <field name="model">upoferia.recompensa</field>
         <field name="arch" type="xml">
             <graph string="Recompensas por nivel" type="bar">
-                <field name="nivel_requerido" type="row"/>
+                <field name="iNivelRequerido" type="row"/>
             </graph>
         </field>
     </record>

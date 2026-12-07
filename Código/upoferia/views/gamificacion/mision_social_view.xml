@@ -7,8 +7,8 @@
         <field name="arch" type="xml">
             <list string="Misiones Sociales">
                 <field name="mision_id"/>
-                <field name="tipo_reto"/>
-                <field name="contador_personas"/>
+                <field name="sTipoReto"/>
+                <field name="iContadorPersonas"/>
             </list>
         </field>
     </record>
@@ -24,14 +24,14 @@
                             string="Completar misión"
                             type="object"
                             class="oe_highlight"
-                            invisible="completada"/>
+                            invisible="bCompletada"/>
                 </header>
                 <sheet>
                     <group>
                         <field name="mision_id"/>
-                        <field name="tipo_reto"/>
-                        <field name="contador_personas"/>
-                        <field name="completada" readonly="1"/>
+                        <field name="sTipoReto"/>
+                        <field name="iContadorPersonas"/>
+                        <field name="bCompletada" readonly="1"/>
                     </group>
                 </sheet>
             </form>     
@@ -44,10 +44,10 @@
         <field name="model">upoferia.mision_social</field>
         <field name="arch" type="xml">
             <search string="Buscar misiones sociales">
-                <field name="titulo"/>
-                <field name="tipo_reto"/>
+                <field name="sTitulo"/>
+                <field name="sTipoReto"/>
                 <filter name="pendientes" string="Pendientes"
-                        domain="[('completada', '=', False)]"/>
+                        domain="[('bCompletada', '=', False)]"/>
             </search>
         </field>
     </record>
@@ -58,7 +58,7 @@
         <field name="model">upoferia.mision_social</field>
         <field name="arch" type="xml">
             <graph string="Misiones sociales por tipo de reto" type="bar">
-                <field name="tipo_reto" type="row"/>
+                <field name="sTipoReto" type="row"/>
             </graph>
         </field>
     </record>

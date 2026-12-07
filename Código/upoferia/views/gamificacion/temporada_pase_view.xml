@@ -6,9 +6,9 @@
         <field name="model">upoferia.temporada_pase</field>
         <field name="arch" type="xml">
             <list string="Temporadas de Pase">
-                <field name="nombre" />
-                <field name="fecha_inicio" />
-                <field name="fecha_fin" />
+                <field name="sNombre" />
+                <field name="dFechaInicio" />
+                <field name="dFechaFin" />
                 <field name="registro_xp_ids" />
                 <field name="clan_ids" />
             </list>
@@ -23,9 +23,9 @@
             <form string="Temporadas de Pase">
                 <sheet>
                     <group>
-                        <field name="nombre" />
-                        <field name="fecha_inicio" />
-                        <field name="fecha_fin" />
+                        <field name="sNombre" />
+                        <field name="dFechaInicio" />
+                        <field name="dFechaFin" />
                         <field name="registro_xp_ids" />
                         <field name="clan_ids" />
                     </group>
@@ -40,9 +40,9 @@
         <field name="model">upoferia.temporada_pase</field>
         <field name="arch" type="xml">
             <calendar string="Temporadas de pase"
-                    date_start="fecha_inicio"
-                    date_stop="fecha_fin">
-                <field name="nombre"/>
+                    date_start="dFechaInicio"
+                    date_stop="dFechaFin">
+                <field name="sNombre"/>
             </calendar>
         </field>
     </record>
@@ -53,10 +53,10 @@
         <field name="model">upoferia.temporada_pase</field>
         <field name="arch" type="xml">
             <search string="Buscar temporadas">
-                <field name="nombre"/>
+                <field name="sNombre"/>
                 <group expand="0" string="Agrupar por">
                     <filter name="agrupar_por_anio" string="Año de inicio"
-                            context="{'group_by': 'fecha_inicio:year'}"/>
+                            context="{'group_by': 'dFechaInicio:year'}"/>
                 </group>
             </search>
         </field>

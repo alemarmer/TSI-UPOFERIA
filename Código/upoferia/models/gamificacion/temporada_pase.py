@@ -6,11 +6,11 @@ class TemporadaPase(models.Model):
 
     _name = 'upoferia.temporada_pase'
     _description = 'Temporada del pase de feria'
-    _rec_name = 'nombre'
+    _rec_name = 'sNombre'
 
-    nombre = fields.Char(string="Nombre", required=True, help="Nombre de la edición, por ejemplo «Feria 2026»")
-    fecha_inicio = fields.Date(string="Fecha de inicio", required=True)
-    fecha_fin = fields.Date(string="Fecha de fin", required=True)
+    sNombre = fields.Char(string="Nombre", required=True, help="Nombre de la edición, por ejemplo «Feria 2026»")
+    dFechaInicio = fields.Date(string="Fecha de inicio", required=True)
+    dFechaFin = fields.Date(string="Fecha de fin", required=True)
 
     # Relaciones
     registro_xp_ids = fields.One2many('upoferia.registro_xp', 'temporada_pase_id', string="Registros de experiencia")
@@ -18,26 +18,26 @@ class TemporadaPase(models.Model):
                                 'temporada_pase_id', 'clan_id', string="Clanes participantes")
 
     _sql_constraints = [
-        ('nombre_unique', 'UNIQUE(nombre)', 'Ya existe una temporada con ese nombre.'),
-        ('fechas_orden', 'CHECK(fecha_fin >= fecha_inicio)', 'La fecha de fin no puede ser anterior a la de inicio.'),
+        ('nombre_unique', 'UNIQUE("sNombre")', 'Ya existe una temporada con ese nombre.'),
+        ('fechas_orden', 'CHECK("dFechaFin" >= "dFechaInicio")', 'La fecha de fin no puede ser anterior a la de inicio.'),
     ]
 
-    @api.constrains('nombre')
-    def _check_nombre(self):
+    @api.constrains('sNombre')
+    def _check_sNombre(self):
         for record in self:
-            if not record.nombre.strip():
+            if not record.sNombre.strip():
                 raise models.ValidationError('El nombre de la temporada no puede estar vacío.')
 
-    @api.constrains('fecha_inicio', 'fecha_fin')
+    @api.constrains('dFechaInicio', 'dFechaFin')
     def _check_solapamiento(self):
         for record in self:
             solapada = self.search([('id', '!=', record.id),
-                                    ('fecha_inicio', '<=', record.fecha_fin),
-                                    ('fecha_fin', '>=', record.fecha_inicio)], limit=1)
+                                    ('dFechaInicio', '<=', record.dFechaFin),
+                                    ('dFechaFin', '>=', record.dFechaInicio)], limit=1)
             if solapada:
-                raise models.ValidationError('La temporada se solapa con «%s».' % solapada.nombre)
+                raise models.ValidationError('La temporada se solapa con «%s».' % solapada.sNombre)
 
-    @api.onchange('fecha_inicio')
-    def onchange_fecha_inicio(self):
-        if self.fecha_inicio and not self.fecha_fin:
-            self.fecha_fin = self.fecha_inicio + timedelta(days=30)
+    @api.onchange('dFechaInicio')
+    def onchange_dFechaInicio(self):
+        if self.dFechaInicio and not self.dFechaFin:
+            self.dFechaFin = self.dFechaInicio + timedelta(days=30)

@@ -8,11 +8,11 @@ class RegistroXp(models.Model):
 
     XP_POR_NIVEL = 100  # Provisional hasta cerrar TA-18
 
-    experiencia_acumulada = fields.Integer(string="Experiencia acumulada", default=0,
+    iExperienciaAcumulada = fields.Integer(string="Experiencia acumulada", default=0,
                                            help="XP total del socio, incluyendo temporadas anteriores")
-    xp_ganada = fields.Integer(string="XP ganada", default=0, help="XP conseguida en esta temporada")
-    nivel = fields.Integer(string="Nivel", compute='_compute_nivel', store=True)
-    progreso_nivel = fields.Integer(string="Progreso al siguiente nivel", compute="_compute_progreso_nivel")
+    iXpGanada = fields.Integer(string="XP ganada", default=0, help="XP conseguida en esta temporada")
+    iNivel = fields.Integer(string="Nivel", compute='_compute_nivel', store=True)
+    iProgresoNivel = fields.Integer(string="Progreso al siguiente nivel", compute="_compute_progreso_nivel")
     
     # Relaciones
     temporada_pase_id = fields.Many2one('upoferia.temporada_pase', string="Temporada", required=True,
@@ -27,36 +27,36 @@ class RegistroXp(models.Model):
 
     _sql_constraints = [
         ('natural_uniq', 'UNIQUE(temporada_pase_id, socio_id)', 'El socio ya tiene registro en esa temporada.'),
-        ('xp_ganada_positiva', 'CHECK(xp_ganada >= 0)', 'La XP ganada no puede ser negativa.'),
-        ('experiencia_coherente', 'CHECK(experiencia_acumulada >= xp_ganada)',
+        ('xp_ganada_positiva', 'CHECK("iXpGanada" >= 0)', 'La XP ganada no puede ser negativa.'),
+        ('experiencia_coherente', 'CHECK("iExperienciaAcumulada" >= "iXpGanada")',
          'La experiencia acumulada no puede ser menor que la ganada en la temporada.'),
     ]
 
-    @api.depends('experiencia_acumulada')
+    @api.depends('iExperienciaAcumulada')
     def _compute_progreso_nivel(self):
         for record in self:
-            xp_del_nivel = record.experiencia_acumulada % self.XP_POR_NIVEL
-            record.progreso_nivel = xp_del_nivel * 100 // self.XP_POR_NIVEL
+            xp_del_nivel = record.iExperienciaAcumulada % self.XP_POR_NIVEL
+            record.iProgresoNivel = xp_del_nivel * 100 // self.XP_POR_NIVEL
 
-    @api.constrains('recompensa_ids', 'experiencia_acumulada')
+    @api.constrains('recompensa_ids', 'iExperienciaAcumulada')
     def _check_recompensas_alcanzadas(self):
         for record in self:
             for recompensa in record.recompensa_ids:
-                if recompensa.nivel_requerido > record.nivel:
+                if recompensa.iNivelRequerido > record.iNivel:
                     raise models.ValidationError('«%s» requiere el nivel %s y el socio está en el nivel %s.'
-                                          % (recompensa.nombre, recompensa.nivel_requerido, record.nivel))
+                                          % (recompensa.sNombre, recompensa.iNivelRequerido, record.iNivel))
 
-    @api.depends('experiencia_acumulada')
+    @api.depends('iExperienciaAcumulada')
     def _compute_nivel(self):
         for record in self:
-            record.nivel = record.experiencia_acumulada // self.XP_POR_NIVEL + 1
+            record.iNivel = record.iExperienciaAcumulada // self.XP_POR_NIVEL + 1
 
-    @api.depends('socio_id.sNombre', 'temporada_pase_id.nombre')
+    @api.depends('socio_id.sNombre', 'temporada_pase_id.sNombre')
     def _compute_display_name(self):
         for record in self:
             record.display_name = '%s · %s' % (
                 record.socio_id.sNombre or '',
-                record.temporada_pase_id.nombre or ''
+                record.temporada_pase_id.sNombre or ''
             )
 
     def sumar_xp(self, cantidad):
@@ -64,10 +64,10 @@ class RegistroXp(models.Model):
         if cantidad < 0:
             raise models.UserError('No se puede sumar una cantidad negativa de experiencia.')
         for record in self:
-            nivel_anterior = record.nivel
+            nivel_anterior = record.iNivel
             multiplicador = record.socio_id.tipo_socio_id.fMultiplicadorXP
             xp_obtenida = round(cantidad * multiplicador)
-            record.write({'xp_ganada': record.xp_ganada + xp_obtenida, 
-                          'experiencia_acumulada': record.experiencia_acumulada + xp_obtenida,})
-            nuevas = self.env['upoferia.recompensa'].search([('nivel_requerido', '>', nivel_anterior), ('nivel_requerido', '<=', record.nivel)])
+            record.write({'iXpGanada': record.iXpGanada + xp_obtenida, 
+                          'iExperienciaAcumulada': record.iExperienciaAcumulada + xp_obtenida,})
+            nuevas = self.env['upoferia.recompensa'].search([('iNivelRequerido', '>', nivel_anterior), ('iNivelRequerido', '<=', record.iNivel)])
             record.recompensa_ids = [fields.Command.link(r.id) for r in nuevas]
