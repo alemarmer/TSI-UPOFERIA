@@ -41,10 +41,6 @@ Long description of module's purpose
     ],
     # only loaded in demonstration mode
     'demo': [
-        'demo/upoferia.persona.csv',
-        'demo/upoferia.socio.csv',
-        'demo/upoferia.caseta.csv',
-        'demo/upoferia.mesa.csv',
         'demo/upoferia.tipo_evento.csv',
         'demo/upoferia.evento.csv',
         'demo/upoferia.concurso.csv',

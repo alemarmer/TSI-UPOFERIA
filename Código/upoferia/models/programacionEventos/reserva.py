@@ -17,7 +17,7 @@ class Reserva(models.Model):
                                'Estado', default='pendiente')
 
     mesa_id = fields.Many2one('upoferia.mesa', string='Mesa', required=True)
-    socio_id = fields.Many2one('upoferia.socio', string='Socio', required=True)
+    socio_id = fields.Many2one('upoferia.socios.socio', string='Socio', required=True)
 
     _sql_constraints = [('reserva_mesa_hora_unique', 'UNIQUE ("mesa_id", "dHora_llegada")', 'Esa mesa ya tiene una reserva a esa hora.')]
 

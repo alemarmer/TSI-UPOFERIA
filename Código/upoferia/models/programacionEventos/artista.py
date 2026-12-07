@@ -16,7 +16,7 @@ class Artista(models.Model):
     sSonido = fields.Char(string='Sonido')
     sEspacio = fields.Char(string='Espacio')
 
-    persona_id = fields.Many2one('upoferia.persona', string='Persona', required=True)
+    persona_id = fields.Many2one('upoferia.socios.persona', string='Persona', required=True)
     disciplina_ids = fields.One2many('upoferia.artista_disciplina', 'artista_id', string='Disciplinas')
     actuacion_ids = fields.Many2many('upoferia.actuacion', 'upoferia_actuacion_artista',
                                      'artista_id', 'actuacion_id', string='Actuaciones')
