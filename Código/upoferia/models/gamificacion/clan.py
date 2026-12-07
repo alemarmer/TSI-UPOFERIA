@@ -14,7 +14,8 @@ class Clan(models.Model):
 
     # Relaciones
     lider_id = fields.Char(string="Líder")
-    socio_ids = fields.Char(string="Miembros")    registro_xp_ids = fields.One2many('upoferia.registro_xp', 'clan_id', string="Experiencia de sus socios")
+    socio_ids = fields.Char(string="Miembros")    
+    registro_xp_ids = fields.One2many('upoferia.registro_xp', 'clan_id', string="Experiencia de sus socios")
     temporada_pase_ids = fields.Many2many('upoferia.temporada_pase', 'upoferia_clan_temporada_pase_rel',
                                           'clan_id', 'temporada_pase_id', string="Temporadas")
 
