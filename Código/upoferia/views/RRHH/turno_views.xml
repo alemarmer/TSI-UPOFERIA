@@ -25,6 +25,8 @@
                 <header>
                     <button name="action_copiar_semana_siguiente" type="object" string="Copiar a la semana siguiente"
                             invisible="not id"/>
+                    <!-- Botón de tipo «action»: no llama a un método, abre la acción del asistente del informe IF-19 -->
+                    <button name="%(upoferia_rrhh_cuadrante_wizard_action)d" type="action" string="Imprimir cuadrante"/>
                     <field name="estado" widget="statusbar"/>
                 </header>
                 <sheet>

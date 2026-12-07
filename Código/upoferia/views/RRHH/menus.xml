@@ -12,6 +12,9 @@
               action="upoferia_rrhh_empleado_action" sequence="10"/>
     <menuitem id="menu_turno" name="Turnos" parent="menu_personal"
               action="upoferia_rrhh_turno_action" sequence="20"/>
+    <!-- Informe IF-19: abre la ventana que pide el periodo (secuencia 25, entre Turnos y Disponibilidad) -->
+    <menuitem id="menu_cuadrante_turnos" name="Cuadrante de turnos (informe)" parent="menu_personal"
+              action="upoferia_rrhh_cuadrante_wizard_action" sequence="25"/>
     <menuitem id="menu_disponibilidad" name="Disponibilidad" parent="menu_personal"
               action="upoferia_rrhh_disponibilidad_action" sequence="30"/>
     <menuitem id="menu_ausencia" name="Ausencias" parent="menu_personal"
