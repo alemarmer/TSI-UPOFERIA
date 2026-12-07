@@ -13,3 +13,5 @@ from . import asignacion_taquilla
 from . import curso_formacion
 from . import formacion_empleado
 from . import turno
+from . import cuadrante_wizard
+from . import informe_cuadrante_turnos
