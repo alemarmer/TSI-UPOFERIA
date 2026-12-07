@@ -98,7 +98,7 @@
                             <field name="formacion_ids">
                                 <list editable="bottom">
                                     <field name="curso_formacion_id"/>
-                                    <field name="nota"/>
+                                    <field name="nota" widget="upoferia_nota_barra"/>
                                     <field name="aprobado"/>
                                 </list>
                             </field>

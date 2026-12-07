@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Autor: Juanjo (Personal - RRHH y Turnos) -->
+<templates xml:space="preserve">
+
+    <!-- Plantilla del widget upoferia_nota_barra (la clase está en js/nota_barra.js) -->
+    <t t-name="upoferia.UpoNotaBarra">
+        <span class="o_upo_barra">
+            <!-- Lectura: barra + número -->
+            <t t-if="props.readonly">
+                <span class="o_upo_barra__pista">
+                    <span t-attf-class="o_upo_barra__relleno o_upo_barra__relleno--{{ color }}"
+                          t-attf-style="width: {{ porcentaje }}%;"/>
+                </span>
+                <span class="o_upo_barra__texto" t-esc="texto"/>
+            </t>
+            <!-- Edición: casilla numérica -->
+            <input t-else="" type="number" class="o_input" min="0" max="10" step="0.1"
+                   t-att-value="nota" t-on-change="onCambio"/>
+        </span>
+    </t>
+
+</templates>

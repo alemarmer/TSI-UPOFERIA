@@ -11,7 +11,7 @@
                 <field name="formador"/>
                 <field name="duracion"/>
                 <field name="num_participantes"/>
-                <field name="nota_media"/>
+                <field name="nota_media" widget="upoferia_nota_barra"/>
             </list>
         </field>
     </record>
@@ -32,7 +32,7 @@
                         </group>
                         <group string="Resultados">
                             <field name="num_participantes"/>
-                            <field name="nota_media"/>
+                            <field name="nota_media" widget="upoferia_nota_barra"/>
                         </group>
                     </group>
                     <notebook>
@@ -40,7 +40,7 @@
                             <field name="formacion_ids">
                                 <list editable="bottom" decoration-success="aprobado" decoration-danger="nota and not aprobado">
                                     <field name="empleado_id"/>
-                                    <field name="nota"/>
+                                    <field name="nota" widget="upoferia_nota_barra"/>
                                     <field name="aprobado"/>
                                 </list>
                             </field>

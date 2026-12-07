@@ -9,7 +9,7 @@
             <list decoration-success="aprobado" decoration-danger="nota and not aprobado">
                 <field name="empleado_id"/>
                 <field name="curso_formacion_id"/>
-                <field name="nota"/>
+                <field name="nota" widget="upoferia_nota_barra"/>
                 <field name="aprobado"/>
             </list>
         </field>
@@ -28,7 +28,7 @@
                             <field name="curso_formacion_id" readonly="id"/>
                         </group>
                         <group string="Evaluación">
-                            <field name="nota"/>
+                            <field name="nota" widget="upoferia_nota_barra"/>
                             <field name="aprobado"/>
                         </group>
                     </group>

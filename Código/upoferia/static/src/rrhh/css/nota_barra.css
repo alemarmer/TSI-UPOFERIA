@@ -1,0 +1,35 @@
+/* Autor: Juanjo (Personal - RRHH y Turnos) */
+/* Barra de progreso con el número al lado. La usan los widgets upoferia_nota_barra
+   y upoferia_duracion_barra (las clases son las mismas, solo cambia el texto). */
+
+.o_upo_barra {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 140px;
+}
+
+.o_upo_barra__pista {
+    flex: 1 1 auto;
+    min-width: 70px;
+    height: 8px;
+    border-radius: 4px;
+    background-color: #e3ebf0;
+    overflow: hidden;
+}
+
+.o_upo_barra__relleno {
+    display: block;
+    height: 100%;
+    border-radius: 4px;
+}
+
+.o_upo_barra__relleno--ok   { background-color: #2e9d5b; }
+.o_upo_barra__relleno--warn { background-color: #f2b01e; }
+.o_upo_barra__relleno--ko   { background-color: #c8423c; }
+
+.o_upo_barra__texto {
+    font-weight: 600;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
