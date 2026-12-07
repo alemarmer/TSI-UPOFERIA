@@ -23,7 +23,9 @@
                     <group>
                         <field name="nombre"/>
                         <field name="fecha_creacion"/>
-                        <field name="experiencia_total"/>
+                        <field name="lider_id"/>
+                        <field name="socio_ids"/>
+                        <field name="experiencia_total" readonly="1"/>
                     </group>
                 </sheet>
             </form>     
