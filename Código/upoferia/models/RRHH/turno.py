@@ -114,11 +114,11 @@ class Turno(models.Model):
     def _check_ausencias(self):
         for record in self.filtered('empleado_ids'):
             ausentes = self.env['upoferia.rrhh.ausencia'].search([('empleado_id', 'in', record.empleado_ids.ids),
-                                                             ('estado', '=', 'aprobada'),
-                                                             ('fecha_desde', '<=', record.fecha),
-                                                             '|', ('fecha_hasta', '>=', record.fecha),
-                                                             '&', ('fecha_hasta', '=', False),
-                                                             ('fecha_desde', '=', record.fecha)])
+                                                             ('sEstado', '=', 'aprobada'),
+                                                             ('dFechaDesde', '<=', record.fecha),
+                                                             '|', ('dFechaHasta', '>=', record.fecha),
+                                                             '&', ('dFechaHasta', '=', False),
+                                                             ('dFechaDesde', '=', record.fecha)])
             if ausentes:
                 raise models.ValidationError('Tienen una ausencia aprobada el %s: %s.'
                                       % (record.fecha, ', '.join(ausentes.mapped('empleado_id.sNombre'))))

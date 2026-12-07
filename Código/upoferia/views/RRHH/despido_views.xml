@@ -9,9 +9,9 @@
             <list>
                 <field name="empleado_id"/>
                 <field name="contrato_laboral_id"/>
-                <field name="fecha_despido"/>
-                <field name="tipo_despido"/>
-                <field name="indemnizacion"/>
+                <field name="dFechaDespido"/>
+                <field name="sTipoDespido"/>
+                <field name="fIndemnizacion"/>
             </list>
         </field>
     </record>
@@ -27,17 +27,17 @@
                         <group string="Contrato">
                             <field name="contrato_laboral_id" readonly="id"/>
                             <field name="empleado_id"/>
-                            <field name="fecha_inicio_contrato_laboral"/>
-                            <field name="fecha_fin_contrato_original"/>
+                            <field name="dFechaInicioContratoLaboral"/>
+                            <field name="dFechaFinContratoOriginal"/>
                         </group>
                         <group string="Despido">
-                            <field name="fecha_despido"/>
-                            <field name="tipo_despido"/>
-                            <field name="indemnizacion"/>
+                            <field name="dFechaDespido"/>
+                            <field name="sTipoDespido"/>
+                            <field name="fIndemnizacion"/>
                         </group>
                     </group>
                     <group string="Motivo">
-                        <field name="motivo" nolabel="1" colspan="2"
+                        <field name="sMotivo" nolabel="1" colspan="2"
                                placeholder="Obligatorio en despidos procedentes, improcedentes u objetivos"/>
                     </group>
                 </sheet>
@@ -52,13 +52,13 @@
             <search>
                 <field name="empleado_id"/>
                 <field name="contrato_laboral_id"/>
-                <filter string="Procedentes" name="procedentes" domain="[('tipo_despido', '=', 'procedente')]"/>
-                <filter string="Improcedentes" name="improcedentes" domain="[('tipo_despido', '=', 'improcedente')]"/>
-                <filter string="Fin de contrato" name="fin_contrato" domain="[('tipo_despido', '=', 'fin_contrato')]"/>
+                <filter string="Procedentes" name="procedentes" domain="[('sTipoDespido', '=', 'procedente')]"/>
+                <filter string="Improcedentes" name="improcedentes" domain="[('sTipoDespido', '=', 'improcedente')]"/>
+                <filter string="Fin de contrato" name="fin_contrato" domain="[('sTipoDespido', '=', 'fin_contrato')]"/>
                 <separator/>
-                <filter string="Fecha del despido" name="filter_fecha_despido" date="fecha_despido"/>
+                <filter string="Fecha del despido" name="filter_fecha_despido" date="dFechaDespido"/>
                 <group expand="0" string="Agrupar por">
-                    <filter string="Tipo de despido" name="group_tipo" context="{'group_by': 'tipo_despido'}"/>
+                    <filter string="Tipo de despido" name="group_tipo" context="{'group_by': 'sTipoDespido'}"/>
                     <filter string="Empleado" name="group_empleado" context="{'group_by': 'empleado_id'}"/>
                 </group>
             </search>
@@ -69,10 +69,10 @@
         <field name="name">upoferia.rrhh.despido.calendar</field>
         <field name="model">upoferia.rrhh.despido</field>
         <field name="arch" type="xml">
-            <calendar string="Despidos" date_start="fecha_despido" color="empleado_id"
+            <calendar string="Despidos" date_start="dFechaDespido" color="empleado_id"
                       mode="month" quick_create="0">
                 <field name="empleado_id"/>
-                <field name="tipo_despido"/>
+                <field name="sTipoDespido"/>
             </calendar>
         </field>
     </record>

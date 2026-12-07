@@ -61,21 +61,21 @@
                         <page string="Contratos" name="contratos">
                             <field name="contrato_laboral_ids">
                                 <list>
-                                    <field name="tipo_contrato"/>
-                                    <field name="fecha_inicio"/>
-                                    <field name="fecha_fin"/>
-                                    <field name="precio_hora"/>
-                                    <field name="tiene_despido"/>
+                                    <field name="sTipoContrato"/>
+                                    <field name="dFechaInicio"/>
+                                    <field name="dFechaFin"/>
+                                    <field name="fPrecioHora"/>
+                                    <field name="bTieneDespido"/>
                                 </list>
                             </field>
                         </page>
                         <page string="Ausencias" name="ausencias">
                             <field name="ausencia_ids">
-                                <list decoration-success="estado == 'aprobada'" decoration-danger="estado == 'rechazada'">
-                                    <field name="fecha_desde"/>
-                                    <field name="fecha_hasta"/>
-                                    <field name="dias"/>
-                                    <field name="estado" widget="upoferia_estado_badge"/>
+                                <list decoration-success="sEstado == 'aprobada'" decoration-danger="sEstado == 'rechazada'">
+                                    <field name="dFechaDesde"/>
+                                    <field name="dFechaHasta"/>
+                                    <field name="iDias"/>
+                                    <field name="sEstado" widget="upoferia_estado_badge"/>
                                 </list>
                             </field>
                         </page>

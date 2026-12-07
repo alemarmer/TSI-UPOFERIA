@@ -6,13 +6,13 @@
         <field name="name">upoferia.rrhh.ausencia.list</field>
         <field name="model">upoferia.rrhh.ausencia</field>
         <field name="arch" type="xml">
-            <list decoration-success="estado == 'aprobada'" decoration-danger="estado == 'rechazada'"
-                  decoration-warning="estado == 'pendiente'">
+            <list decoration-success="sEstado == 'aprobada'" decoration-danger="sEstado == 'rechazada'"
+                  decoration-warning="sEstado == 'pendiente'">
                 <field name="empleado_id"/>
-                <field name="fecha_desde"/>
-                <field name="fecha_hasta"/>
-                <field name="dias"/>
-                <field name="estado" widget="upoferia_estado_badge"/>
+                <field name="dFechaDesde"/>
+                <field name="dFechaHasta"/>
+                <field name="iDias"/>
+                <field name="sEstado" widget="upoferia_estado_badge"/>
             </list>
         </field>
     </record>
@@ -24,24 +24,24 @@
             <form string="Ausencia">
                 <header>
                     <button name="action_aprobar" type="object" string="Aprobar" class="btn-primary"
-                            invisible="estado != 'pendiente'"/>
+                            invisible="sEstado != 'pendiente'"/>
                     <button name="action_rechazar" type="object" string="Rechazar"
-                            invisible="estado != 'pendiente'"/>
-                    <field name="estado" widget="statusbar" statusbar_visible="pendiente,aprobada"/>
+                            invisible="sEstado != 'pendiente'"/>
+                    <field name="sEstado" widget="statusbar" statusbar_visible="pendiente,aprobada"/>
                 </header>
                 <sheet>
                     <group>
                         <group string="Empleado">
-                            <field name="empleado_id" readonly="estado == 'aprobada'"/>
+                            <field name="empleado_id" readonly="sEstado == 'aprobada'"/>
                         </group>
                         <group string="Periodo">
-                            <field name="fecha_desde" readonly="estado == 'aprobada'"/>
-                            <field name="fecha_hasta" readonly="estado == 'aprobada'"/>
-                            <field name="dias"/>
+                            <field name="dFechaDesde" readonly="sEstado == 'aprobada'"/>
+                            <field name="dFechaHasta" readonly="sEstado == 'aprobada'"/>
+                            <field name="iDias"/>
                         </group>
                     </group>
                     <group string="Motivo">
-                        <field name="motivo" nolabel="1" colspan="2"
+                        <field name="sMotivo" nolabel="1" colspan="2"
                                placeholder="Obligatorio si la ausencia se rechaza"/>
                     </group>
                 </sheet>
@@ -55,16 +55,16 @@
         <field name="arch" type="xml">
             <search>
                 <field name="empleado_id"/>
-                <field name="motivo"/>
-                <filter string="Pendientes" name="pendientes" domain="[('estado', '=', 'pendiente')]"/>
-                <filter string="Aprobadas" name="aprobadas" domain="[('estado', '=', 'aprobada')]"/>
-                <filter string="Rechazadas" name="rechazadas" domain="[('estado', '=', 'rechazada')]"/>
+                <field name="sMotivo"/>
+                <filter string="Pendientes" name="pendientes" domain="[('sEstado', '=', 'pendiente')]"/>
+                <filter string="Aprobadas" name="aprobadas" domain="[('sEstado', '=', 'aprobada')]"/>
+                <filter string="Rechazadas" name="rechazadas" domain="[('sEstado', '=', 'rechazada')]"/>
                 <separator/>
-                <filter string="Fecha de inicio" name="filter_fecha_desde" date="fecha_desde"/>
+                <filter string="Fecha de inicio" name="filter_fecha_desde" date="dFechaDesde"/>
                 <group expand="0" string="Agrupar por">
                     <filter string="Empleado" name="group_empleado" context="{'group_by': 'empleado_id'}"/>
-                    <filter string="Estado" name="group_estado" context="{'group_by': 'estado'}"/>
-                    <filter string="Mes" name="group_mes" context="{'group_by': 'fecha_desde:month'}"/>
+                    <filter string="Estado" name="group_estado" context="{'group_by': 'sEstado'}"/>
+                    <filter string="Mes" name="group_mes" context="{'group_by': 'dFechaDesde:month'}"/>
                 </group>
             </search>
         </field>
@@ -74,10 +74,10 @@
         <field name="name">upoferia.rrhh.ausencia.calendar</field>
         <field name="model">upoferia.rrhh.ausencia</field>
         <field name="arch" type="xml">
-            <calendar string="Ausencias" date_start="fecha_desde" date_stop="fecha_hasta" color="empleado_id"
+            <calendar string="Ausencias" date_start="dFechaDesde" date_stop="dFechaHasta" color="empleado_id"
                       mode="month" quick_create="0">
                 <field name="empleado_id"/>
-                <field name="estado"/>
+                <field name="sEstado"/>
             </calendar>
         </field>
     </record>

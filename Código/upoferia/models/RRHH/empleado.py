@@ -93,7 +93,7 @@ class Empleado(models.Model):
     def _check_baja_con_contrato_vigente(self):
         hoy = fields.Date.context_today(self)
         for record in self:
-            vigentes = record.contrato_laboral_ids.filtered(lambda c: not c.fecha_fin or c.fecha_fin > hoy)
+            vigentes = record.contrato_laboral_ids.filtered(lambda c: not c.dFechaFin or c.dFechaFin > hoy)
             if not record.bActivo and vigentes:
                 raise models.ValidationError('No se puede dar de baja a %s: tiene un contrato vigente. Registra antes el despido.'
                                       % record.sNombre)
