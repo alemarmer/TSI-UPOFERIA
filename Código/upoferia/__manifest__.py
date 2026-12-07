@@ -39,6 +39,7 @@ Long description of module's purpose
         'views/RRHH/curso_formacion_views.xml',
         'views/RRHH/formacion_empleado_views.xml',
         'views/RRHH/turno_views.xml',
+        'report/RRHH/cuadrante_turnos_report.xml',
         'views/RRHH/menus.xml',
     ],
     # only loaded in demonstration mode
