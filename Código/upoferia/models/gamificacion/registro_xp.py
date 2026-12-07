@@ -51,13 +51,13 @@ class RegistroXp(models.Model):
         for record in self:
             record.nivel = record.experiencia_acumulada // self.XP_POR_NIVEL + 1
 
-        @api.depends('socio_id.sNombre', 'temporada_pase_id.nombre')
-        def _compute_display_name(self):
-            for record in self:
-                record.display_name = '%s · %s' % (
-                    record.socio_id.sNombre or '',
-                    record.temporada_pase_id.nombre or ''
-                )
+    @api.depends('socio_id.sNombre', 'temporada_pase_id.nombre')
+    def _compute_display_name(self):
+        for record in self:
+            record.display_name = '%s · %s' % (
+                record.socio_id.sNombre or '',
+                record.temporada_pase_id.nombre or ''
+            )
 
     def sumar_xp(self, cantidad):
         """Suma XP y concede las recompensas de los niveles que se alcanzan."""
@@ -65,8 +65,9 @@ class RegistroXp(models.Model):
             raise models.UserError('No se puede sumar una cantidad negativa de experiencia.')
         for record in self:
             nivel_anterior = record.nivel
-            record.write({'xp_ganada': record.xp_ganada + cantidad,
-                          'experiencia_acumulada': record.experiencia_acumulada + cantidad})
-            nuevas = self.env['upoferia.recompensa'].search([('nivel_requerido', '>', nivel_anterior),
-                                                             ('nivel_requerido', '<=', record.nivel)])
+            multiplicador = record.socio_id.tipo_socio_id.fMultiplicadorXP
+            xp_obtenida = round(cantidad * multiplicador)
+            record.write({'xp_ganada': record.xp_ganada + xp_obtenida, 
+                          'experiencia_acumulada': record.experiencia_acumulada + xp_obtenida,})
+            nuevas = self.env['upoferia.recompensa'].search([('nivel_requerido', '>', nivel_anterior), ('nivel_requerido', '<=', record.nivel)])
             record.recompensa_ids = [fields.Command.link(r.id) for r in nuevas]
