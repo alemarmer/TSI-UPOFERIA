@@ -1,6 +1,5 @@
 from odoo import models, fields, api
 
-
 class Clan(models.Model):
 
     _name = 'upoferia.clan'
@@ -8,8 +7,8 @@ class Clan(models.Model):
     _rec_name = 'sNombre'
 
     sNombre = fields.Char(string="Nombre", required=True, help="Nombre único del clan")
-    fecha_creacion = fields.Date(string="Fecha de creación", default=fields.Date.context_today)
-    experiencia_total = fields.Integer(string="Experiencia total", compute='_compute_experiencia_total', store=True,
+    dFechaCreacion = fields.Date(string="Fecha de creación", default=fields.Date.context_today)
+    iExperienciaTotal = fields.Integer(string="Experiencia total", compute='_compute_experiencia_total', store=True,
                                        help="Suma de la experiencia ganada por los socios del clan")
 
     # Relaciones
@@ -33,4 +32,4 @@ class Clan(models.Model):
     @api.depends('registro_xp_ids.xp_ganada')
     def _compute_experiencia_total(self):
         for record in self:
-            record.experiencia_total = sum(record.registro_xp_ids.mapped('xp_ganada'))
+            record.iExperienciaTotal = sum(record.registro_xp_ids.mapped('xp_ganada'))
