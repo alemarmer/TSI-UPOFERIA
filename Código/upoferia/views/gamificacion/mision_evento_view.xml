@@ -7,8 +7,8 @@
         <field name="arch" type="xml">
             <list string="Misiones de Evento">
                 <field name="mision_id"/>
-                <field name="tipo_evento"/>
-                <field name="fecha"/>
+                <field name="sTipoEvento"/>
+                <field name="dFecha"/>
             </list>
         </field>
     </record>
@@ -29,8 +29,8 @@
                 <sheet>
                     <group>
                         <field name="mision_id"/>
-                        <field name="tipo_evento"/>
-                        <field name="fecha"/>
+                        <field name="sTipoEvento"/>
+                        <field name="dFecha"/>
                         <field name="completada" readonly="1"/>
                     </group>
                 </sheet>
@@ -43,9 +43,9 @@
         <field name="name">upoferia.gamificacion.mision_evento.calendar</field>
         <field name="model">upoferia.mision_evento</field>
         <field name="arch" type="xml">  
-            <calendar string="Misiones de Evento" date_start="fecha">
+            <calendar string="Misiones de Evento" date_start="dFecha">
                 <field name="mision_id"/>
-                <field name="tipo_evento"/>
+                <field name="sTipoEvento"/>
             </calendar>
         </field>
     </record> 
@@ -56,8 +56,8 @@
         <field name="model">upoferia.mision_evento</field>
         <field name="arch" type="xml">
             <search string="Buscar misiones de evento">
-                <field name="titulo"/>
-                <field name="tipo_evento"/>
+                <field name="sTitulo"/>
+                <field name="sTipoEvento"/>
                 <filter name="pendientes" string="Pendientes"
                         domain="[('completada', '=', False)]"/>
             </search>
