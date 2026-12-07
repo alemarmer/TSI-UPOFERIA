@@ -7,9 +7,9 @@
         <field name="model">upoferia.rrhh.certificacion</field>
         <field name="arch" type="xml">
             <list>
-                <field name="titulo"/>
+                <field name="sTitulo"/>
                 <field name="empleado_id"/>
-                <field name="fecha_expedicion"/>
+                <field name="dFechaExpedicion"/>
             </list>
         </field>
     </record>
@@ -21,14 +21,14 @@
             <form string="Certificación">
                 <sheet>
                     <div class="oe_title">
-                        <h1><field name="titulo" placeholder="Título de la certificación"/></h1>
+                        <h1><field name="sTitulo" placeholder="Título de la certificación"/></h1>
                     </div>
                     <group>
                         <group>
                             <field name="empleado_id"/>
                         </group>
                         <group>
-                            <field name="fecha_expedicion"/>
+                            <field name="dFechaExpedicion"/>
                         </group>
                     </group>
                 </sheet>
@@ -41,13 +41,13 @@
         <field name="model">upoferia.rrhh.certificacion</field>
         <field name="arch" type="xml">
             <search>
-                <field name="titulo"/>
+                <field name="sTitulo"/>
                 <field name="empleado_id"/>
-                <filter string="Fecha de expedición" name="filter_fecha_expedicion" date="fecha_expedicion"/>
-                <filter string="Sin fecha" name="sin_fecha" domain="[('fecha_expedicion', '=', False)]"/>
+                <filter string="Fecha de expedición" name="filter_fecha_expedicion" date="dFechaExpedicion"/>
+                <filter string="Sin fecha" name="sin_fecha" domain="[('dFechaExpedicion', '=', False)]"/>
                 <group expand="0" string="Agrupar por">
                     <filter string="Empleado" name="group_empleado" context="{'group_by': 'empleado_id'}"/>
-                    <filter string="Año de expedición" name="group_anio" context="{'group_by': 'fecha_expedicion:year'}"/>
+                    <filter string="Año de expedición" name="group_anio" context="{'group_by': 'dFechaExpedicion:year'}"/>
                 </group>
             </search>
         </field>
@@ -57,9 +57,9 @@
         <field name="name">upoferia.rrhh.certificacion.calendar</field>
         <field name="model">upoferia.rrhh.certificacion</field>
         <field name="arch" type="xml">
-            <calendar string="Certificaciones" date_start="fecha_expedicion" color="empleado_id"
+            <calendar string="Certificaciones" date_start="dFechaExpedicion" color="empleado_id"
                       mode="month" quick_create="0">
-                <field name="titulo"/>
+                <field name="sTitulo"/>
                 <field name="empleado_id"/>
             </calendar>
         </field>

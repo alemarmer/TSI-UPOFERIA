@@ -50,8 +50,8 @@
                                 <list>
                                     <field name="sNombre"/>
                                     <field name="sDni"/>
-                                    <field name="rol"/>
-                                    <field name="puesto"/>
+                                    <field name="sRol"/>
+                                    <field name="sPuesto"/>
                                 </list>
                             </field>
                         </page>

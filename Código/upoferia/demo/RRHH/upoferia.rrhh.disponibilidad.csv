@@ -1,4 +1,4 @@
-id,empleado_id/id,dia_semana,hora_inicio,fecha_fin
+id,empleado_id/id,sDiaSemana,fHoraInicio,dFechaFin
 disponibilidad_1,empleado_1,0,9.0,2027-12-31
 disponibilidad_2,empleado_1,2,9.0,2027-12-31
 disponibilidad_3,empleado_1,4,16.0,2027-12-31

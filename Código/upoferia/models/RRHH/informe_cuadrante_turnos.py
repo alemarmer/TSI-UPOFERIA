@@ -48,7 +48,7 @@ def _etiqueta(registro, campo):
 
 def _puesto(empleado):
     """Puesto del empleado; si no lo tiene, su rol."""
-    return empleado.puesto or _etiqueta(empleado, 'rol')
+    return empleado.sPuesto or _etiqueta(empleado, 'sRol')
 
 
 def _periodo(modelo, data):

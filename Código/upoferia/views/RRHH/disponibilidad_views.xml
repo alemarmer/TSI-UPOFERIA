@@ -8,9 +8,9 @@
         <field name="arch" type="xml">
             <list>
                 <field name="empleado_id"/>
-                <field name="dia_semana" widget="upoferia_dia_semana"/>
-                <field name="hora_inicio" widget="float_time"/>
-                <field name="fecha_fin"/>
+                <field name="sDiaSemana" widget="upoferia_dia_semana"/>
+                <field name="fHoraInicio" widget="float_time"/>
+                <field name="dFechaFin"/>
             </list>
         </field>
     </record>
@@ -26,9 +26,9 @@
                             <field name="empleado_id"/>
                         </group>
                         <group string="Franja">
-                            <field name="dia_semana" widget="upoferia_dia_semana"/>
-                            <field name="hora_inicio" widget="float_time"/>
-                            <field name="fecha_fin"/>
+                            <field name="sDiaSemana" widget="upoferia_dia_semana"/>
+                            <field name="fHoraInicio" widget="float_time"/>
+                            <field name="dFechaFin"/>
                         </group>
                     </group>
                 </sheet>
@@ -42,16 +42,16 @@
         <field name="arch" type="xml">
             <search>
                 <field name="empleado_id"/>
-                <field name="dia_semana"/>
+                <field name="sDiaSemana"/>
                 <filter string="Vigentes" name="vigentes"
-                        domain="[('fecha_fin', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                        domain="[('dFechaFin', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
                 <filter string="Caducadas" name="caducadas"
-                        domain="[('fecha_fin', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                        domain="[('dFechaFin', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
                 <separator/>
-                <filter string="Fin de semana" name="fin_semana" domain="[('dia_semana', 'in', ['5', '6'])]"/>
+                <filter string="Fin de semana" name="fin_semana" domain="[('sDiaSemana', 'in', ['5', '6'])]"/>
                 <group expand="0" string="Agrupar por">
                     <filter string="Empleado" name="group_empleado" context="{'group_by': 'empleado_id'}"/>
-                    <filter string="Día de la semana" name="group_dia" context="{'group_by': 'dia_semana'}"/>
+                    <filter string="Día de la semana" name="group_dia" context="{'group_by': 'sDiaSemana'}"/>
                 </group>
             </search>
         </field>
@@ -62,7 +62,7 @@
         <field name="model">upoferia.rrhh.disponibilidad</field>
         <field name="arch" type="xml">
             <graph string="Disponibilidad por día" type="bar">
-                <field name="dia_semana"/>
+                <field name="sDiaSemana"/>
             </graph>
         </field>
     </record>

@@ -82,7 +82,7 @@ class ContratoLaboral(models.Model):
     @api.constrains('empleado_id')
     def _check_empleado_activo(self):
         for record in self:
-            if not record.empleado_id.activo:
+            if not record.empleado_id.bActivo:
                 raise models.ValidationError('No se puede hacer un contrato a un empleado de baja (%s).' % record.empleado_id.sNombre)
 
     @api.onchange('tipo_contrato', 'fecha_inicio')

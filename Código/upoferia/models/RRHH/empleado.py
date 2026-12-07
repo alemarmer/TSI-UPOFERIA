@@ -12,7 +12,7 @@ class Empleado(models.Model):
 
     # La clave (sDni) y los datos personales se heredan de Persona (especialización)
     persona_id = fields.Many2one('upoferia.socios.persona', string="Persona", required=True, ondelete='cascade')
-    rol = fields.Selection([('encargado', 'Encargado de caseta'),
+    sRol = fields.Selection([('encargado', 'Encargado de caseta'),
                             ('camarero', 'Camarero/a'),
                             ('cocina', 'Cocina'),
                             ('montaje', 'Montaje'),
@@ -20,13 +20,13 @@ class Empleado(models.Model):
                             ('seguridad', 'Seguridad / Acceso'),
                             ('otro', 'Otro'),],
                            'Rol')
-    puesto = fields.Char(string="Puesto", size=100)
-    tipo_personal = fields.Selection([('fijo', 'Fijo'),
+    sPuesto = fields.Char(string="Puesto", size=100)
+    sTipoPersonal = fields.Selection([('fijo', 'Fijo'),
                                       ('temporal', 'Temporal'),
                                       ('voluntario', 'Voluntario'),
                                       ('colaborador', 'Colaborador externo'),],
                                      'Tipo de personal', default='temporal')
-    activo = fields.Boolean(string="Activo", default=True)
+    bActivo = fields.Boolean(string="Activo", default=True)
 
     # Relaciones
     disponibilidad_ids = fields.One2many('upoferia.rrhh.disponibilidad', 'empleado_id', string="Disponibilidad")
@@ -41,7 +41,7 @@ class Empleado(models.Model):
 
     # Calculados
     taquilla_actual_id = fields.Many2one('upoferia.rrhh.taquilla', string="Taquilla actual", compute='_compute_taquilla_actual')
-    num_turnos = fields.Integer(string="Nº de turnos", compute='_compute_num_turnos')
+    iNumTurnos = fields.Integer(string="Nº de turnos", compute='_compute_num_turnos')
 
     _sql_constraints = [
         ('persona_unique', 'UNIQUE(persona_id)', 'Esa persona ya tiene el perfil de empleado.'),
@@ -61,13 +61,13 @@ class Empleado(models.Model):
     @api.depends('turno_ids')
     def _compute_num_turnos(self):
         for record in self:
-            record.num_turnos = len(record.turno_ids)
+            record.iNumTurnos = len(record.turno_ids)
 
     # Validaciones
-    @api.constrains('puesto')
+    @api.constrains('sPuesto')
     def _check_puesto(self):
         for record in self:
-            if record.puesto is not False and record.puesto and not record.puesto.strip():
+            if record.sPuesto is not False and record.sPuesto and not record.sPuesto.strip():
                 raise models.ValidationError('El puesto del empleado no puede contener solo espacios.')
 
     @api.constrains('disponibilidad_ids')
@@ -76,36 +76,36 @@ class Empleado(models.Model):
             if not record.disponibilidad_ids:
                 raise models.ValidationError('El empleado %s debe tener al menos una franja de disponibilidad (RN-66).' % record.sNombre)
 
-    @api.constrains('tipo_personal', 'rol')
+    @api.constrains('sTipoPersonal', 'sRol')
     def _check_rol_personal_fijo(self):
         for record in self:
-            if record.tipo_personal == 'fijo' and not record.rol:
+            if record.sTipoPersonal == 'fijo' and not record.sRol:
                 raise models.ValidationError('El personal fijo debe tener un rol asignado.')
 
-    @api.constrains('activo', 'turno_ids')
+    @api.constrains('bActivo', 'turno_ids')
     def _check_archivar_con_turnos(self):
         hoy = fields.Date.context_today(self)
         for record in self:
-            if not record.activo and record.turno_ids.filtered(lambda t: t.fecha >= hoy):
+            if not record.bActivo and record.turno_ids.filtered(lambda t: t.fecha >= hoy):
                 raise models.ValidationError('No se puede dar de baja a %s: tiene turnos futuros asignados.' % record.sNombre)
 
-    @api.constrains('activo', 'contrato_laboral_ids')
+    @api.constrains('bActivo', 'contrato_laboral_ids')
     def _check_baja_con_contrato_vigente(self):
         hoy = fields.Date.context_today(self)
         for record in self:
             vigentes = record.contrato_laboral_ids.filtered(lambda c: not c.fecha_fin or c.fecha_fin > hoy)
-            if not record.activo and vigentes:
+            if not record.bActivo and vigentes:
                 raise models.ValidationError('No se puede dar de baja a %s: tiene un contrato vigente. Registra antes el despido.'
                                       % record.sNombre)
 
-    @api.onchange('rol')
+    @api.onchange('sRol')
     def onchange_rol(self):
-        if self.rol and not self.puesto:
-            self.puesto = dict(self._fields['rol'].selection).get(self.rol)
+        if self.sRol and not self.sPuesto:
+            self.sPuesto = dict(self._fields['sRol'].selection).get(self.sRol)
 
-    @api.onchange('tipo_personal')
+    @api.onchange('sTipoPersonal')
     def onchange_tipo_personal(self):
-        if self.tipo_personal == 'fijo' and not self.rol:
+        if self.sTipoPersonal == 'fijo' and not self.sRol:
             return {
                 'warning': {
                     'title': 'Falta el rol',
@@ -117,25 +117,25 @@ class Empleado(models.Model):
     @api.model
     def default_get(self, fields_list):
         res = super().default_get(fields_list)
-        if 'activo' in fields_list:
-            res['activo'] = True
+        if 'bActivo' in fields_list:
+            res['bActivo'] = True
         return res
 
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
-            if vals.get('puesto'):
-                vals['puesto'] = vals['puesto'].strip()
-            if not vals.get('puesto') and vals.get('rol'):
-                vals['puesto'] = dict(self._fields['rol'].selection).get(vals['rol'])
+            if vals.get('sPuesto'):
+                vals['sPuesto'] = vals['sPuesto'].strip()
+            if not vals.get('sPuesto') and vals.get('sRol'):
+                vals['sPuesto'] = dict(self._fields['sRol'].selection).get(vals['sRol'])
         return super().create(vals_list)
 
     def write(self, vals):
         if 'persona_id' in vals:
             raise models.UserError('No se puede cambiar la persona de un empleado: crea un empleado nuevo.')
-        if vals.get('puesto'):
-            vals['puesto'] = vals['puesto'].strip()
-        if vals.get('activo') is False:
+        if vals.get('sPuesto'):
+            vals['sPuesto'] = vals['sPuesto'].strip()
+        if vals.get('bActivo') is False:
             # Al darse de baja, se libera su taquilla
             for record in self:
                 record.asignacion_taquilla_ids.filtered(lambda a: not a.fecha_fin).action_cerrar()

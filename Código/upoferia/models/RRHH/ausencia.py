@@ -60,7 +60,7 @@ class Ausencia(models.Model):
     @api.constrains('empleado_id')
     def _check_empleado_activo(self):
         for record in self:
-            if not record.empleado_id.activo:
+            if not record.empleado_id.bActivo:
                 raise models.ValidationError('No se pueden registrar ausencias a un empleado de baja (%s).' % record.empleado_id.sNombre)
 
     @api.constrains('fecha_desde', 'fecha_hasta')

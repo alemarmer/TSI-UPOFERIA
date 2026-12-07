@@ -135,7 +135,7 @@ class Turno(models.Model):
     @api.constrains('empleado_ids')
     def _check_empleados_activos(self):
         for record in self:
-            de_baja = record.empleado_ids.filtered(lambda e: not e.activo)
+            de_baja = record.empleado_ids.filtered(lambda e: not e.bActivo)
             if de_baja:
                 raise models.ValidationError('No se puede asignar a empleados de baja: %s.' % ', '.join(de_baja.mapped('sNombre')))
 
@@ -150,7 +150,7 @@ class Turno(models.Model):
             return
         dia = str(self.fecha.weekday())
         sin_disponibilidad = self.empleado_ids.filtered(
-            lambda e: e.disponibilidad_ids and dia not in e.disponibilidad_ids.mapped('dia_semana'))
+            lambda e: e.disponibilidad_ids and dia not in e.disponibilidad_ids.mapped('sDiaSemana'))
         if sin_disponibilidad:
             return {
                 'warning': {
