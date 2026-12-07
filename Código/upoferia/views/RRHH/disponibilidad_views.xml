@@ -8,7 +8,7 @@
         <field name="arch" type="xml">
             <list>
                 <field name="empleado_id"/>
-                <field name="dia_semana"/>
+                <field name="dia_semana" widget="upoferia_dia_semana"/>
                 <field name="hora_inicio" widget="float_time"/>
                 <field name="fecha_fin"/>
             </list>
@@ -26,7 +26,7 @@
                             <field name="empleado_id"/>
                         </group>
                         <group string="Franja">
-                            <field name="dia_semana"/>
+                            <field name="dia_semana" widget="upoferia_dia_semana"/>
                             <field name="hora_inicio" widget="float_time"/>
                             <field name="fecha_fin"/>
                         </group>

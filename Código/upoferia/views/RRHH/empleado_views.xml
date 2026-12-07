@@ -49,7 +49,7 @@
                         <page string="Disponibilidad" name="disponibilidad">
                             <field name="disponibilidad_ids">
                                 <list editable="bottom">
-                                    <field name="dia_semana"/>
+                                    <field name="dia_semana" widget="upoferia_dia_semana"/>
                                     <field name="hora_inicio" widget="float_time"/>
                                     <field name="fecha_fin"/>
                                 </list>
