@@ -12,7 +12,7 @@
                 <field name="fecha_desde"/>
                 <field name="fecha_hasta"/>
                 <field name="dias"/>
-                <field name="estado" widget="badge"/>
+                <field name="estado" widget="upoferia_estado_badge"/>
             </list>
         </field>
     </record>

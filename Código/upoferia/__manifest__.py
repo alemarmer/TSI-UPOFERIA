@@ -43,6 +43,14 @@ Long description of module's purpose
         'report/RRHH/cuadrante_turnos_report.xml',
         'views/RRHH/menus.xml',
     ],
+    # Componentes OWL de Personal (widgets y panel): los comodines recogen todos los ficheros de cada carpeta
+    'assets': {
+        'web.assets_backend': [
+            'upoferia/static/src/rrhh/css/*.css',
+            'upoferia/static/src/rrhh/js/*.js',
+            'upoferia/static/src/rrhh/xml/*.xml',
+        ],
+    },
     # only loaded in demonstration mode
     'demo': [
         'demo/demo.xml',

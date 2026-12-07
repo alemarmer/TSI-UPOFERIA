@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Autor: Juanjo (Personal - RRHH y Turnos) -->
+<templates xml:space="preserve">
+
+    <!-- Plantilla del widget upoferia_estado_badge (la clase está en js/estado_badge.js) -->
+    <t t-name="upoferia.UpoEstadoBadge">
+        <span class="o_upo_estado">
+            <!-- Lectura: etiqueta de color -->
+            <span t-if="props.readonly and etiqueta"
+                  t-attf-class="o_upo_badge o_upo_badge--{{ color }}" t-esc="etiqueta"/>
+            <!-- Edición: desplegable con las opciones del campo -->
+            <select t-if="!props.readonly" class="o_input" t-on-change="onCambio">
+                <option t-if="!valor" value="" selected="selected"/>
+                <option t-foreach="opciones" t-as="opcion" t-key="opcion[0]"
+                        t-att-value="opcion[0]" t-att-selected="opcion[0] === valor" t-esc="opcion[1]"/>
+            </select>
+        </span>
+    </t>
+
+</templates>

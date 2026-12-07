@@ -72,7 +72,7 @@
                                     <field name="fecha_desde"/>
                                     <field name="fecha_hasta"/>
                                     <field name="dias"/>
-                                    <field name="estado"/>
+                                    <field name="estado" widget="upoferia_estado_badge"/>
                                 </list>
                             </field>
                         </page>
@@ -110,7 +110,7 @@
                                     <field name="prenda"/>
                                     <field name="talla"/>
                                     <field name="cantidad"/>
-                                    <field name="estado"/>
+                                    <field name="estado" widget="upoferia_estado_badge"/>
                                 </list>
                             </field>
                         </page>

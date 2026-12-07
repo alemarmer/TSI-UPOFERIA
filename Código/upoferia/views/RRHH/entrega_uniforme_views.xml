@@ -14,7 +14,7 @@
                 <field name="cantidad"/>
                 <field name="fecha_entrega"/>
                 <field name="fecha_devolucion"/>
-                <field name="estado" widget="badge"/>
+                <field name="estado" widget="upoferia_estado_badge"/>
             </list>
         </field>
     </record>

@@ -10,7 +10,7 @@
                 <field name="numero"/>
                 <field name="ubicacion"/>
                 <field name="empleado_actual_id"/>
-                <field name="estado" widget="badge"/>
+                <field name="estado" widget="upoferia_estado_badge"/>
             </list>
         </field>
     </record>
