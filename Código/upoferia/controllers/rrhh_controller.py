@@ -188,7 +188,7 @@ class RrhhController(http.Controller):
     # -----------------------------------------------------------------------
     # 3. Cuadrante semanal en HTML
     #    /upoferia/rrhh/cuadrante?semana=2026-12-09   (cualquier fecha de la semana; sin parámetro: esta semana)
-    #    La página se dibuja con la plantilla QWeb «cuadrante_semanal» (views/RRHH/cuadrante_web.xml).
+    #    La página se dibuja con la plantilla QWeb «cuadrante_semanal» (views/rrhh/cuadrante_web.xml).
     # -----------------------------------------------------------------------
     @http.route('/upoferia/rrhh/cuadrante', type='http', auth='user', methods=['GET'])
     def cuadrante(self, semana=None, **kwargs):

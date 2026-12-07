@@ -2,7 +2,7 @@
 <!-- Autor: Juanjo (Personal - RRHH y Turnos) -->
 <!-- Asistente (ventana de diálogo) que pide el periodo de los informes de IF-19 y lanza uno de los dos:
      «Cuadrante de turnos» (rejilla empleados × días) o «Turnos por día» (listado con sus empleados).
-     Debe cargarse ANTES de turno_views.xml: el botón «Imprimir cuadrante» del formulario de Turno
+     Debe cargarse ANTES de turno_view.xml: el botón «Imprimir cuadrante» del formulario de Turno
      usa la acción definida aquí con %(upoferia_rrhh_cuadrante_wizard_action)d, y Odoo solo resuelve
      esa referencia si la acción ya existe cuando se carga la vista. -->
 <odoo>

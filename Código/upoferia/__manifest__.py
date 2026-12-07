@@ -58,22 +58,22 @@ Long description of module's purpose
         'views/gamificacion/temporada_pase_view.xml',
         'views/gamificacion/clan_view.xml',
         # Personal (RRHH y Turnos) - Juanjo
-        'views/RRHH/empleado_views.xml',
-        'views/RRHH/disponibilidad_views.xml',
-        'views/RRHH/certificacion_views.xml',
-        'views/RRHH/ausencia_views.xml',
-        'views/RRHH/contrato_laboral_views.xml',
-        'views/RRHH/despido_views.xml',
-        'views/RRHH/entrega_uniforme_views.xml',
-        'views/RRHH/taquilla_views.xml',
-        'views/RRHH/asignacion_taquilla_views.xml',
-        'views/RRHH/curso_formacion_views.xml',
-        'views/RRHH/formacion_empleado_views.xml',
-        'views/RRHH/cuadrante_wizard_views.xml',   # antes que turno_views.xml (lo usa el botón de Turno)
-        'views/RRHH/turno_views.xml',
-        'views/RRHH/cuadrante_web.xml',    # página del cuadrante semanal (la sirve el controlador)
+        'views/rrhh/empleado_view.xml',
+        'views/rrhh/disponibilidad_view.xml',
+        'views/rrhh/certificacion_view.xml',
+        'views/rrhh/ausencia_view.xml',
+        'views/rrhh/contrato_laboral_view.xml',
+        'views/rrhh/despido_view.xml',
+        'views/rrhh/entrega_uniforme_view.xml',
+        'views/rrhh/taquilla_view.xml',
+        'views/rrhh/asignacion_taquilla_view.xml',
+        'views/rrhh/curso_formacion_view.xml',
+        'views/rrhh/formacion_empleado_view.xml',
+        'views/rrhh/cuadrante_wizard_view.xml',   # antes que turno_view.xml (lo usa el botón de Turno)
+        'views/rrhh/turno_view.xml',
+        'views/rrhh/cuadrante_web.xml',    # página del cuadrante semanal (la sirve el controlador)
         'views/menu.xml',
-        'views/RRHH/panel_views.xml',      # después de menu.xml: usa menu_personal como padre
+        'views/rrhh/panel_view.xml',      # después de menu.xml: usa menu_personal como padre
         
         'demo/socios/upoferia.socios.tipo_socio.csv',
         'demo/socios/upoferia.socios.persona.csv',

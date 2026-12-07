@@ -6,7 +6,7 @@
 // empleados hay, los turnos de hoy, las horas de la semana, las ausencias por aprobar, el estado de
 // las taquillas y los uniformes sin devolver. Cada tarjeta se puede pulsar para ver el listado.
 //
-// Se abre desde Feria > Personal > Panel de personal (views/RRHH/panel_views.xml, etiqueta
+// Se abre desde Feria > Personal > Panel de personal (views/rrhh/panel_view.xml, etiqueta
 // «upoferia_panel_personal»).
 //
 // Cómo funciona:
@@ -18,7 +18,7 @@
 //   3. consultar() envuelve cada consulta en un try/catch: si una falla, esa tarjeta se queda a 0,
 //      arriba sale un aviso con el nombre de la consulta y el resto del panel sigue funcionando.
 //   4. registry.category("actions") une el componente con el registro ir.actions.client de
-//      panel_views.xml, que lleva la misma etiqueta (tag).
+//      panel_view.xml, que lleva la misma etiqueta (tag).
 import { Component, onWillStart, useState } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
@@ -241,7 +241,7 @@ export class UpoPanelPersonal extends Component {
         });
     }
 
-    // Abre el asistente del informe IF-19 (la acción se declara en cuadrante_wizard_views.xml)
+    // Abre el asistente del informe IF-19 (la acción se declara en cuadrante_wizard_view.xml)
     onClickCuadrante() {
         this.action.doAction("upoferia.upoferia_rrhh_cuadrante_wizard_action");
     }
@@ -252,5 +252,5 @@ export class UpoPanelPersonal extends Component {
 }
 
 // Las acciones de cliente se registran en la categoría «actions» con la misma etiqueta (tag)
-// que lleva el registro ir.actions.client de panel_views.xml
+// que lleva el registro ir.actions.client de panel_view.xml
 registry.category("actions").add("upoferia_panel_personal", UpoPanelPersonal);
