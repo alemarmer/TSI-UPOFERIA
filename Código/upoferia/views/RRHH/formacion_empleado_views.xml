@@ -6,11 +6,11 @@
         <field name="name">upoferia.rrhh.formacion_empleado.list</field>
         <field name="model">upoferia.rrhh.formacion_empleado</field>
         <field name="arch" type="xml">
-            <list decoration-success="aprobado" decoration-danger="nota and not aprobado">
+            <list decoration-success="bAprobado" decoration-danger="fNota and not bAprobado">
                 <field name="empleado_id"/>
                 <field name="curso_formacion_id"/>
-                <field name="nota" widget="upoferia_nota_barra"/>
-                <field name="aprobado"/>
+                <field name="fNota" widget="upoferia_nota_barra"/>
+                <field name="bAprobado"/>
             </list>
         </field>
     </record>
@@ -28,8 +28,8 @@
                             <field name="curso_formacion_id" readonly="id"/>
                         </group>
                         <group string="Evaluación">
-                            <field name="nota" widget="upoferia_nota_barra"/>
-                            <field name="aprobado"/>
+                            <field name="fNota" widget="upoferia_nota_barra"/>
+                            <field name="bAprobado"/>
                         </group>
                     </group>
                 </sheet>
@@ -44,12 +44,12 @@
             <search>
                 <field name="empleado_id"/>
                 <field name="curso_formacion_id"/>
-                <filter string="Aprobados" name="aprobados" domain="[('aprobado', '=', True)]"/>
-                <filter string="No aprobados" name="no_aprobados" domain="[('aprobado', '=', False)]"/>
+                <filter string="Aprobados" name="aprobados" domain="[('bAprobado', '=', True)]"/>
+                <filter string="No aprobados" name="no_aprobados" domain="[('bAprobado', '=', False)]"/>
                 <group expand="0" string="Agrupar por">
                     <filter string="Curso" name="group_curso" context="{'group_by': 'curso_formacion_id'}"/>
                     <filter string="Empleado" name="group_empleado" context="{'group_by': 'empleado_id'}"/>
-                    <filter string="Aprobado" name="group_aprobado" context="{'group_by': 'aprobado'}"/>
+                    <filter string="Aprobado" name="group_aprobado" context="{'group_by': 'bAprobado'}"/>
                 </group>
             </search>
         </field>
@@ -61,7 +61,7 @@
         <field name="arch" type="xml">
             <graph string="Inscripciones por curso" type="bar">
                 <field name="curso_formacion_id"/>
-                <field name="aprobado"/>
+                <field name="bAprobado"/>
             </graph>
         </field>
     </record>
@@ -72,8 +72,8 @@
         <field name="arch" type="xml">
             <pivot string="Notas por curso">
                 <field name="curso_formacion_id" type="row"/>
-                <field name="aprobado" type="col"/>
-                <field name="nota" type="measure"/>
+                <field name="bAprobado" type="col"/>
+                <field name="fNota" type="measure"/>
             </pivot>
         </field>
     </record>

@@ -101,8 +101,8 @@
                             <field name="formacion_ids">
                                 <list editable="bottom">
                                     <field name="curso_formacion_id"/>
-                                    <field name="nota" widget="upoferia_nota_barra"/>
-                                    <field name="aprobado"/>
+                                    <field name="fNota" widget="upoferia_nota_barra"/>
+                                    <field name="bAprobado"/>
                                 </list>
                             </field>
                         </page>

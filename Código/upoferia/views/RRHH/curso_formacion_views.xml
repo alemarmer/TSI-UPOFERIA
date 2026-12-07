@@ -7,11 +7,11 @@
         <field name="model">upoferia.rrhh.curso_formacion</field>
         <field name="arch" type="xml">
             <list>
-                <field name="nombre_curso"/>
-                <field name="formador"/>
-                <field name="duracion"/>
-                <field name="num_participantes"/>
-                <field name="nota_media" widget="upoferia_nota_barra"/>
+                <field name="sNombreCurso"/>
+                <field name="sFormador"/>
+                <field name="iDuracion"/>
+                <field name="iNumParticipantes"/>
+                <field name="fNotaMedia" widget="upoferia_nota_barra"/>
             </list>
         </field>
     </record>
@@ -23,25 +23,25 @@
             <form string="Curso de formación">
                 <sheet>
                     <div class="oe_title">
-                        <h1><field name="nombre_curso" placeholder="Nombre del curso"/></h1>
+                        <h1><field name="sNombreCurso" placeholder="Nombre del curso"/></h1>
                     </div>
                     <group>
                         <group string="Curso">
-                            <field name="formador"/>
-                            <field name="duracion"/>
+                            <field name="sFormador"/>
+                            <field name="iDuracion"/>
                         </group>
                         <group string="Resultados">
-                            <field name="num_participantes"/>
-                            <field name="nota_media" widget="upoferia_nota_barra"/>
+                            <field name="iNumParticipantes"/>
+                            <field name="fNotaMedia" widget="upoferia_nota_barra"/>
                         </group>
                     </group>
                     <notebook>
                         <page string="Participantes" name="participantes">
                             <field name="formacion_ids">
-                                <list editable="bottom" decoration-success="aprobado" decoration-danger="nota and not aprobado">
+                                <list editable="bottom" decoration-success="bAprobado" decoration-danger="fNota and not bAprobado">
                                     <field name="empleado_id"/>
-                                    <field name="nota" widget="upoferia_nota_barra"/>
-                                    <field name="aprobado"/>
+                                    <field name="fNota" widget="upoferia_nota_barra"/>
+                                    <field name="bAprobado"/>
                                 </list>
                             </field>
                         </page>
@@ -56,12 +56,12 @@
         <field name="model">upoferia.rrhh.curso_formacion</field>
         <field name="arch" type="xml">
             <search>
-                <field name="nombre_curso"/>
-                <field name="formador"/>
-                <filter string="Con participantes" name="con_participantes" domain="[('num_participantes', '&gt;', 0)]"/>
-                <filter string="Sin participantes" name="sin_participantes" domain="[('num_participantes', '=', 0)]"/>
+                <field name="sNombreCurso"/>
+                <field name="sFormador"/>
+                <filter string="Con participantes" name="con_participantes" domain="[('iNumParticipantes', '&gt;', 0)]"/>
+                <filter string="Sin participantes" name="sin_participantes" domain="[('iNumParticipantes', '=', 0)]"/>
                 <group expand="0" string="Agrupar por">
-                    <filter string="Formador" name="group_formador" context="{'group_by': 'formador'}"/>
+                    <filter string="Formador" name="group_formador" context="{'group_by': 'sFormador'}"/>
                 </group>
             </search>
         </field>
@@ -72,8 +72,8 @@
         <field name="model">upoferia.rrhh.curso_formacion</field>
         <field name="arch" type="xml">
             <graph string="Participantes por curso" type="bar">
-                <field name="nombre_curso"/>
-                <field name="num_participantes" type="measure"/>
+                <field name="sNombreCurso"/>
+                <field name="iNumParticipantes" type="measure"/>
             </graph>
         </field>
     </record>

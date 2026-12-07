@@ -1,4 +1,4 @@
-id,curso_formacion_id/id,empleado_id/id,nota
+id,curso_formacion_id/id,empleado_id/id,fNota
 formacion_empleado_1,curso_formacion_1,empleado_3,9.0
 formacion_empleado_2,curso_formacion_1,empleado_2,6.5
 formacion_empleado_3,curso_formacion_2,empleado_4,4.0
