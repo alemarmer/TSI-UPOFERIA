@@ -10,7 +10,7 @@
                 <field name="fecha"/>
                 <field name="hora_inicio" widget="float_time"/>
                 <field name="hora_fin" widget="float_time"/>
-                <field name="duracion" widget="float_time" sum="Total"/>
+                <field name="duracion" widget="upoferia_duracion_barra" sum="Total"/>
                 <field name="num_empleados"/>
                 <field name="estado" widget="upoferia_estado_badge"/>
             </list>
@@ -38,7 +38,7 @@
                             <field name="hora_fin" widget="float_time"/>
                         </group>
                         <group string="Resumen">
-                            <field name="duracion" widget="float_time"/>
+                            <field name="duracion" widget="upoferia_duracion_barra"/>
                             <field name="num_empleados"/>
                             <field name="fecha_hora_inicio"/>
                             <field name="fecha_hora_fin"/>
