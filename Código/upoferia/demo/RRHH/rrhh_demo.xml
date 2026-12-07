@@ -1,0 +1,399 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Autor: Juanjo (Personal - RRHH y Turnos) -->
+<!--
+    DATOS DE DEMOSTRACIÓN DE PERSONAL (RRHH y Turnos)
+    Solo se cargan en bases de datos creadas con «Datos de demostración». Sirven para probar las vistas,
+    los widgets, el panel de personal, el informe IF-19 y los controladores web sin teclear nada a mano.
+
+    - Todas las fechas son RELATIVAS al día de instalación (DateTime.today() + relativedelta(...)), para que
+      siempre haya turnos hoy y esta semana, y para cumplir las validaciones que comparan con «hoy»
+      (disponibilidad con fin futuro, entregas y asignaciones que no pueden ser futuras...).
+    - noupdate="1": al actualizar el módulo (-u) no se vuelven a escribir. Es necesario porque, por ejemplo,
+      Turno no deja cambiar el horario de un turno ya pasado.
+    - El orden de los registros importa: primero lo que otros registros referencian con ref().
+    - Cada registro respeta las validaciones de su modelo (DNI con letra correcta, al menos una
+      disponibilidad por empleado, sin solapes de turnos, contratos ni ausencias, etc.).
+-->
+<odoo noupdate="1">
+
+    <!-- ============================================================
+         EMPLEADOS (con su disponibilidad)
+         Nombre, DNI, teléfono y correo se guardan en Persona (_inherits): Odoo crea la Persona sola.
+         La disponibilidad se crea en el mismo registro con Command.create porque la regla RN-66
+         exige al menos una franja por empleado.
+         ============================================================ -->
+    <record id="demo_empleado_ana" model="upoferia.rrhh.empleado">
+        <field name="nombre">Ana Martín Ruiz</field>
+        <field name="dni">45871236J</field>
+        <field name="telefono">612345678</field>
+        <field name="email">ana.martin@example.com</field>
+        <field name="rol">encargado</field>
+        <field name="puesto">Encargada de caseta</field>
+        <field name="tipo_personal">fijo</field>
+        <field name="disponibilidad_ids" eval="[
+            Command.create({'dia_semana': '0', 'hora_inicio': 9.0, 'fecha_fin': (DateTime.today() + relativedelta(months=6)).strftime('%Y-%m-%d')}),
+            Command.create({'dia_semana': '2', 'hora_inicio': 9.0, 'fecha_fin': (DateTime.today() + relativedelta(months=6)).strftime('%Y-%m-%d')}),
+            Command.create({'dia_semana': '4', 'hora_inicio': 16.0, 'fecha_fin': (DateTime.today() + relativedelta(months=6)).strftime('%Y-%m-%d')}),
+        ]"/>
+    </record>
+
+    <record id="demo_empleado_luis" model="upoferia.rrhh.empleado">
+        <field name="nombre">Luis Fernández Gil</field>
+        <field name="dni">30215478X</field>
+        <field name="telefono">623456789</field>
+        <field name="email">luis.fernandez@example.com</field>
+        <field name="rol">camarero</field>
+        <field name="puesto">Camarero de barra</field>
+        <field name="tipo_personal">temporal</field>
+        <field name="disponibilidad_ids" eval="[
+            Command.create({'dia_semana': '3', 'hora_inicio': 18.0, 'fecha_fin': (DateTime.today() + relativedelta(months=6)).strftime('%Y-%m-%d')}),
+            Command.create({'dia_semana': '5', 'hora_inicio': 12.0, 'fecha_fin': (DateTime.today() + relativedelta(months=6)).strftime('%Y-%m-%d')}),
+        ]"/>
+    </record>
+
+    <record id="demo_empleado_carmen" model="upoferia.rrhh.empleado">
+        <field name="nombre">Carmen Ortega Vela</field>
+        <field name="dni">52369814X</field>
+        <field name="telefono">634567890</field>
+        <field name="email">carmen.ortega@example.com</field>
+        <field name="rol">cocina</field>
+        <field name="puesto">Cocinera</field>
+        <field name="tipo_personal">fijo</field>
+        <field name="disponibilidad_ids" eval="[
+            Command.create({'dia_semana': '1', 'hora_inicio': 10.0, 'fecha_fin': (DateTime.today() + relativedelta(months=6)).strftime('%Y-%m-%d')}),
+            Command.create({'dia_semana': '6', 'hora_inicio': 10.0, 'fecha_fin': (DateTime.today() + relativedelta(months=6)).strftime('%Y-%m-%d')}),
+        ]"/>
+    </record>
+
+    <record id="demo_empleado_javier" model="upoferia.rrhh.empleado">
+        <field name="nombre">Javier Romero Sanz</field>
+        <field name="dni">71402583A</field>
+        <field name="telefono">645678901</field>
+        <field name="email">javier.romero@example.com</field>
+        <field name="rol">montaje</field>
+        <field name="puesto">Montador</field>
+        <field name="tipo_personal">temporal</field>
+        <field name="disponibilidad_ids" eval="[
+            Command.create({'dia_semana': '0', 'hora_inicio': 7.5, 'fecha_fin': (DateTime.today() + relativedelta(months=6)).strftime('%Y-%m-%d')}),
+            Command.create({'dia_semana': '1', 'hora_inicio': 7.5, 'fecha_fin': (DateTime.today() + relativedelta(months=6)).strftime('%Y-%m-%d')}),
+        ]"/>
+    </record>
+
+    <record id="demo_empleado_lucia" model="upoferia.rrhh.empleado">
+        <field name="nombre">Lucía Navarro Prieto</field>
+        <field name="dni">28640917Y</field>
+        <field name="telefono">656789012</field>
+        <field name="email">lucia.navarro@example.com</field>
+        <field name="rol">seguridad</field>
+        <field name="puesto">Vigilante de acceso</field>
+        <field name="tipo_personal">voluntario</field>
+        <field name="disponibilidad_ids" eval="[
+            Command.create({'dia_semana': '4', 'hora_inicio': 20.0, 'fecha_fin': (DateTime.today() + relativedelta(months=6)).strftime('%Y-%m-%d')}),
+            Command.create({'dia_semana': '5', 'hora_inicio': 20.0, 'fecha_fin': (DateTime.today() + relativedelta(months=6)).strftime('%Y-%m-%d')}),
+        ]"/>
+    </record>
+
+    <!-- ============================================================
+         CONTRATOS LABORALES Y DESPIDO
+         Los indefinidos no llevan fecha de fin; los temporales y por obra, sí (lo exige el modelo).
+         Javier tuvo un contrato anterior que terminó con un despido: al crearse, el despido cierra
+         ese contrato en su fecha. Lucía es voluntaria y no tiene contrato.
+         ============================================================ -->
+    <record id="demo_contrato_ana" model="upoferia.rrhh.contrato_laboral">
+        <field name="empleado_id" ref="demo_empleado_ana"/>
+        <field name="tipo_contrato">indefinido</field>
+        <field name="fecha_inicio" eval="(DateTime.today() - relativedelta(days=700)).strftime('%Y-%m-%d')"/>
+        <field name="precio_hora">16.5</field>
+    </record>
+
+    <record id="demo_contrato_luis" model="upoferia.rrhh.contrato_laboral">
+        <field name="empleado_id" ref="demo_empleado_luis"/>
+        <field name="tipo_contrato">temporal</field>
+        <field name="fecha_inicio" eval="(DateTime.today() - relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="fecha_fin" eval="(DateTime.today() + relativedelta(days=150)).strftime('%Y-%m-%d')"/>
+        <field name="precio_hora">11.75</field>
+    </record>
+
+    <record id="demo_contrato_carmen" model="upoferia.rrhh.contrato_laboral">
+        <field name="empleado_id" ref="demo_empleado_carmen"/>
+        <field name="tipo_contrato">indefinido</field>
+        <field name="fecha_inicio" eval="(DateTime.today() - relativedelta(days=400)).strftime('%Y-%m-%d')"/>
+        <field name="precio_hora">14.2</field>
+    </record>
+
+    <record id="demo_contrato_javier_anterior" model="upoferia.rrhh.contrato_laboral">
+        <field name="empleado_id" ref="demo_empleado_javier"/>
+        <field name="tipo_contrato">temporal</field>
+        <field name="fecha_inicio" eval="(DateTime.today() - relativedelta(days=400)).strftime('%Y-%m-%d')"/>
+        <field name="fecha_fin" eval="(DateTime.today() - relativedelta(days=200)).strftime('%Y-%m-%d')"/>
+        <field name="precio_hora">11.0</field>
+    </record>
+
+    <record id="demo_despido_javier" model="upoferia.rrhh.despido">
+        <field name="contrato_laboral_id" ref="demo_contrato_javier_anterior"/>
+        <field name="tipo_despido">objetivo</field>
+        <field name="fecha_despido" eval="(DateTime.today() - relativedelta(days=230)).strftime('%Y-%m-%d')"/>
+        <field name="motivo">Se adelantó el final del montaje de la portada y no quedaban tareas para su puesto.</field>
+    </record>
+
+    <record id="demo_contrato_javier" model="upoferia.rrhh.contrato_laboral">
+        <field name="empleado_id" ref="demo_empleado_javier"/>
+        <field name="tipo_contrato">obra</field>
+        <field name="fecha_inicio" eval="(DateTime.today() - relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+        <field name="fecha_fin" eval="(DateTime.today() + relativedelta(days=120)).strftime('%Y-%m-%d')"/>
+        <field name="precio_hora">12.0</field>
+    </record>
+
+    <!-- ============================================================
+         CERTIFICACIONES (fechas de expedición pasadas: no pueden ser futuras)
+         ============================================================ -->
+    <record id="demo_certificacion_carmen_manipulador" model="upoferia.rrhh.certificacion">
+        <field name="empleado_id" ref="demo_empleado_carmen"/>
+        <field name="titulo">Carné de manipulador de alimentos</field>
+        <field name="fecha_expedicion">2023-03-15</field>
+    </record>
+
+    <record id="demo_certificacion_carmen_alergenos" model="upoferia.rrhh.certificacion">
+        <field name="empleado_id" ref="demo_empleado_carmen"/>
+        <field name="titulo">Alérgenos en hostelería</field>
+        <field name="fecha_expedicion">2024-10-02</field>
+    </record>
+
+    <record id="demo_certificacion_ana_auxilios" model="upoferia.rrhh.certificacion">
+        <field name="empleado_id" ref="demo_empleado_ana"/>
+        <field name="titulo">Primeros auxilios</field>
+        <field name="fecha_expedicion">2025-05-20</field>
+    </record>
+
+    <record id="demo_certificacion_lucia_vigilante" model="upoferia.rrhh.certificacion">
+        <field name="empleado_id" ref="demo_empleado_lucia"/>
+        <field name="titulo">Habilitación de vigilante de seguridad</field>
+        <field name="fecha_expedicion">2022-06-01</field>
+    </record>
+
+    <!-- ============================================================
+         TAQUILLAS Y ASIGNACIONES
+         Una taquilla nunca se crea «Ocupada»: pasa a ese estado sola cuando se le crea una
+         asignación vigente (sin fecha de fin). Resultado: 101 y 105 disponibles, 102 y 103 ocupadas,
+         104 en mantenimiento. La 101 conserva una asignación ya cerrada como historial.
+         ============================================================ -->
+    <record id="demo_taquilla_101" model="upoferia.rrhh.taquilla">
+        <field name="numero">101</field>
+        <field name="ubicacion">Vestuario norte</field>
+    </record>
+
+    <record id="demo_taquilla_102" model="upoferia.rrhh.taquilla">
+        <field name="numero">102</field>
+        <field name="ubicacion">Vestuario norte</field>
+    </record>
+
+    <record id="demo_taquilla_103" model="upoferia.rrhh.taquilla">
+        <field name="numero">103</field>
+        <field name="ubicacion">Vestuario sur</field>
+    </record>
+
+    <record id="demo_taquilla_104" model="upoferia.rrhh.taquilla">
+        <field name="numero">104</field>
+        <field name="ubicacion">Vestuario sur</field>
+        <field name="estado">mantenimiento</field>
+    </record>
+
+    <record id="demo_taquilla_105" model="upoferia.rrhh.taquilla">
+        <field name="numero">105</field>
+        <field name="ubicacion">Almacén de la caseta</field>
+    </record>
+
+    <record id="demo_asignacion_ana_102" model="upoferia.rrhh.asignacion_taquilla">
+        <field name="taquilla_id" ref="demo_taquilla_102"/>
+        <field name="empleado_id" ref="demo_empleado_ana"/>
+        <field name="fecha_inicio" eval="(DateTime.today() - relativedelta(days=90)).strftime('%Y-%m-%d')"/>
+    </record>
+
+    <record id="demo_asignacion_carmen_103" model="upoferia.rrhh.asignacion_taquilla">
+        <field name="taquilla_id" ref="demo_taquilla_103"/>
+        <field name="empleado_id" ref="demo_empleado_carmen"/>
+        <field name="fecha_inicio" eval="(DateTime.today() - relativedelta(days=45)).strftime('%Y-%m-%d')"/>
+    </record>
+
+    <record id="demo_asignacion_luis_101_cerrada" model="upoferia.rrhh.asignacion_taquilla">
+        <field name="taquilla_id" ref="demo_taquilla_101"/>
+        <field name="empleado_id" ref="demo_empleado_luis"/>
+        <field name="fecha_inicio" eval="(DateTime.today() - relativedelta(days=25)).strftime('%Y-%m-%d')"/>
+        <field name="fecha_fin" eval="(DateTime.today() - relativedelta(days=5)).strftime('%Y-%m-%d')"/>
+    </record>
+
+    <!-- ============================================================
+         ENTREGAS DE UNIFORME (fechas de entrega pasadas)
+         Dos siguen «Entregado» (cuentan como «Uniformes sin devolver» en el panel); la devuelta
+         lleva su fecha de devolución, como exige el modelo.
+         ============================================================ -->
+    <record id="demo_entrega_ana_polo" model="upoferia.rrhh.entrega_uniforme">
+        <field name="empleado_id" ref="demo_empleado_ana"/>
+        <field name="prenda">Polo corporativo</field>
+        <field name="talla">M</field>
+        <field name="cantidad">2</field>
+        <field name="fecha_entrega" eval="(DateTime.today() - relativedelta(days=90)).strftime('%Y-%m-%d')"/>
+    </record>
+
+    <record id="demo_entrega_luis_delantal" model="upoferia.rrhh.entrega_uniforme">
+        <field name="empleado_id" ref="demo_empleado_luis"/>
+        <field name="prenda">Delantal de barra</field>
+        <field name="talla">L</field>
+        <field name="cantidad">1</field>
+        <field name="fecha_entrega" eval="(DateTime.today() - relativedelta(days=28)).strftime('%Y-%m-%d')"/>
+    </record>
+
+    <record id="demo_entrega_carmen_chaquetilla" model="upoferia.rrhh.entrega_uniforme">
+        <field name="empleado_id" ref="demo_empleado_carmen"/>
+        <field name="prenda">Chaquetilla de cocina</field>
+        <field name="talla">40</field>
+        <field name="cantidad">2</field>
+        <field name="estado">devuelto</field>
+        <field name="fecha_entrega" eval="(DateTime.today() - relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+        <field name="fecha_devolucion" eval="(DateTime.today() - relativedelta(days=10)).strftime('%Y-%m-%d')"/>
+    </record>
+
+    <record id="demo_entrega_javier_chaleco" model="upoferia.rrhh.entrega_uniforme">
+        <field name="empleado_id" ref="demo_empleado_javier"/>
+        <field name="prenda">Chaleco reflectante</field>
+        <field name="talla">XL</field>
+        <field name="cantidad">1</field>
+        <field name="estado">perdido</field>
+        <field name="fecha_entrega" eval="(DateTime.today() - relativedelta(days=50)).strftime('%Y-%m-%d')"/>
+    </record>
+
+    <!-- ============================================================
+         CURSOS Y FORMACIÓN
+         Los cursos llevan duración (sin ella no se puede poner nota). Las notas 4, 6,5, 8,25 y 9
+         permiten ver los tres colores del widget de nota (rojo, ámbar y verde).
+         ============================================================ -->
+    <record id="demo_curso_manipulacion" model="upoferia.rrhh.curso_formacion">
+        <field name="nombre_curso">Manipulación de alimentos</field>
+        <field name="duracion">10</field>
+        <field name="formador">Laura Gómez</field>
+    </record>
+
+    <record id="demo_curso_prevencion" model="upoferia.rrhh.curso_formacion">
+        <field name="nombre_curso">Prevención de riesgos laborales</field>
+        <field name="duracion">6</field>
+        <field name="formador">Pedro Alonso</field>
+    </record>
+
+    <record id="demo_formacion_carmen_manipulacion" model="upoferia.rrhh.formacion_empleado">
+        <field name="curso_formacion_id" ref="demo_curso_manipulacion"/>
+        <field name="empleado_id" ref="demo_empleado_carmen"/>
+        <field name="nota">9.0</field>
+    </record>
+
+    <record id="demo_formacion_luis_manipulacion" model="upoferia.rrhh.formacion_empleado">
+        <field name="curso_formacion_id" ref="demo_curso_manipulacion"/>
+        <field name="empleado_id" ref="demo_empleado_luis"/>
+        <field name="nota">6.5</field>
+    </record>
+
+    <record id="demo_formacion_javier_prevencion" model="upoferia.rrhh.formacion_empleado">
+        <field name="curso_formacion_id" ref="demo_curso_prevencion"/>
+        <field name="empleado_id" ref="demo_empleado_javier"/>
+        <field name="nota">4.0</field>
+    </record>
+
+    <record id="demo_formacion_ana_prevencion" model="upoferia.rrhh.formacion_empleado">
+        <field name="curso_formacion_id" ref="demo_curso_prevencion"/>
+        <field name="empleado_id" ref="demo_empleado_ana"/>
+        <field name="nota">8.25</field>
+    </record>
+
+    <!-- ============================================================
+         TURNOS (de anteayer a dentro de 4 días; dos de ellos hoy)
+         Sin solapes para un mismo empleado, sin repetir fecha + hora de inicio y sin pasar de 12 h
+         por empleado y día. Hay uno de 9 h (barra ámbar), otro de 11 h (barra roja) y otro sin
+         empleados (aviso rojo en el informe IF-19).
+         ============================================================ -->
+    <record id="demo_turno_anteayer" model="upoferia.rrhh.turno">
+        <field name="fecha" eval="(DateTime.today() - relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="hora_inicio">10.0</field>
+        <field name="hora_fin">18.0</field>
+        <field name="empleado_ids" eval="[Command.set([ref('demo_empleado_ana'), ref('demo_empleado_luis')])]"/>
+    </record>
+
+    <record id="demo_turno_ayer" model="upoferia.rrhh.turno">
+        <field name="fecha" eval="(DateTime.today() - relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="hora_inicio">18.0</field>
+        <field name="hora_fin">23.0</field>
+        <field name="empleado_ids" eval="[Command.set([ref('demo_empleado_luis'), ref('demo_empleado_lucia')])]"/>
+    </record>
+
+    <record id="demo_turno_hoy_manana" model="upoferia.rrhh.turno">
+        <field name="fecha" eval="DateTime.today().strftime('%Y-%m-%d')"/>
+        <field name="hora_inicio">9.0</field>
+        <field name="hora_fin">15.0</field>
+        <field name="empleado_ids" eval="[Command.set([ref('demo_empleado_ana'), ref('demo_empleado_carmen')])]"/>
+    </record>
+
+    <record id="demo_turno_hoy_tarde" model="upoferia.rrhh.turno">
+        <field name="fecha" eval="DateTime.today().strftime('%Y-%m-%d')"/>
+        <field name="hora_inicio">16.0</field>
+        <field name="hora_fin">23.0</field>
+        <field name="empleado_ids" eval="[Command.set([ref('demo_empleado_luis'), ref('demo_empleado_lucia')])]"/>
+    </record>
+
+    <record id="demo_turno_manana" model="upoferia.rrhh.turno">
+        <field name="fecha" eval="(DateTime.today() + relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="hora_inicio">8.0</field>
+        <field name="hora_fin">17.0</field>
+        <field name="empleado_ids" eval="[Command.set([ref('demo_empleado_javier')])]"/>
+    </record>
+
+    <record id="demo_turno_sin_cubrir" model="upoferia.rrhh.turno">
+        <field name="fecha" eval="(DateTime.today() + relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="hora_inicio">12.0</field>
+        <field name="hora_fin">20.0</field>
+    </record>
+
+    <record id="demo_turno_montaje" model="upoferia.rrhh.turno">
+        <field name="fecha" eval="(DateTime.today() + relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="hora_inicio">7.5</field>
+        <field name="hora_fin">18.5</field>
+        <field name="empleado_ids" eval="[Command.set([ref('demo_empleado_javier'), ref('demo_empleado_ana')])]"/>
+    </record>
+
+    <record id="demo_turno_cocina" model="upoferia.rrhh.turno">
+        <field name="fecha" eval="(DateTime.today() + relativedelta(days=4)).strftime('%Y-%m-%d')"/>
+        <field name="hora_inicio">10.0</field>
+        <field name="hora_fin">14.0</field>
+        <field name="empleado_ids" eval="[Command.set([ref('demo_empleado_carmen')])]"/>
+    </record>
+
+    <!-- ============================================================
+         AUSENCIAS
+         Una pendiente, una rechazada (con motivo, que es obligatorio al rechazar) y una aprobada.
+         El modelo no deja crear una ausencia ya aprobada: se crea pendiente y se aprueba después con
+         <function>, que llama al mismo método que el botón «Aprobar». Carmen no tiene turnos en
+         esas fechas, así que la aprobación pasa la validación.
+         ============================================================ -->
+    <record id="demo_ausencia_luis_pendiente" model="upoferia.rrhh.ausencia">
+        <field name="empleado_id" ref="demo_empleado_luis"/>
+        <field name="fecha_desde" eval="(DateTime.today() + relativedelta(days=10)).strftime('%Y-%m-%d')"/>
+        <field name="fecha_hasta" eval="(DateTime.today() + relativedelta(days=11)).strftime('%Y-%m-%d')"/>
+        <field name="motivo">Asuntos propios.</field>
+    </record>
+
+    <record id="demo_ausencia_javier_rechazada" model="upoferia.rrhh.ausencia">
+        <field name="empleado_id" ref="demo_empleado_javier"/>
+        <field name="fecha_desde" eval="(DateTime.today() + relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="fecha_hasta" eval="(DateTime.today() + relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="estado">rechazada</field>
+        <field name="motivo">Rechazada: coincide con el montaje de la portada y no hay nadie que lo sustituya.</field>
+    </record>
+
+    <record id="demo_ausencia_carmen_vacaciones" model="upoferia.rrhh.ausencia">
+        <field name="empleado_id" ref="demo_empleado_carmen"/>
+        <field name="fecha_desde" eval="(DateTime.today() + relativedelta(days=15)).strftime('%Y-%m-%d')"/>
+        <field name="fecha_hasta" eval="(DateTime.today() + relativedelta(days=19)).strftime('%Y-%m-%d')"/>
+        <field name="motivo">Vacaciones.</field>
+    </record>
+
+    <function model="upoferia.rrhh.ausencia" name="action_aprobar"
+              eval="[[ref('demo_ausencia_carmen_vacaciones')]]"/>
+
+</odoo>
