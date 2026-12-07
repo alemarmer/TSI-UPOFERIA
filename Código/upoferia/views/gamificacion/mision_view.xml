@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista Lista -->
+    <record id="upoferia_gamificacion_mision_list_view" model="ir.ui.view">
+        <field name="name">upoferia.gamificacion.mision.list</field>
+        <field name="model">upoferia.gamificacion.mision</field>
+        <field name="arch" type="xml">
+            <list string="Misiones">
+                <field name="sTitulo"/>
+                <field name="sDescripcion" widget="upoferia_detalle_mision"/>
+                <field name="dFechaMax"/>
+                <field name="iExpAdquirida"/>
+                <field name="bCompletada" string="Estado" widget="upoferia_estado_mision"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista Formulario -->
+    <record id="upoferia_gamificacion_mision_form_view" model="ir.ui.view">
+        <field name="name">upoferia.gamificacion.mision.form</field>
+        <field name="model">upoferia.gamificacion.mision</field>
+        <field name="arch" type="xml">
+            <form string="Misiones">
+                <header>
+                    <button name="action_completar"
+                            string="Completar misión"
+                            type="object"
+                            class="oe_highlight"
+                            invisible="bCompletada"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <field name="sTitulo"/>
+                        <field name="sDescripcion"/>
+                        <field name="registro_xp_id"/>
+                        <field name="dFechaMax"/>
+                        <field name="iExpAdquirida"/>
+                        <field name="bCompletada" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>    
+        </field>
+    </record>
+
+    <!-- Vista Calendario -->
+    <record id="upoferia_gamificacion_mision_calendar_view" model="ir.ui.view">
+        <field name="name">upoferia.gamificacion.mision.calendar</field>
+        <field name="model">upoferia.gamificacion.mision</field>
+        <field name="arch" type="xml">
+            <calendar string="Vencimiento de misiones" date_start="dFechaMax">
+                <field name="sTitulo"/>
+                <field name="iExpAdquirida"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Vista de búsqueda -->
+    <record id="upoferia_gamificacion_mision_search_view" model="ir.ui.view">
+        <field name="name">upoferia.gamificacion.mision.search</field>
+        <field name="model">upoferia.gamificacion.mision</field>
+        <field name="arch" type="xml">
+            <search string="Buscar misiones">
+                <field name="sTitulo"/>
+                <filter name="pendientes"
+                        string="Pendientes"
+                        domain="[('bCompletada', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Acción de Ventana -->
+    <record id="upoferia_gamificacion_mision_action" model="ir.actions.act_window">
+        <field name="name">Misiones</field>
+        <field name="res_model">upoferia.gamificacion.mision</field>
+        <field name="view_mode">list,form,calendar</field>
+        <field name="search_view_id" ref="upoferia_gamificacion_mision_search_view"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea la primera misión para comenzar a gestionar la gamificación.
+            </p>
+        </field>
+    </record>
+</odoo>

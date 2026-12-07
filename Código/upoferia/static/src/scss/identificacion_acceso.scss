@@ -1,0 +1,26 @@
+.icono_resultado  {
+    font-size: 120p;
+    background: rgba(0, 0, 0, 0.5); 
+    z-index: 1100;
+}
+.pop_up_exterior {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1100;
+}
+
+.pop_up_interior {
+  background-color: white;
+  border-radius: 0.375rem; 
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  text-align: center;
+  padding: 3rem;
+  min-width: 320px;
+}

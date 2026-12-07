@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Autor: Juanjo (Personal - RRHH y Turnos) -->
+<templates xml:space="preserve">
+
+    <!-- Plantilla del panel de personal (la clase está en js/panel_personal.js) -->
+    <t t-name="upoferia.UpoPanelPersonal">
+        <div class="o_upo_panel">
+
+            <!-- Cabecera: título y botones de acción -->
+            <div class="o_upo_panel__cabecera">
+                <div>
+                    <h1 class="o_upo_panel__titulo">Panel de personal</h1>
+                    <div class="o_upo_panel__subtitulo" t-esc="fechaHoy"/>
+                </div>
+                <div class="o_upo_panel__acciones">
+                    <button type="button" class="btn btn-primary" t-on-click="onClickNuevoTurno">Nuevo turno</button>
+                    <button type="button" class="btn btn-secondary" t-on-click="onClickNuevaAusencia">Nueva ausencia</button>
+                    <button type="button" class="btn btn-secondary" t-on-click="onClickCuadrante">Imprimir cuadrante</button>
+                    <button type="button" class="btn btn-light" t-on-click="onClickActualizar">Actualizar</button>
+                </div>
+            </div>
+
+            <!-- Aviso si alguna consulta ha fallado (el panel sigue funcionando con el resto) -->
+            <div t-if="state.errores.length" class="o_upo_panel__aviso">
+                No se han podido cargar algunos datos (<t t-esc="state.errores.join(', ')"/>).
+                Mira la consola del navegador (F12) para ver el detalle.
+            </div>
+
+            <div t-if="state.cargando" class="o_upo_vacio">Cargando…</div>
+
+            <t t-else="">
+                <!-- Tarjetas con los números principales -->
+                <div class="o_upo_tarjetas">
+                    <div t-foreach="tarjetas" t-as="tarjeta" t-key="tarjeta.clave"
+                         class="o_upo_tarjeta" t-att-data-clave="tarjeta.clave" t-on-click="onClickTarjeta">
+                        <i t-attf-class="fa {{ tarjeta.icono }} o_upo_tarjeta__icono"/>
+                        <div class="o_upo_tarjeta__valor" t-esc="tarjeta.valor"/>
+                        <div class="o_upo_tarjeta__titulo" t-esc="tarjeta.titulo"/>
+                    </div>
+                </div>
+
+                <div class="o_upo_fila">
+                    <!-- Horas programadas cada día de la semana -->
+                    <div class="o_upo_bloque">
+                        <h2 class="o_upo_bloque__titulo">Horas programadas esta semana</h2>
+                        <div class="o_upo_semana">
+                            <div t-foreach="state.semana" t-as="dia" t-key="dia.iso"
+                                 class="o_upo_semana__dia" t-att-class="{ 'o_upo_semana__dia--hoy': dia.esHoy }">
+                                <div class="o_upo_semana__horas" t-esc="dia.horasTexto"/>
+                                <div class="o_upo_semana__pista">
+                                    <div class="o_upo_semana__barra" t-attf-style="height: {{ dia.porcentaje }}%;"/>
+                                </div>
+                                <div class="o_upo_semana__letra"><t t-esc="dia.letra"/> <t t-esc="dia.numero"/></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Estado de las taquillas -->
+                    <div class="o_upo_bloque">
+                        <h2 class="o_upo_bloque__titulo">Taquillas</h2>
+                        <p t-if="!taquillasTotal" class="o_upo_vacio">No hay taquillas registradas.</p>
+                        <t t-else="">
+                            <div class="o_upo_tramos">
+                                <span t-foreach="tramosTaquillas" t-as="tramo" t-key="tramo.clave"
+                                      t-attf-class="o_upo_tramo o_upo_tramo--{{ tramo.color }}"
+                                      t-attf-style="width: {{ tramo.porcentaje }}%;"/>
+                            </div>
+                            <ul class="o_upo_leyenda">
+                                <li t-foreach="tramosTaquillas" t-as="tramo" t-key="tramo.clave">
+                                    <span t-attf-class="o_upo_badge o_upo_badge--{{ tramo.color }}" t-esc="tramo.cantidad"/>
+                                    <t t-esc="tramo.texto"/>
+                                </li>
+                            </ul>
+                        </t>
+                    </div>
+                </div>
+
+                <div class="o_upo_fila">
+                    <!-- Turnos de hoy -->
+                    <div class="o_upo_bloque">
+                        <h2 class="o_upo_bloque__titulo">Turnos de hoy</h2>
+                        <p t-if="!state.turnosHoy.length" class="o_upo_vacio">Hoy no hay turnos programados.</p>
+                        <table t-else="" class="o_upo_tabla">
+                            <thead>
+                                <tr>
+                                    <th>Horario</th>
+                                    <th>Duración</th>
+                                    <th>Empleados</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="state.turnosHoy" t-as="turno" t-key="turno.id">
+                                    <td><b t-esc="turno.horario"/></td>
+                                    <td><t t-esc="turno.duracion"/> h</td>
+                                    <td t-esc="turno.numEmpleados"/>
+                                    <td><span t-attf-class="o_upo_badge o_upo_badge--{{ turno.color }}" t-esc="turno.estadoTexto"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Ausencias pendientes de aprobar -->
+                    <div class="o_upo_bloque">
+                        <h2 class="o_upo_bloque__titulo">Ausencias pendientes de aprobar</h2>
+                        <p t-if="!state.ausencias.length" class="o_upo_vacio">No hay ausencias pendientes.</p>
+                        <ul t-else="" class="o_upo_lista">
+                            <li t-foreach="state.ausencias" t-as="ausencia" t-key="ausencia.id" t-esc="ausencia.display_name"/>
+                        </ul>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+
+</templates>

@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Autor: Juanjo (Personal - RRHH y Turnos) -->
+<odoo>
+
+    <record id="upoferia_rrhh_empleado_list_view" model="ir.ui.view">
+        <field name="name">upoferia.rrhh.empleado.list</field>
+        <field name="model">upoferia.rrhh.empleado</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="not bActivo">
+                <field name="sNombre"/>
+                <field name="sDni"/>
+                <field name="sRol"/>
+                <field name="sPuesto"/>
+                <field name="sTipoPersonal"/>
+                <field name="bActivo" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="upoferia_rrhh_empleado_form_view" model="ir.ui.view">
+        <field name="name">upoferia.rrhh.empleado.form</field>
+        <field name="model">upoferia.rrhh.empleado</field>
+        <field name="arch" type="xml">
+            <form string="Empleado">
+                <header>
+                    <button name="action_ver_turnos" type="object" string="Ver turnos" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="De baja" bg_color="text-bg-danger" invisible="bActivo"/>
+                    <div class="oe_title">
+                        <h1><field name="sNombre" placeholder="Nombre del empleado" required="1"/></h1>
+                    </div>
+                    <group>
+                        <!-- Teléfono y correo son obligatorios en Persona: sin ellos no se podría dar de alta al empleado -->
+                        <group string="Datos personales">
+                            <field name="sDni" required="1"/>
+                            <field name="sTelefono"/>
+                            <field name="sEmail"/>
+                            <field name="bActivo"/>
+                        </group>
+                        <group string="Puesto">
+                            <field name="sRol"/>
+                            <field name="sPuesto"/>
+                            <field name="sTipoPersonal"/>
+                        </group>
+                        <group string="Resumen">
+                            <field name="taquilla_actual_id"/>
+                            <field name="iNumTurnos"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Disponibilidad" name="disponibilidad">
+                            <field name="disponibilidad_ids">
+                                <list editable="bottom">
+                                    <field name="sDiaSemana" widget="upoferia_dia_semana"/>
+                                    <field name="fHoraInicio" widget="float_time"/>
+                                    <field name="dFechaFin"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Contratos" name="contratos">
+                            <field name="contrato_laboral_ids">
+                                <list>
+                                    <field name="sTipoContrato"/>
+                                    <field name="dFechaInicio"/>
+                                    <field name="dFechaFin"/>
+                                    <field name="fPrecioHora"/>
+                                    <field name="bTieneDespido"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Ausencias" name="ausencias">
+                            <field name="ausencia_ids">
+                                <list decoration-success="sEstado == 'aprobada'" decoration-danger="sEstado == 'rechazada'">
+                                    <field name="dFechaDesde"/>
+                                    <field name="dFechaHasta"/>
+                                    <field name="iDias"/>
+                                    <field name="sEstado" widget="upoferia_estado_badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Turnos" name="turnos">
+                            <field name="turno_ids">
+                                <list>
+                                    <field name="dFecha"/>
+                                    <field name="fHoraInicio" widget="float_time"/>
+                                    <field name="fHoraFin" widget="float_time"/>
+                                    <field name="fDuracion" widget="upoferia_duracion_barra"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Certificaciones" name="certificaciones">
+                            <field name="certificacion_ids">
+                                <list editable="bottom">
+                                    <field name="sTitulo"/>
+                                    <field name="dFechaExpedicion"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Formación" name="formacion">
+                            <field name="formacion_ids">
+                                <list editable="bottom">
+                                    <field name="curso_formacion_id"/>
+                                    <field name="fNota" widget="upoferia_nota_barra"/>
+                                    <field name="bAprobado"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Uniformes" name="uniformes">
+                            <field name="entrega_uniforme_ids">
+                                <list>
+                                    <field name="dFechaEntrega"/>
+                                    <field name="sPrenda"/>
+                                    <field name="sTalla"/>
+                                    <field name="iCantidad"/>
+                                    <field name="sEstado" widget="upoferia_estado_badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Taquillas" name="taquillas">
+                            <field name="asignacion_taquilla_ids">
+                                <list>
+                                    <field name="taquilla_id"/>
+                                    <field name="dFechaInicio"/>
+                                    <field name="dFechaFin"/>
+                                    <field name="bVigente"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="upoferia_rrhh_empleado_search_view" model="ir.ui.view">
+        <field name="name">upoferia.rrhh.empleado.search</field>
+        <field name="model">upoferia.rrhh.empleado</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="sNombre"/>
+                <field name="sDni"/>
+                <field name="sPuesto"/>
+                <filter string="Activos" name="activos" domain="[('bActivo', '=', True)]"/>
+                <filter string="De baja" name="de_baja" domain="[('bActivo', '=', False)]"/>
+                <separator/>
+                <filter string="Fijos" name="fijos" domain="[('sTipoPersonal', '=', 'fijo')]"/>
+                <filter string="Temporales" name="temporales" domain="[('sTipoPersonal', '=', 'temporal')]"/>
+                <filter string="Voluntarios" name="voluntarios" domain="[('sTipoPersonal', '=', 'voluntario')]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter string="Rol" name="group_rol" context="{'group_by': 'sRol'}"/>
+                    <filter string="Tipo de personal" name="group_tipo_personal" context="{'group_by': 'sTipoPersonal'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="upoferia_rrhh_empleado_graph_view" model="ir.ui.view">
+        <field name="name">upoferia.rrhh.empleado.graph</field>
+        <field name="model">upoferia.rrhh.empleado</field>
+        <field name="arch" type="xml">
+            <graph string="Empleados por rol" type="bar">
+                <field name="sRol"/>
+                <field name="sTipoPersonal"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="upoferia_rrhh_empleado_action" model="ir.actions.act_window">
+        <field name="name">Empleados</field>
+        <field name="res_model">upoferia.rrhh.empleado</field>
+        <field name="view_mode">list,form,graph</field>
+        <field name="context">{'search_default_activos': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Crea el primer empleado</p>
+            <p>Recuerda añadirle al menos una franja de disponibilidad (RN-66).</p>
+        </field>
+    </record>
+
+</odoo>

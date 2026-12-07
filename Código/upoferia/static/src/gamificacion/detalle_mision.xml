@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="upoferia.DetalleMision">
+        <div t-if="descripcion">
+            <button type="button" class="btn btn-link p-0"
+                    t-on-click.stop="cambiarDetalle"
+                    t-att-aria-expanded="estado.abierto ? 'true' : 'false'">
+                <t t-if="estado.abierto">Ocultar detalle</t>
+                <t t-else="">Ver detalle</t>
+            </button>
+            <div t-if="estado.abierto" class="mt-1 text-wrap">
+                <t t-esc="descripcion"/>
+            </div>
+        </div>
+        <span t-else="">Sin descripción</span>
+    </t>
+</templates>

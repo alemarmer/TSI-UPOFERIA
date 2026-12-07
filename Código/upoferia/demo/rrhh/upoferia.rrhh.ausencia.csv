@@ -1,0 +1,4 @@
+id,empleado_id/id,dFechaDesde,dFechaHasta,sEstado,sMotivo
+ausencia_1,empleado_2,2026-12-17,2026-12-18,pendiente,Asuntos propios.
+ausencia_2,empleado_4,2026-12-10,2026-12-10,rechazada,Rechazada: coincide con el montaje de la portada y no hay nadie que lo sustituya.
+ausencia_3,empleado_3,2026-12-22,2026-12-26,pendiente,Vacaciones.

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Autor: Juanjo (Personal - RRHH y Turnos) -->
+<!-- Panel de personal: una acción de cliente (la pantalla la dibuja el componente OWL
+     UpoPanelPersonal, registrado con la etiqueta «upoferia_panel_personal» en
+     static/src/rrhh/js/panel_personal.js) y su entrada de menú.
+     Debe cargarse DESPUÉS de views/menu.xml, que es donde se define el menú padre «menu_personal». -->
+<odoo>
+
+    <!-- ir.actions.client: en lugar de abrir una vista de un modelo, Odoo busca en el registro
+         «actions» el componente con esta misma etiqueta (tag) y lo dibuja a pantalla completa -->
+    <record id="upoferia_rrhh_panel_action" model="ir.actions.client">
+        <field name="name">Panel de personal</field>
+        <field name="tag">upoferia_panel_personal</field>
+    </record>
+
+</odoo>

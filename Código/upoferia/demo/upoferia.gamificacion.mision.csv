@@ -1,0 +1,15 @@
+id,registro_xp_id/id,sTitulo,sDescripcion,iExpAdquirida,dFechaMax,bCompletada
+mision_1,registro_xp_1,Encontrar la caseta,Localiza la caseta en el real de la feria.,50,2026-04-19,True
+mision_2,registro_xp_1,Ver el alumbrado,Asiste al encendido de la portada el lunes del pescaíto.,30,2026-04-13,True
+mision_3,registro_xp_1,Invitar a tres amigos,Trae a tres amigos a la caseta durante la feria.,100,2026-04-19,True
+mision_4,registro_xp_2,Encontrar la caseta,Localiza la caseta en el real de la feria.,50,2026-04-19,True
+mision_5,registro_xp_2,Concurso de sevillanas,Participa en el concurso de sevillanas de la caseta.,50,2026-04-16,True
+mision_6,registro_xp_2,Reunir a la Familia Moreno,Reúne a cuatro miembros del clan en la caseta a la vez.,60,2026-04-19,False
+mision_7,registro_xp_3,Encontrar el belén,Busca el belén escondido en la caseta.,60,2026-12-31,True
+mision_8,registro_xp_3,Zambombá de la caseta,Asiste a la zambombá navideña.,80,2026-12-18,False
+mision_9,registro_xp_3,Reunir a la Familia Fernández,Reúne a tres miembros del clan en la caseta a la vez.,70,2026-12-31,False
+mision_10,registro_xp_4,Concurso de villancicos,Canta en el concurso de villancicos.,120,2026-12-05,True
+mision_11,registro_xp_4,Coincidir en la caseta,Coincide en la caseta con otro socio.,40,2026-12-31,False
+mision_12,registro_xp_5,Encontrar el belén,Busca el belén escondido en la caseta.,60,2026-12-31,False
+mision_13,registro_xp_5,Actuación del coro,Asiste a la actuación del coro rociero.,50,2026-12-20,False
+mision_14,registro_xp_5,Invitar a un amigo,Trae a un amigo a la caseta.,30,2026-12-31,False

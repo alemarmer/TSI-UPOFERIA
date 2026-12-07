@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="upoferia_tipo_socio_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h1 style="color: #1a237e; border-bottom: 3px solid #1a237e; padding-bottom: 6px;">INFORME DE TIPO DE SOCIO</h1>
+                        <div style="border-left: 5px solid #1a237e; padding-left: 15px; margin-bottom: 20px;">
+                            <h2 style="font-size: 22px; color: #1a237e; border-bottom: 1px solid #cccccc;"><span t-field="o.sName"/></h2>
+                            <p><strong>Socios con este tipo: </strong><span t-esc="len(o.socio_ids)"/></p>
+                        </div>
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 15px;">
+                            <tr>
+                                <td style="width: 20%; text-align: center; padding: 10px; background-color: #eef1f6; border: 1px solid #dee2e6;">
+                                    <div style="font-size: 22px; font-weight: bold; color: #1a237e;"><span t-esc="'%.2f' % o.fCuota + ' €'"/></div>
+                                    <div style="font-size: 11px; color: #6c757d;">CUOTA MENSUAL</div>
+                                </td>
+                                <td style="width: 20%; text-align: center; padding: 10px; background-color: #eef1f6; border: 1px solid #dee2e6;">
+                                    <div style="font-size: 22px; font-weight: bold; color: #1a237e;"><span t-esc="o.iNumBeneficiarios"/></div>
+                                    <div style="font-size: 11px; color: #6c757d;">BENEFICIARIOS MÁX.</div>
+                                </td>
+                                <td style="width: 20%; text-align: center; padding: 10px; background-color: #eef1f6; border: 1px solid #dee2e6;">
+                                    <div style="font-size: 22px; font-weight: bold; color: #1a237e;"><span t-esc="o.iNumInvitaciones"/></div>
+                                    <div style="font-size: 11px; color: #6c757d;">INVITACIONES MÁX.</div>
+                                </td>
+                                <td style="width: 20%; text-align: center; padding: 10px; background-color: #eef1f6; border: 1px solid #dee2e6;">
+                                    <div style="font-size: 22px; font-weight: bold; color: #1a237e;"><span t-esc="'%.2f' % o.fLimiteCredito + ' €'"/></div>
+                                    <div style="font-size: 11px; color: #6c757d;">LÍMITE DE CRÉDITO</div>
+                                </td>
+                                <td style="width: 20%; text-align: center; padding: 10px; background-color: #eef1f6; border: 1px solid #dee2e6;">
+                                    <div style="font-size: 22px; font-weight: bold; color: #1a237e;"><span t-esc="o.fMultiplicadorXP"/></div>
+                                    <div style="font-size: 11px; color: #6c757d;">MULTIPLICADOR XP</div>
+                                </td>
+                            </tr>
+                        </table>
+                        <h3 style="border-bottom: 3px solid green; font-size: 15px; text-transform: uppercase; letter-spacing: 1px; padding-bottom: 5px; margin-bottom: 12px;">
+                            SOCIOS <span class="badge" style="color: white; padding: 2px 8px; border-radius: 10px; font-size: 12px; background-color: #198754;" t-esc="len(o.socio_ids)"/>
+                        </h3>
+                        <table t-if="o.socio_ids" class="table" style="width: 100%; font-size: 12px;">
+                            <thead style="background-color: #eef1f6;">
+                                <tr style="text-align: left;">
+                                    <th>Nombre</th>
+                                    <th>DNI</th>
+                                    <th>Clan</th>
+                                    <th>Beneficiarios</th>
+                                    <th>Invitaciones</th>
+                                    <th>Rostro registrado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.socio_ids" t-as="s">
+                                    <tr style="page-break-inside: avoid;">
+                                        <td><span t-esc="s.sNombre or '-'"/></td>
+                                        <td><span t-esc="s.sDni or '-'"/></td>
+                                        <td><span t-esc="s.sClan or '-'"/></td>
+                                        <td><span t-esc="len(s.beneficiarios_ids)"/></td>
+                                        <td><span t-esc="len(s.invitaciones_ids)"/></td>
+                                        <td t-att-style="'color: green;' if s.bTieneRostro else 'color: red;'"><span t-esc="'Sí' if s.bTieneRostro else 'No'"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                        <p t-if="not o.socio_ids">Ningún socio tiene este tipo.</p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

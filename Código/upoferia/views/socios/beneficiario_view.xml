@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista Lista -->
+    <record id="upoferia_socios_beneficiario_list_view" model="ir.ui.view">
+        <field name="name">upoferia.socios.beneficiario.list</field>
+        <field name="model">upoferia.socios.beneficiario</field>
+        <field name="arch" type="xml">
+            <list string="Beneficiario">
+                <field name="beneficiario_id"/>
+                <field name="sNombre"/>
+                <field name="sTelefono"/>
+                <field name="sEmail"/>
+                <field name="sCodigoPersona"/>
+                <field name="sDireccionCalle"/>
+                <field name="sDireccionCiudad"/>
+                <field name="sDireccionCodigoPostal"/>
+                <field name="socio_id"/>
+                <field name="sParentesco"/>
+                <field name="binImagenQR" widget="binary" filename="sQrNombre"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista Formulario -->
+    <record id="upoferia_socios_beneficiario_form_view" model="ir.ui.view">
+        <field name="name">upoferia.socios.beneficiario.form</field>
+        <field name="model">upoferia.socios.beneficiario</field>
+        <field name="arch" type="xml">
+            <form string="Beneficiario">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="beneficiario_id" options="{'no_quick_create': True}"/>
+                            <field name="socio_id" options="{'no_quick_create': True}"/>
+                        </group>
+                        <field name="sParentesco"/>
+                        <group string="Reconocimiento facial">
+                            <field name="bTieneRostro" readonly="1" widget="boolean"/>
+                            <button name="action_registrar_cara" type="object" class="btn btn-primary" string="Registrar cara" invisible="not beneficiario_id"/>
+                        </group>
+                        <group string="Código QR">
+                            <field name="binImagenQR" widget="binary" filename="sQrNombre"/>
+                            <field name="sQrNombre" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción de Ventana -->
+    <record id="upoferia_socios_beneficiario_action" model="ir.actions.act_window">
+        <field name="name">Beneficiarios</field>
+        <field name="res_model">upoferia.socios.beneficiario</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea el primer beneficiario de la caseta
+            </p>
+        </field>
+    </record>
+</odoo>

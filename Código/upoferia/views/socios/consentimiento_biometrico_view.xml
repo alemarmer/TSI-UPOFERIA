@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista Lista -->
+    <record id="upoferia_socios_consentimiento_biometrico_list_view" model="ir.ui.view">
+        <field name="name">upoferia.socios.consentimiento_biometrico.list</field>
+        <field name="model">upoferia.socios.consentimiento_biometrico</field>
+        <field name="arch" type="xml">
+            <list string="Consentimiento biometrico">
+                <header>
+                    <button name="action_print_consentimiento_biometrico" type="object" class="btn-primary" string="Informe Consentimiento Biometrico - PDF" display="always"/>
+                </header>
+                <field name="persona_id"/>
+                <field name="bEstado"/>
+                <field name="dFechaFirma"/>
+                <field name="dFechaRenovacion"/>
+                <field name="bTieneDatosBiometricos"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista Formulario -->
+    <record id="upoferia_socios_consentimiento_biometrico_form_view" model="ir.ui.view">
+        <field name="name">upoferia.socios.consentimiento_biometrico.form</field>
+        <field name="model">upoferia.socios.consentimiento_biometrico</field>
+        <field name="arch" type="xml">
+            <form string="Consentimiento biometrico">
+                <header>
+                    <button name="btn_revocar_consentimiento" type="object" string="Revocar consentimiento" invisible="not bEstado"/>
+                    <button name="btn_aprobar_consentimiento" type="object" string="Aprobar consentimiento" invisible="bEstado"/>
+                    <button name="action_print_consentimiento_biometrico" type="object" class="btn-primary" string="Informe Consentimiento Biometrico - PDF"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="persona_id"/>
+                        <field name="dFechaFirma"/>
+                        <field name="dFechaRenovacion"/>
+                        <field name="bEstado"/>
+                        <field name="sDatosBiometricos" widget="descriptor_facial"/>
+                        <field name="bTieneDatosBiometricos" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista Calendar -->
+    <record id="upoferia_socios_consentimiento_biometrico_calendar_view" model="ir.ui.view">
+        <field name="name">upoferia.socios.consentimiento_biometrico.calendar</field>
+        <field name="model">upoferia.socios.consentimiento_biometrico</field>
+        <field name="arch" type="xml">
+            <calendar string="Consentimiento biometrico" date_start="dFechaFirma" color="bEstado">
+                <field name="persona_id"/>
+                <field name="dFechaRenovacion"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Vista kanban -->
+    <record id="upoferia_socios_consentimiento_biometrico_kanban_view" model="ir.ui.view">
+    <field name="name">upoferia.socios.consentimiento_biometrico.kanban</field>
+    <field name="model">upoferia.socios.consentimiento_biometrico</field>
+    <field name="arch" type="xml">
+        <kanban string="Consentimientos Biométricos" default_group_by="bEstado" class="o_kanban_small_column">
+            <field name="persona_id"/>
+            <field name="bEstado"/>
+            <field name="dFechaFirma"/>
+            <field name="dFechaRenovacion"/>
+            
+            <templates>
+                <t t-name="card">
+                    <div class="oe_kanban_card oe_kanban_global_click">
+                        <div class="oe_kanban_content">
+                            <div class="o_kanban_record_title font-weight-bold">
+                                <strong><field name="persona_id"/></strong>
+                            </div>
+                            <div class="text-muted small mt-1">
+                                <span>Firma: </span><field name="dFechaFirma"/>
+                            </div>
+                            <div class="text-muted small">
+                                <span>Renovación: </span><field name="dFechaRenovacion"/>
+                            </div>
+                            <div class="mt-2">
+                                <field name="bEstado" widget="badge"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </templates>
+        </kanban>
+    </field>
+</record>
+
+    <!-- Acción de Ventana -->
+    <record id="upoferia_socios_consentimiento_biometrico_action" model="ir.actions.act_window">
+        <field name="name">Consentimientos biometricos</field>
+        <field name="res_model">upoferia.socios.consentimiento_biometrico</field>
+        <field name="view_mode">list,form,calendar,kanban</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea el primer consentimiento biometrico
+            </p>
+        </field>
+    </record>
+</odoo>

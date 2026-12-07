@@ -1,0 +1,209 @@
+/* Autor: Juanjo (Personal - RRHH y Turnos) */
+/* Panel de personal (componente OWL «upoferia_panel_personal»).
+   Las etiquetas de color (o_upo_badge...) son las de estado_badge.css. */
+
+.o_upo_panel {
+    flex: 1 1 auto;
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 20px 28px 32px;
+    background-color: #f4f7f9;
+    color: #26323a;
+}
+
+/* ---- Cabecera */
+.o_upo_panel__cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+.o_upo_panel__titulo {
+    margin: 0;
+    font-size: 1.7em;
+    font-weight: 700;
+    color: #0b4f6c;
+}
+.o_upo_panel__subtitulo {
+    color: #52646f;
+    text-transform: capitalize;
+}
+.o_upo_panel__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.o_upo_panel__aviso {
+    margin-bottom: 14px;
+    padding: 8px 14px;
+    border-left: 4px solid #f2b01e;
+    border-radius: 4px;
+    background-color: #fff7e0;
+}
+
+/* ---- Tarjetas con los números */
+.o_upo_tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+.o_upo_tarjeta {
+    position: relative;
+    padding: 16px 16px 14px;
+    border: 1px solid #d5e1e8;
+    border-top: 4px solid #f2a900;
+    border-radius: 8px;
+    background-color: #ffffff;
+    cursor: pointer;
+    transition: box-shadow 0.15s, transform 0.15s;
+}
+.o_upo_tarjeta:hover {
+    box-shadow: 0 4px 14px rgba(11, 79, 108, 0.18);
+    transform: translateY(-2px);
+}
+.o_upo_tarjeta__icono {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-size: 1.5em;
+    color: #c4d3dc;
+}
+.o_upo_tarjeta__valor {
+    font-size: 2.2em;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #0b4f6c;
+}
+.o_upo_tarjeta__titulo {
+    margin-top: 4px;
+    font-size: 0.8em;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #52646f;
+}
+
+/* ---- Bloques (dos por fila) */
+.o_upo_fila {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+}
+.o_upo_bloque {
+    padding: 16px 18px;
+    border: 1px solid #d5e1e8;
+    border-radius: 8px;
+    background-color: #ffffff;
+}
+.o_upo_bloque__titulo {
+    margin: 0 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #f2a900;
+    font-size: 0.95em;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #0b4f6c;
+}
+.o_upo_vacio {
+    margin: 0;
+    padding: 6px 0;
+    color: #8a99a3;
+    font-style: italic;
+}
+
+/* ---- Horas de la semana: una barra vertical por día */
+.o_upo_semana {
+    display: flex;
+    gap: 8px;
+}
+.o_upo_semana__dia {
+    flex: 1 1 0;
+    text-align: center;
+}
+.o_upo_semana__horas {
+    height: 1.3em;
+    font-size: 0.8em;
+    font-weight: 600;
+    color: #52646f;
+}
+.o_upo_semana__pista {
+    display: flex;
+    align-items: flex-end;
+    height: 110px;
+    border-radius: 4px;
+    background-color: #eef4f7;
+    overflow: hidden;
+}
+.o_upo_semana__barra {
+    width: 100%;
+    min-height: 2px;
+    background-color: #2f7fb5;
+}
+.o_upo_semana__dia--hoy .o_upo_semana__barra {
+    background-color: #f2a900;
+}
+.o_upo_semana__letra {
+    margin-top: 4px;
+    font-size: 0.8em;
+    font-weight: 600;
+    color: #52646f;
+}
+.o_upo_semana__dia--hoy .o_upo_semana__letra {
+    color: #0b4f6c;
+}
+
+/* ---- Taquillas: barra dividida en tramos + leyenda */
+.o_upo_tramos {
+    display: flex;
+    height: 16px;
+    border-radius: 8px;
+    background-color: #eef4f7;
+    overflow: hidden;
+}
+.o_upo_tramo {
+    display: block;
+    height: 100%;
+}
+.o_upo_tramo--ok    { background-color: #2e9d5b; }
+.o_upo_tramo--info  { background-color: #2f7fb5; }
+.o_upo_tramo--warn  { background-color: #f2b01e; }
+.o_upo_leyenda {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+}
+.o_upo_leyenda li {
+    margin-bottom: 4px;
+}
+
+/* ---- Tabla de turnos y lista de ausencias */
+.o_upo_tabla {
+    width: 100%;
+    border-collapse: collapse;
+}
+.o_upo_tabla th {
+    padding: 4px 8px;
+    border-bottom: 1px solid #d5e1e8;
+    font-size: 0.75em;
+    letter-spacing: 0.05em;
+    text-align: left;
+    text-transform: uppercase;
+    color: #52646f;
+}
+.o_upo_tabla td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #eef4f7;
+}
+.o_upo_lista {
+    margin: 0;
+    padding-left: 18px;
+}
+.o_upo_lista li {
+    margin-bottom: 4px;
+}

@@ -1,0 +1,14 @@
+id,sDni,sNombre,sTelefono,sEmail,sDireccionCalle,sDireccionCiudad,sDireccionCodigoPostal
+persona_1,12345678Z,Lucía Fernández Ruiz,600111222,lucia.fernandez@gmail.com,Calle Sierpes 12,Sevilla,41004
+persona_2,23456789D,Carlos Moreno Gil,600222333,carlos.moreno@hotmail.com,Avenida de la Constitución 5,Sevilla,41001
+persona_3,34567890V,Marta Jiménez Soto,600333444,marta.jimenez@gmail.com,Calle Betis 20,Sevilla,41010
+persona_4,45678901G,Pablo Ortega Díaz,600444555,pablo.ortega@outlook.es,Calle Feria 8,Dos Hermanas,41700
+persona_5,56789012B,Nuria Moreno Ruiz,600555666,nuria.moreno@gmail.com,Avenida de la Constitución 5,Sevilla,41001
+persona_6,67890123B,Hugo Fernández Ruiz,600666777,hugo.fernandez@gmail.com,Calle Sierpes 12,Sevilla,41004
+persona_7,78901234X,Elena Navarro Pérez,600777888,elena.navarro@hotmail.com,Calle Asunción 33,Sevilla,41011
+persona_8,89012345E,Sergio Vidal Martín,600888999,sergio.vidal@gmail.com,Calle Luis Montoto 1,Sevilla,41018
+persona_9,45871236J,Ana Martín Ruiz,612345678,ana.martin@example.com,Calle Betis 21,Sevilla,41010
+persona_10,30215478X,Luis Fernández Gil,623456789,luis.fernandez@example.com,Calle Betis 22,Sevilla,41010
+persona_11,52369814X,Carmen Ortega Vela,634567890,carmen.ortega@example.com,Calle Feria 9,Dos Hermanas,41700
+persona_12,71402583A,Javier Romero Sanz,645678901,javier.romero@example.com,Avenida de la Constitución 7,Sevilla,41001
+persona_13,28640917Y,Lucía Navarro Prieto,656789012,lucia.navarro@example.com,Avenida de la Constitución 9,Sevilla,41001

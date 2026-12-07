@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="upoferia_registro_acceso_template">
+        <t t-call="web.html_container">
+            <t t-set="o" t-value="docs[0]"/>
+            <t t-set="registros" t-value="docs.sorted('dtFechaHora')"/>
+            <t t-set="eventos" t-value="docs.mapped('evento_puerta_id')"/>
+            <t t-set="incidencias" t-value="eventos.mapped('incidencia_ids')"/>
+            <t t-set="aforos" t-value="eventos.mapped('aforo_ids')"/>
+            <t t-set="fichajes" t-value="eventos.mapped('fichaje_ids')"/>
+            <t t-set="puntos" t-value="docs.mapped('punto_acceso_id')"/>
+            <t t-set="correctos" t-value="registros.filtered('bExitoso')"/>
+            <t t-set="primero" t-value="registros[0]"/>
+            <t t-set="ultimo" t-value="registros[-1]"/>
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h1 style="color: #1a237e; border-bottom: 3px solid #1a237e; padding-bottom: 6px;">INFORME DE REGISTROS DE ACCESO</h1>
+                    <h3 style="font-size: 12px; color: #999999; padding-bottom: 5px;">Generado el <span t-esc="time.strftime('%d/%m/%Y %H:%M')"/></h3>
+                    <div style="border-left: 5px solid #1a237e; padding-left: 15px; margin-bottom: 20px;">
+                        <p><strong>Primer registro: </strong><span t-field="primero.dtFechaHora"/></p>
+                        <p><strong>Último registro: </strong><span t-field="ultimo.dtFechaHora"/></p>
+                    </div>
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 15px;">
+                            <tr>
+                                <td style="width: 33%; text-align: center; padding: 10px; background-color: #eef1f6; border: 1px solid #dee2e6;">
+                                    <div style="font-size: 24px; font-weight: bold; color: #1a237e;"><span t-esc="len(registros)"/></div>
+                                    <div style="font-size: 11px; color: #6c757d;">REGISTROS DE ACCESO</div>
+                                </td>
+                                <td style="width: 33%; text-align: center; padding: 10px; background-color: #eef1f6; border: 1px solid #dee2e6;">
+                                    <div style="font-size: 24px; font-weight: bold; color: green;"><span t-esc="len(correctos)"/></div>
+                                    <div style="font-size: 11px; color: #6c757d;">CORRECTOS</div>
+                                </td>
+                                <td style="width: 33%; text-align: center; padding: 10px; background-color: #eef1f6; border: 1px solid #dee2e6;">
+                                    <div style="font-size: 24px; font-weight: bold; color: red;"><span t-esc="len(registros) - len(correctos)"/></div>
+                                    <div style="font-size: 11px; color: #6c757d;">FALLIDOS</div>
+                                </td>
+                            </tr>
+                        </table>
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 15px;">
+                            <tr>
+                                <td style="width: 25%; text-align: center; padding: 10px; background-color: #eef1f6; border: 1px solid #dee2e6;">
+                                    <div style="font-size: 24px; font-weight: bold; color: #1a237e;"><span t-esc="len(incidencias)"/></div>
+                                    <div style="font-size: 11px; color: #6c757d;">INCIDENCIAS</div>
+                                </td>
+                                <td style="width: 25%; text-align: center; padding: 10px; background-color: #eef1f6; border: 1px solid #dee2e6;">
+                                    <div style="font-size: 24px; font-weight: bold; color: #1a237e;"><span t-esc="len(aforos)"/></div>
+                                    <div style="font-size: 11px; color: #6c757d;">CONTROLES DE AFORO</div>
+                                </td>
+                                <td style="width: 25%; text-align: center; padding: 10px; background-color: #eef1f6; border: 1px solid #dee2e6;">
+                                    <div style="font-size: 24px; font-weight: bold; color: #1a237e;"><span t-esc="len(fichajes)"/></div>
+                                    <div style="font-size: 11px; color: #6c757d;">FICHAJES</div>
+                                </td>
+                                <td style="width: 25%; text-align: center; padding: 10px; background-color: #eef1f6; border: 1px solid #dee2e6;">
+                                    <div style="font-size: 24px; font-weight: bold; color: #1a237e;"><span t-esc="len(puntos)"/></div>
+                                    <div style="font-size: 11px; color: #6c757d;">PUNTOS DE ACCESO</div>
+                                </td>
+                            </tr>
+                        </table>
+                    <div style="background: #f8f9fa; padding: 20px; border: 1px solid #dee2e6; border-radius: 4px; page-break-inside: avoid;">
+                        <h3 style="border-bottom: 3px solid blue; font-size: 15px; text-transform: uppercase; padding-bottom: 5px; margin-bottom: 12px;">REGISTROS POR MÉTODO DE ACCESO</h3>
+                        <p><strong>Patrón facial: </strong><span t-esc="len(registros.filtered(lambda r: r.sMetodoAcceso == 'facial'))"/></p>
+                        <p><strong>Escáner de QR: </strong><span t-esc="len(registros.filtered(lambda r: r.sMetodoAcceso == 'qr'))"/></p>
+                        <p><strong>Entrada manual: </strong><span t-esc="len(registros.filtered(lambda r: r.sMetodoAcceso == 'manual'))"/></p>
+                    </div>
+                    <div style="page-break-before: always;">
+                        <h3 style="border-bottom: 3px solid green; font-size: 15px; text-transform: uppercase; padding-bottom: 5px; margin-bottom: 12px;">
+                            REGISTROS DE ACCESO <span class="badge" style="color: white; padding: 2px 8px; border-radius: 10px; font-size: 12px; background-color: #198754;" t-esc="len(registros)"/>
+                        </h3>
+                        <table class="table" style="width: 100%; font-size: 12px;">
+                            <thead style="background-color: #eef1f6;">
+                                <tr style="text-align: left;">
+                                    <th>Nº</th>
+                                    <th>Evento</th>
+                                    <th>Fecha y hora</th>
+                                    <th>Persona</th>
+                                    <th>Método</th>
+                                    <th>Movimiento</th>
+                                    <th>Punto de acceso</th>
+                                    <th>Resultado</th></tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="registros" t-as="r">
+                                    <tr style="page-break-inside: avoid;">
+                                        <td><span t-esc="r.id"/></td>
+                                        <td><span t-esc="r.evento_puerta_id.iEventoPuertaId"/></td>
+                                        <td><span t-field="r.dtFechaHora"/></td>
+                                        <td><span t-esc="r.persona_id.sNombre or '-'"/></td>
+                                        <td><span t-field="r.sMetodoAcceso"/></td>
+                                        <td><span t-if="r.sTipoMovimiento" t-field="r.sTipoMovimiento"/><span t-else="">-</span></td>
+                                        <td><span t-esc="r.punto_acceso_id.sNombre"/></td>
+                                        <td t-att-style="'color: green;' if r.bExitoso else 'color: red;'"><span t-esc="'Correcto' if r.bExitoso else 'Fallido'"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="page-break-before: always;">
+                        <h3 style="border-bottom: 3px solid red; font-size: 15px; text-transform: uppercase; padding-bottom: 5px; margin-bottom: 12px;">
+                            INCIDENCIAS DE PUERTA <span class="badge" style="color: white; padding: 2px 8px; border-radius: 10px; font-size: 12px; background-color: #dc3545;" t-esc="len(incidencias)"/>
+                        </h3>
+                        <table t-if="incidencias" class="table" style="width: 100%; font-size: 12px;">
+                            <thead style="background-color: #eef1f6;">
+                                <tr style="text-align: left;">
+                                    <th>Nº</th>
+                                    <th>Evento</th>
+                                    <th>Motivo</th></tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="incidencias" t-as="i">
+                                    <tr style="page-break-inside: avoid;">
+                                        <td><span t-esc="i.id"/></td>
+                                        <td><span t-esc="i.evento_puerta_id.iEventoPuertaId"/></td>
+                                        <td><span t-field="i.sMotivo"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                        <p t-if="not incidencias">Sin incidencias en los registros seleccionados.</p>
+                    </div>
+                    <div style="page-break-before: always;">
+                        <h3 style="border-bottom: 3px solid orange; font-size: 15px; text-transform: uppercase; padding-bottom: 5px; margin-bottom: 12px;">
+                            CONTROL DE AFORO <span class="badge" style="color: white; padding: 2px 8px; border-radius: 10px; font-size: 12px; background-color: #f0a500;" t-esc="len(aforos)"/>
+                        </h3>
+                        <table t-if="aforos" class="table" style="width: 100%; font-size: 12px;">
+                            <thead style="background-color: #eef1f6;">
+                                <tr style="text-align: left;">
+                                    <th>Nº</th>
+                                    <th>Evento</th>
+                                    <th>Aforo actual</th>
+                                    <th>Aforo máximo</th>
+                                    <th>Ocupación</th></tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="aforos" t-as="a">
+                                    <tr style="page-break-inside: avoid;">
+                                        <td><span t-esc="a.id"/></td>
+                                        <td><span t-esc="a.evento_puerta_id.iEventoPuertaId"/></td>
+                                        <td><span t-field="a.iAforoActual"/></td>
+                                        <td><span t-field="a.iAforoMaximo"/></td>
+                                        <td><span t-esc="str(a.iAforoActual * 100 // (a.iAforoMaximo or 1)) + ' %'"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                        <p t-if="not aforos">Sin controles de aforo en los registros seleccionados.</p>
+                    </div>
+                    <div style="page-break-before: always;">
+                        <h3 style="border-bottom: 3px solid blue; font-size: 15px; text-transform: uppercase; padding-bottom: 5px; margin-bottom: 12px;">
+                            FICHAJES <span class="badge" style="color: white; padding: 2px 8px; border-radius: 10px; font-size: 12px; background-color: #0d6efd;" t-esc="len(fichajes)"/>
+                        </h3>
+                        <table t-if="fichajes" class="table" style="width: 100%; font-size: 12px;">
+                            <thead style="background-color: #eef1f6;">
+                                <tr style="text-align: left;">
+                                    <th>Nº</th>
+                                    <th>Evento</th>
+                                    <th>Fecha del turno</th>
+                                    <th>Referencia de nómina</th></tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="fichajes" t-as="f">
+                                    <tr style="page-break-inside: avoid;">
+                                        <td><span t-esc="f.id"/></td>
+                                        <td><span t-esc="f.evento_puerta_id.iEventoPuertaId"/></td>
+                                        <td><span t-if="f.dFechaTurno" t-field="f.dFechaTurno"/><span t-else="">-</span></td>
+                                        <td><span t-esc="f.sReferenciaNomina or '-'"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                        <p t-if="not fichajes">Sin fichajes en los registros seleccionados.</p>
+                    </div>
+                    <div style="page-break-before: always;">
+                        <h3 style="border-bottom: 3px solid violet; font-size: 15px; text-transform: uppercase; padding-bottom: 5px; margin-bottom: 12px;">
+                            PUNTOS DE ACCESO <span class="badge" style="color: white; padding: 2px 8px; border-radius: 10px; font-size: 12px; background-color: #a64ca6;" t-esc="len(puntos)"/>
+                        </h3>
+                        <table class="table" style="width: 100%; font-size: 12px;">
+                            <thead style="background-color: #eef1f6;">
+                                <tr style="text-align: left;">
+                                    <th>Nº</th>
+                                    <th>Nombre</th>
+                                    <th>Caseta</th>
+                                    <th>Tipo de dispositivo</th>
+                                    <th>IP</th>
+                                    <th>Registros en este informe</th></tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="puntos" t-as="p">
+                                    <tr style="page-break-inside: avoid;">
+                                        <td><span t-esc="p.id"/></td>
+                                        <td><span t-field="p.sNombre"/></td>
+                                        <td><span t-field="p.sNombreCaseta"/></td>
+                                        <td><span t-field="p.sTipoDispositivo"/></td>
+                                        <td><span t-field="p.sIpDispositivo"/></td>
+                                        <td><span t-esc="len(p.registro_accesos_ids &amp; registros)"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

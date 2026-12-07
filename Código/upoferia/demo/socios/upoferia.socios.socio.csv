@@ -1,0 +1,4 @@
+id,persona_id/id,tipo_socio_id/id
+socio_1,persona_1,tipo_socio_2
+socio_2,persona_2,tipo_socio_3
+socio_3,persona_3,tipo_socio_1

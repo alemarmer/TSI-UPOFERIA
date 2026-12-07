@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="action_upoferia_socio_report" model="ir.actions.report">
+    <field name="name">Informe de Socio</field>
+    <field name="model">upoferia.socios.socio</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">upoferia.upoferia_socio_template</field>
+    <field name="print_report_name">'Socio - %s' % (object.sNombre)</field>
+    <field name="binding_model_id" ref="model_upoferia_socios_socio"/>
+    <field name="binding_type">report</field>
+  </record>
+
+  <record id="action_upoferia_registro_acceso_report" model="ir.actions.report">
+    <field name="name">Informe de Registro de Acceso</field>
+    <field name="model">upoferia.control_accesos.registro_accesos</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">upoferia.upoferia_registro_acceso_template</field>
+    <field name="print_report_name">'Registro de Acceso - %s' % (object.id)</field>
+    <field name="binding_model_id" ref="model_upoferia_control_accesos_registro_accesos"/>
+    <field name="binding_type">report</field>
+  </record>
+
+  <record id="action_upoferia_consentimiento_biometrico_report" model="ir.actions.report">
+    <field name="name">Informe de Consentimientos Biométricos</field>
+    <field name="model">upoferia.socios.consentimiento_biometrico</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">upoferia.upoferia_consentimiento_biometrico_template</field>
+    <field name="print_report_name">'Consentimientos biométricos'</field>
+    <field name="binding_model_id" ref="model_upoferia_socios_consentimiento_biometrico"/>
+    <field name="binding_type">report</field>
+  </record>
+
+  <record id="action_upoferia_tipo_socio_report" model="ir.actions.report">
+    <field name="name">Informe de Tipo de Socio</field>
+    <field name="model">upoferia.socios.tipo_socio</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">upoferia.upoferia_tipo_socio_template</field>
+    <field name="print_report_name">'Tipo de socio - %s' % (object.sName)</field>
+    <field name="binding_model_id" ref="model_upoferia_socios_tipo_socio"/>
+    <field name="binding_type">report</field>
+  </record>
+
+
+  <record id="action_report_registro_xp" model="ir.actions.report">
+    <field name="name">Informe de gamificación</field>
+    <field name="model">upoferia.gamificacion.registro_xp</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">upoferia.upoferia_registro_xp_template</field>
+    <field name="binding_model_id" ref="model_upoferia_gamificacion_registro_xp"/>
+    <field name="binding_type">report</field>
+  </record>
+  <!-- Reporte de temporada de pase -->
+  <record id="action_report_temporada_pase" model="ir.actions.report">
+    <field name="name">Informe de temporada de pase</field>
+    <field name="model">upoferia.gamificacion.temporada_pase</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">upoferia.upoferia_temporada_pase_template</field>
+    <field name="binding_model_id" ref="model_upoferia_gamificacion_temporada_pase"/>
+    <field name="binding_type">report</field>
+  </record>
+  <!-- Reporte de clan -->
+  <record id="action_report_clan" model="ir.actions.report">
+    <field name="name">Informe de clan</field>
+    <field name="model">upoferia.gamificacion.clan</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">upoferia.upoferia_clan_template</field>
+    <field name="binding_model_id" ref="model_upoferia_gamificacion_clan"/>
+    <field name="binding_type">report</field>
+  </record>
+</odoo>

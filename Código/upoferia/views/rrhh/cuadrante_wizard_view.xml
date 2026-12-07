@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Autor: Juanjo (Personal - RRHH y Turnos) -->
+<!-- Asistente (ventana de diálogo) que pide el periodo de los informes de IF-19 y lanza uno de los dos:
+     «Cuadrante de turnos» (rejilla empleados × días) o «Turnos por día» (listado con sus empleados).
+     Debe cargarse ANTES de turno_view.xml: el botón «Imprimir cuadrante» del formulario de Turno
+     usa la acción definida aquí con %(upoferia_rrhh_cuadrante_wizard_action)d, y Odoo solo resuelve
+     esa referencia si la acción ya existe cuando se carga la vista. -->
+<odoo>
+
+    <!-- Formulario de la ventana: las dos fechas del periodo y los botones del pie -->
+    <record id="upoferia_rrhh_cuadrante_wizard_form_view" model="ir.ui.view">
+        <field name="name">upoferia.rrhh.cuadrante_wizard.form</field>
+        <field name="model">upoferia.rrhh.cuadrante_wizard</field>
+        <field name="arch" type="xml">
+            <form string="Imprimir cuadrante o turnos">
+                <group>
+                    <group string="Periodo">
+                        <field name="dFechaDesde"/>
+                        <field name="dFechaHasta"/>
+                    </group>
+                    <group string="Informes">
+                        <div colspan="2" class="text-muted">
+                            <p><b>Cuadrante:</b> una tabla por semana con los empleados en las filas, los días en las
+                               columnas y el horario de cada uno; al final, las horas de cada empleado.</p>
+                            <p><b>Turnos:</b> los turnos de cada día por hora de inicio, con sus empleados,
+                               y el resumen de empleados por turno.</p>
+                        </div>
+                    </group>
+                </group>
+                <!-- En un diálogo, los botones van en <footer>. Cada «Imprimir» llama a un método del modelo
+                     (action_imprimir_cuadrante / action_imprimir_turnos) y «Cancelar» (special="cancel")
+                     cierra la ventana sin guardar nada -->
+                <footer>
+                    <button name="action_imprimir_cuadrante" type="object" string="Imprimir cuadrante" class="btn-primary" data-hotkey="q"/>
+                    <button name="action_imprimir_turnos" type="object" string="Imprimir turnos" class="btn-secondary" data-hotkey="w"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción que abre la ventana: target="new" la muestra como diálogo emergente sobre la pantalla actual -->
+    <record id="upoferia_rrhh_cuadrante_wizard_action" model="ir.actions.act_window">
+        <field name="name">Imprimir cuadrante o turnos</field>
+        <field name="res_model">upoferia.rrhh.cuadrante_wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

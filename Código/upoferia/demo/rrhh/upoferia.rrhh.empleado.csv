@@ -1,0 +1,6 @@
+id,persona_id/id,sRol,sPuesto,sTipoPersonal
+empleado_1,persona_9,encargado,Encargada de caseta,fijo
+empleado_2,persona_10,camarero,Camarero de barra,temporal
+empleado_3,persona_11,cocina,Cocinera,fijo
+empleado_4,persona_12,montaje,Montador,temporal
+empleado_5,persona_13,seguridad,Vigilante de acceso,voluntario

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista Lista -->
+    <record id="upoferia_control_accesos_registro_accesos_list_view" model="ir.ui.view">
+        <field name="name">upoferia.control_accesos.registro_accesos.list</field>
+        <field name="model">upoferia.control_accesos.registro_accesos</field>
+        <field name="arch" type="xml">
+            <list string="Registros de Accesos">
+                <header>
+                    <button name="action_print_registro_acceso" type="object" class="btn-primary" string="Informe Registros de Accesos - PDF" display="always"/>
+                </header>
+                <field name="punto_acceso_id"/>
+                <field name="dtFechaHora"/>
+                <field name="sMetodoAcceso"/>
+                <field name="sTipoMovimiento"/>
+                <field name="persona_id"/>
+                <field name="evento_puerta_id"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista Formulario -->
+    <record id="upoferia_control_accesos_registro_accesos_form_view" model="ir.ui.view">
+        <field name="name">upoferia.control_accesos.registro_accesos.form</field>
+        <field name="model">upoferia.control_accesos.registro_accesos</field>
+        <field name="arch" type="xml">
+            <form string="Registros de Accesos">
+                <header>
+                    <button name="action_print_registro_acceso" type="object" class="btn-primary" string="Informe Registros de Accesos - PDF"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="punto_acceso_id"/>
+                        <field name="dtFechaHora"/>
+                        <field name="sMetodoAcceso"/>
+                        <field name="sTipoMovimiento"/>
+                        <field name="persona_id"/>
+                        <field name="evento_puerta_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista Calendar -->
+    <record id="upoferia_control_accesos_registro_accesos_calendar_view" model="ir.ui.view">
+        <field name="name">upoferia.control_accesos.registro_accesos.calendar</field>
+        <field name="model">upoferia.control_accesos.registro_accesos</field>
+        <field name="arch" type="xml">
+            <calendar string="Registros de Accesos" date_start="dtFechaHora" color="sTipoMovimiento">
+                <field name="punto_acceso_id"/>
+                <field name="sMetodoAcceso"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Vista pivote -->
+    <record id="upoferia_registro_acceso_pivot_view" model="ir.ui.view">
+        <field name="name">upoferia.control_accesos.registro_accesos.pivot</field>
+        <field name="model">upoferia.control_accesos.registro_accesos</field>
+        <field name="arch" type="xml">
+            <pivot string="Análisis de Accesos">
+                <field name="punto_acceso_id" type="row"/>
+                <field name="sTipoMovimiento" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Filtro por tipo de evento -->
+    <record id="upoferia_control_accesos_registro_accesos_search_view" model="ir.ui.view">
+        <field name="name">upoferia.control_accesos.registro_accesos.search</field>
+        <field name="model">upoferia.control_accesos.registro_accesos</field>
+        <field name="arch" type="xml">
+            <search string="Registros de accesos">
+                <filter name="f_incidencias" string="Incidencias" domain="[('evento_puerta_id.incidencia_ids', '!=', False)]"/>
+                <filter name="f_aforo" string="Control de aforo" domain="[('evento_puerta_id.aforo_ids', '!=', False)]"/>
+                <filter name="f_fichajes" string="Fichajes" domain="[('evento_puerta_id.fichaje_ids', '!=', False)]"/>
+                <separator/>
+                <filter name="f_fallidos" string="Accesos fallidos" domain="[('bExitoso', '=', False)]"/>
+                <filter name="f_correctos" string="Accesos correctos" domain="[('bExitoso', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Acción de Ventana -->
+    <record id="upoferia_control_accesos_registro_accesos_action" model="ir.actions.act_window">
+        <field name="name">Registros de Accesos</field>
+        <field name="res_model">upoferia.control_accesos.registro_accesos</field>
+        <field name="view_mode">list,form,calendar</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea el primer registro de acceso para comenzar a gestionar el control de accesos.
+            </p>
+        </field>
+    </record>
+</odoo>

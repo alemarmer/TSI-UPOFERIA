@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Autor: Juanjo (Personal - RRHH y Turnos) -->
+<odoo>
+
+    <record id="upoferia_rrhh_turno_list_view" model="ir.ui.view">
+        <field name="name">upoferia.rrhh.turno.list</field>
+        <field name="model">upoferia.rrhh.turno</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="sEstado == 'finalizado'" decoration-info="sEstado == 'en_curso'">
+                <field name="dFecha"/>
+                <field name="fHoraInicio" widget="float_time"/>
+                <field name="fHoraFin" widget="float_time"/>
+                <field name="fDuracion" widget="upoferia_duracion_barra" sum="Total"/>
+                <field name="iNumEmpleados"/>
+                <field name="sEstado" widget="upoferia_estado_badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="upoferia_rrhh_turno_form_view" model="ir.ui.view">
+        <field name="name">upoferia.rrhh.turno.form</field>
+        <field name="model">upoferia.rrhh.turno</field>
+        <field name="arch" type="xml">
+            <form string="Turno">
+                <header>
+                    <button name="action_copiar_semana_siguiente" type="object" string="Copiar a la semana siguiente"
+                            invisible="not id"/>
+                    <!-- Botón de tipo «action»: no llama a un método, abre la acción del asistente del informe IF-19 -->
+                    <button name="%(upoferia_rrhh_cuadrante_wizard_action)d" type="action" string="Imprimir cuadrante"/>
+                    <field name="sEstado" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <field name="id" invisible="1"/>
+                    <group>
+                        <group string="Horario">
+                            <field name="dFecha"/>
+                            <field name="fHoraInicio" widget="float_time"/>
+                            <field name="fHoraFin" widget="float_time"/>
+                        </group>
+                        <group string="Resumen">
+                            <field name="fDuracion" widget="upoferia_duracion_barra"/>
+                            <field name="iNumEmpleados"/>
+                            <field name="dtFechaHoraInicio"/>
+                            <field name="dtFechaHoraFin"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Empleados asignados" name="empleados">
+                            <field name="empleado_ids">
+                                <list>
+                                    <field name="sNombre"/>
+                                    <field name="sDni"/>
+                                    <field name="sRol"/>
+                                    <field name="sPuesto"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="upoferia_rrhh_turno_search_view" model="ir.ui.view">
+        <field name="name">upoferia.rrhh.turno.search</field>
+        <field name="model">upoferia.rrhh.turno</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="dFecha"/>
+                <field name="empleado_ids"/>
+                <filter string="Hoy" name="hoy"
+                        domain="[('dFecha', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="Próximos" name="proximos"
+                        domain="[('dFecha', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="Pasados" name="pasados"
+                        domain="[('dFecha', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter string="Sin empleados" name="sin_empleados" domain="[('iNumEmpleados', '=', 0)]"/>
+                <filter string="Fecha" name="filter_fecha" date="dFecha"/>
+                <group expand="0" string="Agrupar por">
+                    <filter string="Día" name="group_dia" context="{'group_by': 'dFecha:day'}"/>
+                    <filter string="Semana" name="group_semana" context="{'group_by': 'dFecha:week'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="upoferia_rrhh_turno_calendar_view" model="ir.ui.view">
+        <field name="name">upoferia.rrhh.turno.calendar</field>
+        <field name="model">upoferia.rrhh.turno</field>
+        <field name="arch" type="xml">
+            <calendar string="Turnos" date_start="dtFechaHoraInicio" date_stop="dtFechaHoraFin"
+                      mode="week" quick_create="0">
+                <field name="iNumEmpleados"/>
+                <field name="empleado_ids" widget="many2many_tags"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="upoferia_rrhh_turno_pivot_view" model="ir.ui.view">
+        <field name="name">upoferia.rrhh.turno.pivot</field>
+        <field name="model">upoferia.rrhh.turno</field>
+        <field name="arch" type="xml">
+            <pivot string="Horas de turno">
+                <field name="dFecha" interval="week" type="row"/>
+                <field name="fDuracion" type="measure"/>
+                <field name="iNumEmpleados" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="upoferia_rrhh_turno_action" model="ir.actions.act_window">
+        <field name="name">Turnos</field>
+        <field name="res_model">upoferia.rrhh.turno</field>
+        <field name="view_mode">list,form,calendar,pivot</field>
+        <field name="context">{'search_default_proximos': 1}</field>
+    </record>
+
+</odoo>
