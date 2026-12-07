@@ -52,10 +52,10 @@ class Empleado(models.Model):
         for record in self:
             record.display_name = '%s (%s)' % (record.sNombre or '?', record.sDni or '?')
 
-    @api.depends('asignacion_taquilla_ids.fecha_fin')
+    @api.depends('asignacion_taquilla_ids.dFechaFin')
     def _compute_taquilla_actual(self):
         for record in self:
-            vigente = record.asignacion_taquilla_ids.filtered(lambda a: not a.fecha_fin)[:1]
+            vigente = record.asignacion_taquilla_ids.filtered(lambda a: not a.dFechaFin)[:1]
             record.taquilla_actual_id = vigente.taquilla_id
 
     @api.depends('turno_ids')
@@ -138,7 +138,7 @@ class Empleado(models.Model):
         if vals.get('bActivo') is False:
             # Al darse de baja, se libera su taquilla
             for record in self:
-                record.asignacion_taquilla_ids.filtered(lambda a: not a.fecha_fin).action_cerrar()
+                record.asignacion_taquilla_ids.filtered(lambda a: not a.dFechaFin).action_cerrar()
         return super().write(vals)
 
     def unlink(self):

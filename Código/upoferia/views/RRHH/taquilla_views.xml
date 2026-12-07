@@ -6,11 +6,11 @@
         <field name="name">upoferia.rrhh.taquilla.list</field>
         <field name="model">upoferia.rrhh.taquilla</field>
         <field name="arch" type="xml">
-            <list decoration-success="estado == 'disponible'" decoration-warning="estado == 'mantenimiento'">
-                <field name="numero"/>
-                <field name="ubicacion"/>
+            <list decoration-success="sEstado == 'disponible'" decoration-warning="sEstado == 'mantenimiento'">
+                <field name="iNumero"/>
+                <field name="sUbicacion"/>
                 <field name="empleado_actual_id"/>
-                <field name="estado" widget="upoferia_estado_badge"/>
+                <field name="sEstado" widget="upoferia_estado_badge"/>
             </list>
         </field>
     </record>
@@ -23,35 +23,35 @@
                 <header>
                     <button name="action_ver_asignaciones" type="object" string="Ver asignaciones"/>
                     <button name="action_poner_mantenimiento" type="object" string="Poner en mantenimiento"
-                            invisible="estado != 'disponible'"/>
+                            invisible="sEstado != 'disponible'"/>
                     <button name="action_poner_disponible" type="object" string="Marcar disponible"
-                            class="btn-primary" invisible="estado != 'mantenimiento'"/>
-                    <field name="estado" widget="statusbar"/>
+                            class="btn-primary" invisible="sEstado != 'mantenimiento'"/>
+                    <field name="sEstado" widget="statusbar"/>
                 </header>
                 <sheet>
                     <div class="oe_title">
-                        <label for="numero"/>
-                        <h1><field name="numero"/></h1>
+                        <label for="iNumero"/>
+                        <h1><field name="iNumero"/></h1>
                     </div>
                     <group>
                         <group string="Datos">
-                            <field name="ubicacion"/>
+                            <field name="sUbicacion"/>
                         </group>
                         <group string="Ocupación">
                             <field name="asignacion_vigente_id"/>
                             <field name="empleado_actual_id"/>
-                            <field name="num_asignaciones"/>
+                            <field name="iNumAsignaciones"/>
                         </group>
                     </group>
                     <notebook>
                         <page string="Historial de asignaciones" name="asignaciones">
                             <field name="asignacion_ids" readonly="1">
-                                <list decoration-bf="vigente">
+                                <list decoration-bf="bVigente">
                                     <field name="empleado_id"/>
-                                    <field name="fecha_inicio"/>
-                                    <field name="fecha_fin"/>
-                                    <field name="duracion_dias"/>
-                                    <field name="vigente"/>
+                                    <field name="dFechaInicio"/>
+                                    <field name="dFechaFin"/>
+                                    <field name="iDuracionDias"/>
+                                    <field name="bVigente"/>
                                 </list>
                             </field>
                         </page>
@@ -66,15 +66,15 @@
         <field name="model">upoferia.rrhh.taquilla</field>
         <field name="arch" type="xml">
             <search>
-                <field name="numero"/>
-                <field name="ubicacion"/>
+                <field name="iNumero"/>
+                <field name="sUbicacion"/>
                 <field name="empleado_actual_id"/>
-                <filter string="Disponibles" name="disponibles" domain="[('estado', '=', 'disponible')]"/>
-                <filter string="Ocupadas" name="ocupadas" domain="[('estado', '=', 'ocupada')]"/>
-                <filter string="En mantenimiento" name="mantenimiento" domain="[('estado', '=', 'mantenimiento')]"/>
+                <filter string="Disponibles" name="disponibles" domain="[('sEstado', '=', 'disponible')]"/>
+                <filter string="Ocupadas" name="ocupadas" domain="[('sEstado', '=', 'ocupada')]"/>
+                <filter string="En mantenimiento" name="mantenimiento" domain="[('sEstado', '=', 'mantenimiento')]"/>
                 <group expand="0" string="Agrupar por">
-                    <filter string="Estado" name="group_estado" context="{'group_by': 'estado'}"/>
-                    <filter string="Ubicación" name="group_ubicacion" context="{'group_by': 'ubicacion'}"/>
+                    <filter string="Estado" name="group_estado" context="{'group_by': 'sEstado'}"/>
+                    <filter string="Ubicación" name="group_ubicacion" context="{'group_by': 'sUbicacion'}"/>
                 </group>
             </search>
         </field>
@@ -85,7 +85,7 @@
         <field name="model">upoferia.rrhh.taquilla</field>
         <field name="arch" type="xml">
             <graph string="Taquillas por estado" type="pie">
-                <field name="estado"/>
+                <field name="sEstado"/>
             </graph>
         </field>
     </record>

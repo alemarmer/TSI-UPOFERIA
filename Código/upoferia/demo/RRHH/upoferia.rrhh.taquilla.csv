@@ -1,4 +1,4 @@
-id,numero,ubicacion,estado
+id,iNumero,sUbicacion,sEstado
 taquilla_1,101,Vestuario norte,disponible
 taquilla_2,102,Vestuario norte,disponible
 taquilla_3,103,Vestuario sur,disponible

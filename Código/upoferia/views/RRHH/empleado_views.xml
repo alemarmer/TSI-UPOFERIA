@@ -109,11 +109,11 @@
                         <page string="Uniformes" name="uniformes">
                             <field name="entrega_uniforme_ids">
                                 <list>
-                                    <field name="fecha_entrega"/>
-                                    <field name="prenda"/>
-                                    <field name="talla"/>
-                                    <field name="cantidad"/>
-                                    <field name="estado" widget="upoferia_estado_badge"/>
+                                    <field name="dFechaEntrega"/>
+                                    <field name="sPrenda"/>
+                                    <field name="sTalla"/>
+                                    <field name="iCantidad"/>
+                                    <field name="sEstado" widget="upoferia_estado_badge"/>
                                 </list>
                             </field>
                         </page>
@@ -121,9 +121,9 @@
                             <field name="asignacion_taquilla_ids">
                                 <list>
                                     <field name="taquilla_id"/>
-                                    <field name="fecha_inicio"/>
-                                    <field name="fecha_fin"/>
-                                    <field name="vigente"/>
+                                    <field name="dFechaInicio"/>
+                                    <field name="dFechaFin"/>
+                                    <field name="bVigente"/>
                                 </list>
                             </field>
                         </page>

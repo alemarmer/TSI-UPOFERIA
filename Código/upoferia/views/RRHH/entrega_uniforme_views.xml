@@ -6,15 +6,15 @@
         <field name="name">upoferia.rrhh.entrega_uniforme.list</field>
         <field name="model">upoferia.rrhh.entrega_uniforme</field>
         <field name="arch" type="xml">
-            <list decoration-info="estado == 'entregado'" decoration-muted="estado == 'devuelto'"
-                  decoration-danger="estado in ('perdido', 'deteriorado')">
+            <list decoration-info="sEstado == 'entregado'" decoration-muted="sEstado == 'devuelto'"
+                  decoration-danger="sEstado in ('perdido', 'deteriorado')">
                 <field name="empleado_id"/>
-                <field name="prenda"/>
-                <field name="talla"/>
-                <field name="cantidad"/>
-                <field name="fecha_entrega"/>
-                <field name="fecha_devolucion"/>
-                <field name="estado" widget="upoferia_estado_badge"/>
+                <field name="sPrenda"/>
+                <field name="sTalla"/>
+                <field name="iCantidad"/>
+                <field name="dFechaEntrega"/>
+                <field name="dFechaDevolucion"/>
+                <field name="sEstado" widget="upoferia_estado_badge"/>
             </list>
         </field>
     </record>
@@ -26,20 +26,20 @@
             <form string="Entrega de uniforme">
                 <header>
                     <button name="action_registrar_devolucion" type="object" string="Registrar devolución"
-                            class="btn-primary" invisible="estado != 'entregado'"/>
-                    <field name="estado" widget="statusbar" statusbar_visible="entregado,devuelto"/>
+                            class="btn-primary" invisible="sEstado != 'entregado'"/>
+                    <field name="sEstado" widget="statusbar" statusbar_visible="entregado,devuelto"/>
                 </header>
                 <sheet>
                     <group>
                         <group string="Prenda">
                             <field name="empleado_id"/>
-                            <field name="prenda"/>
-                            <field name="talla"/>
-                            <field name="cantidad"/>
+                            <field name="sPrenda"/>
+                            <field name="sTalla"/>
+                            <field name="iCantidad"/>
                         </group>
                         <group string="Fechas">
-                            <field name="fecha_entrega"/>
-                            <field name="fecha_devolucion"/>
+                            <field name="dFechaEntrega"/>
+                            <field name="dFechaDevolucion"/>
                         </group>
                     </group>
                 </sheet>
@@ -53,18 +53,18 @@
         <field name="arch" type="xml">
             <search>
                 <field name="empleado_id"/>
-                <field name="prenda"/>
-                <field name="talla"/>
-                <filter string="Pendientes de devolver" name="entregadas" domain="[('estado', '=', 'entregado')]"/>
-                <filter string="Devueltas" name="devueltas" domain="[('estado', '=', 'devuelto')]"/>
+                <field name="sPrenda"/>
+                <field name="sTalla"/>
+                <filter string="Pendientes de devolver" name="entregadas" domain="[('sEstado', '=', 'entregado')]"/>
+                <filter string="Devueltas" name="devueltas" domain="[('sEstado', '=', 'devuelto')]"/>
                 <filter string="Perdidas o deterioradas" name="incidencias"
-                        domain="[('estado', 'in', ['perdido', 'deteriorado'])]"/>
+                        domain="[('sEstado', 'in', ['perdido', 'deteriorado'])]"/>
                 <separator/>
-                <filter string="Fecha de entrega" name="filter_fecha_entrega" date="fecha_entrega"/>
+                <filter string="Fecha de entrega" name="filter_fecha_entrega" date="dFechaEntrega"/>
                 <group expand="0" string="Agrupar por">
                     <filter string="Empleado" name="group_empleado" context="{'group_by': 'empleado_id'}"/>
-                    <filter string="Prenda" name="group_prenda" context="{'group_by': 'prenda'}"/>
-                    <filter string="Estado" name="group_estado" context="{'group_by': 'estado'}"/>
+                    <filter string="Prenda" name="group_prenda" context="{'group_by': 'sPrenda'}"/>
+                    <filter string="Estado" name="group_estado" context="{'group_by': 'sEstado'}"/>
                 </group>
             </search>
         </field>
@@ -74,11 +74,11 @@
         <field name="name">upoferia.rrhh.entrega_uniforme.calendar</field>
         <field name="model">upoferia.rrhh.entrega_uniforme</field>
         <field name="arch" type="xml">
-            <calendar string="Entregas de uniforme" date_start="fecha_entrega" date_stop="fecha_devolucion"
+            <calendar string="Entregas de uniforme" date_start="dFechaEntrega" date_stop="dFechaDevolucion"
                       color="empleado_id" mode="month" quick_create="0">
                 <field name="empleado_id"/>
-                <field name="prenda"/>
-                <field name="estado"/>
+                <field name="sPrenda"/>
+                <field name="sEstado"/>
             </calendar>
         </field>
     </record>
