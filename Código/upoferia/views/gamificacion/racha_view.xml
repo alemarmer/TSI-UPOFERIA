@@ -22,11 +22,13 @@
             <form string="Rachas">
                 <sheet>
                     <group>
+                        <field name="registro_xp_id"/>
+                        <field name="multiplicador_exp"/>
                         <field name="fecha_inicio"/>
                         <field name="duracion"/>
                     </group>
                 </sheet>
-            </form>     
+            </form>    
         </field>
     </record>
 
