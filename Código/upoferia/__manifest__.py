@@ -40,18 +40,19 @@ Long description of module's purpose
         'views/gamificacion/temporada_pase_view.xml',
         'views/gamificacion/clan_view.xml',
         'views/menu.xml',
+        'demo/upoferia.clan.csv',
+        'demo/upoferia.temporada_pase.csv',
+        'demo/upoferia.recompensa.csv',
+        'demo/upoferia.registro_xp.csv',
+        'demo/upoferia.mision.csv',
+        'demo/upoferia.mision_descubrimiento.csv',
+        'demo/upoferia.mision_evento.csv',
+        'demo/upoferia.mision_social.csv',
+        'demo/upoferia.racha.csv',
     ],
     # only loaded in demonstration mode
     'demo': [
-    'demo/upoferia.clan.csv',
-    'demo/upoferia.temporada_pase.csv',
-    'demo/upoferia.recompensa.csv',
-    'demo/upoferia.registro_xp.csv',
-    'demo/upoferia.mision.csv',
-    'demo/upoferia.mision_descubrimiento.csv',
-    'demo/upoferia.mision_evento.csv',
-    'demo/upoferia.mision_social.csv',
-    'demo/upoferia.racha.csv',
+
     ],
     'application': True,    
     'assets': {
