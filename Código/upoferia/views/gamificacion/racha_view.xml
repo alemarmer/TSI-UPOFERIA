@@ -7,7 +7,6 @@
         <field name="arch" type="xml">
             <list string="Rachas">
                 <field name="multiplicador_exp" string="Bonificación de XP" widget="upoferia_bonificacion_racha"/>
-                <field name="multiplicador_exp"/>
                 <field name="duracion"/>
                 <field name="registro_xp_id"/>
             </list>
