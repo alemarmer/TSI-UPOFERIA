@@ -1,0 +1,4 @@
+id,taquilla_id/id,empleado_id/id,fecha_inicio,fecha_fin
+asignacion_taquilla_1,taquilla_2,empleado_1,2026-09-07,
+asignacion_taquilla_2,taquilla_3,empleado_3,2026-10-22,
+asignacion_taquilla_3,taquilla_1,empleado_2,2026-11-12,2026-12-02

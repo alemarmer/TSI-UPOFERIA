@@ -1,0 +1,6 @@
+id,numero,ubicacion,estado
+taquilla_1,101,Vestuario norte,disponible
+taquilla_2,102,Vestuario norte,disponible
+taquilla_3,103,Vestuario sur,disponible
+taquilla_4,104,Vestuario sur,mantenimiento
+taquilla_5,105,Almacén de la caseta,disponible

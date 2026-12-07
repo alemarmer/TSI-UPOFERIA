@@ -1,0 +1,6 @@
+id,empleado_id/id,tipo_contrato,fecha_inicio,fecha_fin,precio_hora
+contrato_laboral_1,empleado_1,indefinido,2025-01-07,,16.5
+contrato_laboral_2,empleado_2,temporal,2026-11-02,2027-04-30,11.75
+contrato_laboral_3,empleado_3,indefinido,2025-11-03,,14.2
+contrato_laboral_4,empleado_4,temporal,2025-11-03,2026-05-29,11.0
+contrato_laboral_5,empleado_4,obra,2026-10-05,2027-04-30,12.0

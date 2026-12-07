@@ -56,7 +56,19 @@ Long description of module's purpose
     },
     # only loaded in demonstration mode
     'demo': [
-        'demo/RRHH/rrhh_demo.xml',
+        # Personal (RRHH y Turnos) - Juanjo: un CSV por modelo, en orden de dependencias
+        'demo/RRHH/upoferia.rrhh.taquilla.csv',
+        'demo/RRHH/upoferia.rrhh.curso_formacion.csv',
+        'demo/RRHH/upoferia.rrhh.empleado.csv',
+        'demo/RRHH/upoferia.rrhh.disponibilidad.csv',
+        'demo/RRHH/upoferia.rrhh.certificacion.csv',
+        'demo/RRHH/upoferia.rrhh.contrato_laboral.csv',
+        'demo/RRHH/upoferia.rrhh.despido.csv',
+        'demo/RRHH/upoferia.rrhh.entrega_uniforme.csv',
+        'demo/RRHH/upoferia.rrhh.asignacion_taquilla.csv',
+        'demo/RRHH/upoferia.rrhh.formacion_empleado.csv',
+        'demo/RRHH/upoferia.rrhh.turno.csv',
+        'demo/RRHH/upoferia.rrhh.ausencia.csv',
     ],
 }
 
