@@ -8,24 +8,24 @@
       El listado de turnos por día es el otro informe de IF-19: reports/turnos_periodo_report.xml.
     - Acción del informe (ir.actions.report) + plantilla QWeb + CSS propio dentro de la plantilla.
     - Se lanza desde el asistente upoferia.rrhh.cuadrante_wizard, que pasa el periodo en «data».
-    - Los datos salen de models/rrhh/informe_cuadrante_turnos.py (modelo abstracto report.upoferia.report_cuadrante_turnos).
+    - Los datos salen de models/rrhh/informe_cuadrante_turnos.py (modelo abstracto report.upoferia.upoferia_cuadrante_turnos_template).
     - El CSS está escrito para wkhtmltopdf (el motor que usa Odoo para el PDF): tablas, bloques en línea y
       colores planos; sin flexbox, grid ni variables CSS porque su motor de renderizado es antiguo.
 -->
 <odoo>
 
     <!-- Acción del informe: qué modelo lo lanza (el asistente) y qué plantilla dibuja el PDF -->
-    <record id="action_report_cuadrante_turnos" model="ir.actions.report">
+    <record id="action_upoferia_cuadrante_turnos_report" model="ir.actions.report">
         <field name="name">Cuadrante de turnos</field>
         <field name="model">upoferia.rrhh.cuadrante_wizard</field>
         <field name="report_type">qweb-pdf</field>
-        <field name="report_name">upoferia.report_cuadrante_turnos</field>
-        <field name="report_file">upoferia.report_cuadrante_turnos</field>
+        <field name="report_name">upoferia.upoferia_cuadrante_turnos_template</field>
+        <field name="report_file">upoferia.upoferia_cuadrante_turnos_template</field>
     </record>
 
     <!-- Plantilla QWeb: t-esc escribe un valor, t-foreach repite un bloque, t-if / t-else lo muestran o no
          y t-att-class / t-attf-class ponen la clase de una celda (día fuera del periodo, hoy...) -->
-    <template id="report_cuadrante_turnos">
+    <template id="upoferia_cuadrante_turnos_template">
         <t t-call="web.html_container">
             <t t-call="web.external_layout">
                 <div class="page upo-cuad">

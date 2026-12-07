@@ -22,7 +22,7 @@ MAX_DIAS_TODOS = 14      # hasta 14 días se listan todos (también los vacíos)
 
 
 class ReportTurnosPeriodo(models.AbstractModel):
-    _name = 'report.upoferia.report_turnos_periodo'
+    _name = 'report.upoferia.upoferia_turnos_periodo_template'
     _description = 'Datos del informe IF-19 Turnos por día'
 
     @api.model

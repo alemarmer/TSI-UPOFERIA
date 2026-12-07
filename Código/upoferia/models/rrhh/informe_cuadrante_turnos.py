@@ -81,7 +81,7 @@ def _cabecera(desde, hasta, hoy):
 
 
 class ReportCuadranteTurnos(models.AbstractModel):
-    _name = 'report.upoferia.report_cuadrante_turnos'
+    _name = 'report.upoferia.upoferia_cuadrante_turnos_template'
     _description = 'Datos del informe IF-19 Cuadrante de turnos (rejilla empleados × días)'
 
     @api.model
