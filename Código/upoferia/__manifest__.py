@@ -38,6 +38,7 @@ Long description of module's purpose
         'views/RRHH/asignacion_taquilla_views.xml',
         'views/RRHH/curso_formacion_views.xml',
         'views/RRHH/formacion_empleado_views.xml',
+        'views/RRHH/cuadrante_wizard_views.xml',   # antes que turno_views.xml (lo usa el botón de Turno)
         'views/RRHH/turno_views.xml',
         'report/RRHH/cuadrante_turnos_report.xml',
         'views/RRHH/menus.xml',

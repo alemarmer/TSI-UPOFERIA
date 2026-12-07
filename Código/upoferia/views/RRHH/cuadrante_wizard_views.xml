@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Autor: Juanjo (Personal - RRHH y Turnos) -->
+<!-- Asistente (ventana de diálogo) que pide el periodo del informe IF-19 «Cuadrante de turnos».
+     Debe cargarse ANTES de turno_views.xml: el botón «Imprimir cuadrante» del formulario de Turno
+     usa la acción definida aquí con %(upoferia_rrhh_cuadrante_wizard_action)d, y Odoo solo resuelve
+     esa referencia si la acción ya existe cuando se carga la vista. -->
+<odoo>
+
+    <!-- Formulario de la ventana: las dos fechas del periodo y los botones del pie -->
+    <record id="upoferia_rrhh_cuadrante_wizard_form_view" model="ir.ui.view">
+        <field name="name">upoferia.rrhh.cuadrante_wizard.form</field>
+        <field name="model">upoferia.rrhh.cuadrante_wizard</field>
+        <field name="arch" type="xml">
+            <form string="Imprimir cuadrante de turnos">
+                <group>
+                    <group string="Periodo">
+                        <field name="fecha_desde"/>
+                        <field name="fecha_hasta"/>
+                    </group>
+                </group>
+                <!-- En un diálogo, los botones van en <footer>. «Imprimir» llama al método action_imprimir
+                     del modelo y «Cancelar» (special="cancel") cierra la ventana sin guardar nada -->
+                <footer>
+                    <button name="action_imprimir" type="object" string="Imprimir" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción que abre la ventana: target="new" la muestra como diálogo emergente sobre la pantalla actual -->
+    <record id="upoferia_rrhh_cuadrante_wizard_action" model="ir.actions.act_window">
+        <field name="name">Imprimir cuadrante de turnos</field>
+        <field name="res_model">upoferia.rrhh.cuadrante_wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>
