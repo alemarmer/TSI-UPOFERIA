@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="owl.IncidenciasPrioridad" owl="1">
+        <div t-att-class="esPantalla ? 'o_upo_pantalla o_action' : ''">
+            <div t-if="esPantalla" class="o_upo_cabecera">
+                <div>
+                    <div class="o_upo_antetitulo">UPOFERIA</div>
+                    <h1 class="o_upo_titulo">Incidencias por prioridad</h1>
+                </div>
+                <SelectorCaseta casetas="state.casetas" casetaId="state.casetaId" onChange.bind="onCambiarCaseta"/>
+            </div>
+
+            <div class="o_upo_bloque">
+                <h3 class="o_upo_bloque_titulo">
+                    <i class="fa fa-exclamation-triangle me-2"/>Incidencias abiertas por prioridad
+                    <span t-if="!state.cargando" class="badge rounded-pill text-bg-secondary ms-2" t-esc="state.iTotal"/>
+                </h3>
+                <div t-if="state.cargando" class="o_upo_vacio">Cargando…</div>
+                <div t-elif="!state.iTotal" class="o_upo_vacio o_upo_vacio_ok">
+                    <i class="fa fa-check-circle me-1"/> No hay incidencias abiertas.
+                </div>
+                <div t-else="">
+                    <div t-foreach="state.barras" t-as="oBarra" t-key="oBarra.sClave"
+                         class="o_upo_prioridad o_upo_clicable" t-on-click="() => this.abrirPrioridad(oBarra)">
+                        <span class="o_upo_prioridad_nombre" t-esc="oBarra.sNombre"/>
+                        <div class="o_upo_prioridad_pista">
+                            <div t-attf-class="o_upo_prioridad_barra o_upo_prioridad_{{ oBarra.sClave }}"
+                                 t-attf-style="width: {{ oBarra.fAncho }}%;"/>
+                        </div>
+                        <span class="o_upo_prioridad_valor" t-esc="oBarra.iCantidad"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

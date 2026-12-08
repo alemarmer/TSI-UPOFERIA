@@ -1,0 +1,7 @@
+id,sNombre_evento,tipo_evento_id/id,dFecha_hora_inicio,dFecha_hora_fin,iAforo_reservado,sEstado,caseta_id/id
+evento_1,Concurso de enganches,tipo_evento_1,2027-04-22 10:00:00,2027-04-22 14:00:00,120,programado,caseta_1
+evento_2,Concurso del mejor rebujito,tipo_evento_1,2027-04-23 18:00:00,2027-04-23 21:00:00,60,en_curso,caseta_1
+evento_3,Concurso de sevillanas,tipo_evento_1,2027-04-20 20:00:00,2027-04-20 23:00:00,80,finalizado,caseta_2
+evento_4,Noche flamenca,tipo_evento_2,2027-04-21 22:00:00,2027-04-22 00:30:00,150,programado,caseta_1
+evento_5,Fiesta de rumba,tipo_evento_2,2027-04-24 21:00:00,2027-04-24 23:30:00,200,programado,caseta_2
+evento_6,Degustación de jamón,tipo_evento_3,2027-04-21 13:00:00,2027-04-21 15:00:00,40,programado,caseta_2

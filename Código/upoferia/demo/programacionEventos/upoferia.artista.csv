@@ -1,0 +1,4 @@
+id,persona_id/id,fCache_base,sMontaje,bIluminacion,fPotencia_kw,sSonido,sEspacio
+artista_1,persona_4,800,Escenario pequeño con tablao,1,3.5,Dos micrófonos y monitor,Carpa principal
+artista_2,persona_5,1200,Escenario grande,1,8,Equipo completo de sonido,Escenario exterior
+artista_3,persona_6,500,Sin montaje,0,1,Acústico,Plaza central

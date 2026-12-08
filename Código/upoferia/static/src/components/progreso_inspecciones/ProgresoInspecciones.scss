@@ -1,0 +1,76 @@
+
+$casetas-verde: #2e7d4f;
+$casetas-oro: #e8b04a;
+$casetas-rojo: #c0392b;
+$casetas-ambar: #c98a0b;
+$casetas-gris: #7b8794;
+
+.o_upo_progreso {
+    padding: 8px 10px;
+    margin: 0 -10px;
+    border-radius: 6px;
+
+    &:hover {
+        background-color: #fdf6e7;
+    }
+}
+
+.o_upo_progreso_cabecera {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 4px;
+    font-size: 0.85rem;
+}
+
+.o_upo_progreso_ref {
+    font-family: monospace;
+    font-weight: 700;
+}
+
+.o_upo_progreso_caseta {
+    flex: 1;
+    color: #52606d;
+}
+
+.o_upo_progreso_fecha {
+    color: $casetas-gris;
+}
+
+.o_upo_boton_imprimir {
+    padding: 0 8px;
+    font-size: 0.75rem;
+}
+
+.o_upo_progreso_fila {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.o_upo_barra {
+    flex: 1;
+    height: 10px;
+    border-radius: 5px;
+    background-color: #e4e7eb;
+    overflow: hidden;
+}
+
+.o_upo_barra_relleno {
+    height: 100%;
+    border-radius: 5px;
+    transition: width 0.4s ease;
+}
+
+.o_upo_progreso_valor {
+    width: 44px;
+    text-align: right;
+    font-weight: 700;
+}
+
+.o_upo_nivel_alto { background-color: $casetas-verde; }
+.o_upo_nivel_medio { background-color: $casetas-oro; }
+.o_upo_nivel_bajo { background-color: $casetas-rojo; }
+.o_upo_texto_alto { color: $casetas-verde; }
+.o_upo_texto_medio { color: $casetas-ambar; }
+.o_upo_texto_bajo { color: $casetas-rojo; }

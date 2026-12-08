@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="upoferia_concurso_template">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="doc">
+        <t t-call="web.external_layout">
+          <div class="page">
+            <style>
+              .uf-titulo { background: #7a1f2b; color: #fff; padding: 14px 18px; border-radius: 6px; margin-bottom: 14px; }
+              .uf-titulo h2 { margin: 0; font-size: 24px; }
+              .uf-titulo span { font-size: 12px; opacity: .85; }
+              .uf-estado { float: right; background: #f2c14e; color: #3b2a00; padding: 3px 12px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+              .uf-datos { width: 100%; margin-bottom: 14px; border-collapse: collapse; }
+              .uf-datos td { padding: 5px 8px; border-bottom: 1px solid #e6dcc9; font-size: 13px; }
+              .uf-datos td.k { width: 28%; color: #7a1f2b; font-weight: bold; }
+              .uf-h3 { color: #7a1f2b; border-bottom: 2px solid #f2c14e; padding-bottom: 3px; margin: 18px 0 8px 0; font-size: 16px; }
+              .uf-tabla { width: 100%; border-collapse: collapse; font-size: 12px; }
+              .uf-tabla th { background: #f6ecd7; color: #7a1f2b; text-align: left; padding: 5px 8px; border: 1px solid #e6dcc9; }
+              .uf-tabla td { padding: 5px 8px; border: 1px solid #e6dcc9; }
+              .uf-tabla tr:nth-child(even) td { background: #fcf8ef; }
+              .uf-der { text-align: right; }
+              .uf-vacio { color: #888; font-style: italic; font-size: 12px; }
+              .uf-bases { background: #fcf8ef; border-left: 4px solid #f2c14e; padding: 8px 12px; font-size: 12px; white-space: pre-wrap; }
+              .uf-total { margin-top: 8px; font-weight: bold; text-align: right; color: #7a1f2b; }
+            </style>
+
+            <div class="uf-titulo">
+              <span class="uf-estado" t-esc="dict(doc._fields['sEstado'].selection).get(doc.sEstado)"/>
+              <h2 t-esc="doc.sNombre_evento"/>
+              <span>Informe de concurso · impreso por <t t-esc="user.name"/></span>
+            </div>
+
+            <table class="uf-datos">
+              <tr>
+                <td class="k">Tipo de evento</td><td><span t-esc="doc.tipo_evento_id.display_name"/></td>
+                <td class="k">Aforo reservado</td><td><span t-esc="doc.iAforo_reservado"/></td>
+              </tr>
+              <tr>
+                <td class="k">Inicio</td><td><span t-esc="doc.dFecha_hora_inicio"/></td>
+                <td class="k">Fin</td><td><span t-esc="doc.dFecha_hora_fin"/></td>
+              </tr>
+              <tr>
+                <td class="k">Fecha del resultado</td>
+                <td>
+                  <t t-if="doc.dFecha_resultado"><span t-esc="doc.dFecha_resultado"/></t>
+                  <t t-else=""><span class="uf-vacio">Pendiente</span></t>
+                </td>
+                <td class="k">Participantes</td><td><span t-esc="doc.iNum_participantes"/></td>
+              </tr>
+            </table>
+
+            <h3 class="uf-h3">Bases</h3>
+            <div t-if="doc.sBases" class="uf-bases"><span t-esc="doc.sBases"/></div>
+            <p t-else="" class="uf-vacio">Sin bases definidas.</p>
+
+            <h3 class="uf-h3">Premios</h3>
+            <t t-set="premios" t-value="doc.premio_ids.sorted(key=lambda p: p.iPuesto)"/>
+            <table class="uf-tabla" t-if="premios">
+              <thead>
+                <tr><th>Puesto</th><th>Descripción</th><th class="uf-der">Importe</th><th class="uf-der">XP</th></tr>
+              </thead>
+              <tbody>
+                <t t-foreach="premios" t-as="p">
+                  <tr>
+                    <td><t t-esc="p.iPuesto"/>º</td>
+                    <td><t t-esc="p.sDescripcion"/></td>
+                    <td class="uf-der"><t t-esc="'%.2f' % p.fImporte"/> €</td>
+                    <td class="uf-der"><t t-esc="p.iXp_otorgada"/></td>
+                  </tr>
+                </t>
+              </tbody>
+            </table>
+            <p t-else="" class="uf-vacio">Este concurso no tiene premios.</p>
+            <div class="uf-total" t-if="premios">Total en premios: <t t-esc="'%.2f' % sum(premios.mapped('fImporte'))"/> €</div>
+
+            <h3 class="uf-h3">Jurado</h3>
+            <table class="uf-tabla" t-if="doc.jurado_ids">
+              <thead><tr><th>Rol</th><th>Miembro</th></tr></thead>
+              <tbody>
+                <t t-foreach="doc.jurado_ids" t-as="j">
+                  <tr>
+                    <td><t t-esc="dict(j._fields['sRol'].selection).get(j.sRol)"/></td>
+                    <td><t t-esc="j.persona_id.display_name"/></td>
+                  </tr>
+                </t>
+              </tbody>
+            </table>
+            <p t-else="" class="uf-vacio">Jurado sin designar.</p>
+
+            <h3 class="uf-h3">Participantes</h3>
+            <table class="uf-tabla" t-if="doc.participacion_ids">
+              <thead><tr><th>#</th><th>Socio</th><th>Fecha de inscripción</th></tr></thead>
+              <tbody>
+                <t t-set="n" t-value="0"/>
+                <t t-foreach="doc.participacion_ids" t-as="pa">
+                  <t t-set="n" t-value="n + 1"/>
+                  <tr>
+                    <td><t t-esc="n"/></td>
+                    <td><t t-esc="pa.socio_id.display_name"/></td>
+                    <td><t t-esc="pa.fecha"/></td>
+                  </tr>
+                </t>
+              </tbody>
+            </table>
+            <p t-else="" class="uf-vacio">Aún no hay inscritos.</p>
+          </div>
+        </t>
+      </t>
+    </t>
+  </template>
+</odoo>

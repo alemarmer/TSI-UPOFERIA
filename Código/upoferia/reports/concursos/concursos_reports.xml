@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="action_upoferia_concurso_report" model="ir.actions.report">
+    <field name="name">Informe del concurso</field>
+    <field name="model">upoferia.concurso</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">upoferia.upoferia_concurso_template</field>
+    <field name="print_report_name">'Concurso - %s' % (object.sNombre_evento)</field>
+    <field name="attachment_use">False</field>
+    <field name="attachment" eval="False"/>
+    <field name="binding_model_id" ref="model_upoferia_concurso"/>
+    <field name="binding_type">report</field>
+  </record>
+</odoo>

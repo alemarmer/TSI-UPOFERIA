@@ -1,0 +1,6 @@
+id,sNumeroSerie,sNombre,caseta_id/id,dFechaAsignacion,fCoste
+mobiliario_caseta_1,MES-2026-0001,"Mesa plegable",caseta_1,2026-11-15,45.0
+mobiliario_caseta_2,CUA-2026-0001,"Cuadro eléctrico",caseta_1,2026-11-15,900.0
+mobiliario_caseta_3,BAR-2026-0001,"Barra refrigerada",caseta_2,2026-11-18,2400.0
+mobiliario_caseta_4,ALT-2026-0001,"Equipo de altavoces",caseta_3,2026-11-20,650.0
+mobiliario_caseta_5,SIL-2026-0001,"Lote de 50 sillas",caseta_2,2026-11-18,375.0

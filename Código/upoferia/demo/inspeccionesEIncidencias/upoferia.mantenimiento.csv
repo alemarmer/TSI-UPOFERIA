@@ -1,0 +1,7 @@
+id,sIdMantenimiento,sAsunto,sTipoMantenimiento,incidencia_id/id,transaccion_id/id,tecnico_ids/id,dFechaSolicitud,dFechaProgramada,fDuracionHoras,sEstado
+mantenimiento_1,MNT-2026-001,"Proteger el cableado del cuadro eléctrico",correctivo,incidencia_1,,tecnico_1,2026-11-29,2026-12-10,2.0,programado
+mantenimiento_2,MNT-2026-002,"Recarga y revisión del extintor de CO2",correctivo,incidencia_2,,,2026-11-29,2026-12-01,1.0,finalizado
+mantenimiento_3,MNT-2026-003,"Reparación del equipo de sonido",correctivo,incidencia_5,,tecnico_2,2026-12-02,2026-12-03,3.0,en_curso
+mantenimiento_4,MNT-2026-004,"Sustituir la luz de emergencia",correctivo,incidencia_4,,tecnico_1,2026-12-01,2026-12-12,0.5,programado
+mantenimiento_5,MNT-2027-001,"Revisión eléctrica previa a la Feria",preventivo,,transaccion_1,"tecnico_1,tecnico_3",2026-12-01,2027-03-20,4.0,programado
+mantenimiento_6,MNT-2027-002,"Montaje y revisión de lonas",preventivo,,transaccion_1,tecnico_3,2026-12-02,2027-04-05,6.0,solicitado

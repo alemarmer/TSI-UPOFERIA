@@ -1,0 +1,7 @@
+id,concurso_id/id,iPuesto,sDescripcion,fImporte,iXp_otorgada
+premio_1,concurso_1,1,Copa de oro y trofeo,500,100
+premio_2,concurso_1,2,Copa de plata,250,60
+premio_3,concurso_1,3,Diploma,100,30
+premio_4,concurso_2,1,Caja de manzanilla,150,50
+premio_5,concurso_3,1,Traje de flamenca,300,80
+premio_6,concurso_3,2,Mantón de Manila,150,40
