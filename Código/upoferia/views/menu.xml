@@ -34,7 +34,7 @@
     <menuitem name="Registros" id="misiones_registros_menu" parent="upoferia_gamificacion_menu" groups="group_upoferia_manager" action="upoferia_gamificacion_registro_xp_action"/>
     <menuitem name="Clanes" id="upoferia_gamificacion_clan_menu" parent="upoferia_gamificacion_menu" groups="group_upoferia_manager" action="upoferia_gamificacion_clan_action"/>
     
-    <menuitem id="menu_personal" name="Personal" parent="main_upoferia_menu" groups="group_upoferia_manager" sequence="40"/>
+    <menuitem id="menu_personal" name="Personal" parent="main_upoferia_menu" groups="group_upoferia_manager"/>
 
     <menuitem id="menu_empleado" name="Empleados" parent="menu_personal" action="upoferia_rrhh_empleado_action" sequence="10"/>
     <menuitem id="menu_turno" name="Turnos" parent="menu_personal" action="upoferia_rrhh_turno_action" sequence="20"/>
@@ -53,9 +53,9 @@
 
     <!-- Tesorería y Barra - Carlos -->
 
-  <menuitem name="Tesorería" id="tesoreria_menu" groups="group_upoferia_manager" parent="main_upoferia_menu" sequence="10" />
-  <menuitem name="Catálogos" id="catalogos_menu" groups="group_upoferia_manager" parent="main_upoferia_menu" sequence="20" />
-  <menuitem name="Barra" id="barra_menu" groups="group_upoferia_manager" parent="main_upoferia_menu" sequence="30" />
+  <menuitem name="Tesorería" id="tesoreria_menu" groups="group_upoferia_manager" parent="main_upoferia_menu" />
+  <menuitem name="Catálogos" id="catalogos_menu" groups="group_upoferia_manager" parent="main_upoferia_menu" />
+  <menuitem name="Barra" id="barra_menu" groups="group_upoferia_manager" parent="main_upoferia_menu" />
 
 
   <menuitem name="Movimientos" id="movimiento_menu" parent="tesoreria_menu" groups="group_upoferia_manager" action="movimiento_list_action" sequence="10" />
@@ -85,4 +85,80 @@
   <menuitem name="TPV de barra" id="tpv_barra_owl_menu" parent="barra_menu" groups="group_upoferia_manager" action="action_TpvBarra_js" sequence="5" />
   <menuitem name="Catálogo de productos" id="catalogo_productos_owl_menu" parent="barra_menu" groups="group_upoferia_manager" action="action_CatalogoProductos_js" sequence="35" />
   <menuitem name="Carta pública" id="carta_publica_menu" parent="barra_menu" groups="group_upoferia_manager" action="action_upoferia_carta_url" sequence="60" />
+
+  <!-- Montaje y Material - Elias -->
+  <menuitem name="Montaje y Material" id="upoferia_montaje_material_menu_root" parent="main_upoferia_menu"/>
+  <menuitem name="Montaje" id="upoferia_menu_montaje" parent="upoferia_montaje_material_menu_root" sequence="10"/>
+  <menuitem name="Cuadrillas" id="upoferia_cuadrilla_menu" parent="upoferia_menu_montaje" action="upoferia_cuadrilla_action"/>
+  <menuitem name="Planes de montaje" id="upoferia_plan_montaje_menu" parent="upoferia_menu_montaje" action="upoferia_plan_montaje_action"/>
+  <menuitem name="Fases de montaje" id="upoferia_fase_montaje_menu" parent="upoferia_menu_montaje" action="upoferia_fase_montaje_action"/>
+  <menuitem name="Tareas de montaje" id="upoferia_tarea_montaje_menu" parent="upoferia_menu_montaje" action="upoferia_tarea_montaje_action"/>
+  <menuitem name="Transportes" id="upoferia_transporte_menu" parent="upoferia_menu_montaje" action="upoferia_transporte_action"/>
+  <menuitem name="Material y Préstamos" id="upoferia_menu_material" parent="upoferia_montaje_material_menu_root" sequence="20"/>
+  <menuitem name="Categorías de material" id="upoferia_categoria_material_menu" parent="upoferia_menu_material" action="upoferia_categoria_material_action"/>
+  <menuitem name="Materiales" id="upoferia_material_menu" parent="upoferia_menu_material" action="upoferia_material_action"/>
+  <menuitem name="Gestor de material" id="upoferia_gestor_material_menu" parent="upoferia_menu_material" action="action_owl_GestorMaterial_js"/>
+  <menuitem name="Uso de material" id="upoferia_uso_material_menu" parent="upoferia_menu_material" action="upoferia_uso_material_action"/>
+  <menuitem name="Préstamos" id="upoferia_prestamo_menu" parent="upoferia_menu_material" action="upoferia_prestamo_action"/>
+  <menuitem name="Líneas de préstamo" id="upoferia_prestamo_linea_menu" parent="upoferia_menu_material" action="upoferia_prestamo_linea_action"/>
+
+  <!-- Compras, Proveedores y Patrocinios - Pablo -->
+  <menuitem name="Compras" id="compras_menu" groups="group_upoferia_manager" parent="main_upoferia_menu" />
+  <menuitem name="Proveedores" id="proveedores_menu" groups="group_upoferia_manager" parent="main_upoferia_menu" />
+  <menuitem name="Patrocinios" id="patrocinios_menu" groups="group_upoferia_manager" parent="main_upoferia_menu" />
+  <menuitem name="Transacciones" id="transaccion_menu" parent="compras_menu" groups="group_upoferia_manager" action="transaccion_list_action" sequence="10" />
+  <menuitem name="Líneas" id="linea_transaccion_menu" parent="compras_menu" groups="group_upoferia_manager" action="linea_transaccion_list_action" sequence="20" />
+  <menuitem name="Tipos de transacción" id="tipo_transaccion_menu" parent="compras_menu" groups="group_upoferia_manager" action="tipo_transaccion_list_action" sequence="30" />
+  <menuitem name="Transacciones OWL" id="transaccion_owl_menu" parent="compras_menu" groups="group_upoferia_manager" action="action_TransaccionesComponent_js" sequence="40" />
+  <menuitem name="Proveedores" id="proveedor_menu" parent="proveedores_menu" groups="group_upoferia_manager" action="proveedor_list_action" sequence="10" />
+  <menuitem name="Categorías" id="categoria_proveedor_menu" parent="proveedores_menu" groups="group_upoferia_manager" action="categoria_proveedor_list_action" sequence="20" />
+  <menuitem name="Categorías OWL" id="categoria_proveedor_owl_menu" parent="proveedores_menu" groups="group_upoferia_manager" action="action_CategoriasComponent_js" sequence="30" />
+  <menuitem name="Marcas" id="marca_menu" parent="patrocinios_menu" groups="group_upoferia_manager" action="marca_list_action" sequence="10" />
+  <menuitem name="Patrocinios" id="patrocinio_menu" parent="patrocinios_menu" groups="group_upoferia_manager" action="patrocinio_list_action" sequence="20" />
+  <menuitem name="Exhibiciones" id="exhibicion_marca_menu" parent="patrocinios_menu" groups="group_upoferia_manager" action="exhibicion_marca_list_action" sequence="30" />
+  <menuitem name="Espacios publicitarios" id="espacio_publicitario_menu" parent="patrocinios_menu" groups="group_upoferia_manager" action="espacio_publicitario_list_action" sequence="40" />
+  <menuitem name="Servicios" id="servicio_menu" parent="patrocinios_menu" groups="group_upoferia_manager" action="servicio_list_action" sequence="50" />
+  <menuitem name="Tarifas" id="servicio_proveedor_menu" parent="patrocinios_menu" groups="group_upoferia_manager" action="servicio_proveedor_list_action" sequence="60" />
+  <menuitem name="Técnicos" id="tecnico_menu" parent="patrocinios_menu" groups="group_upoferia_manager" action="tecnico_list_action" sequence="70" />
+  <menuitem name="Marcas OWL" id="marca_owl_menu" parent="patrocinios_menu" groups="group_upoferia_manager" action="action_MarcasComponent_js" sequence="80" />
+
+  <!-- Casetas e Inspecciones - Antonio -->
+  <menuitem name="Casetas e instalaciones" id="casetas_instalaciones_menu" groups="group_upoferia_manager" parent="main_upoferia_menu" />
+  <menuitem name="Inspecciones e incidencias" id="inspecciones_incidencias_menu" groups="group_upoferia_manager" parent="main_upoferia_menu" />
+  <menuitem name="Casetas" id="caseta_menu" parent="casetas_instalaciones_menu" groups="group_upoferia_manager" action="caseta_list_action" sequence="10" />
+  <menuitem name="Zonas" id="zona_caseta_menu" parent="casetas_instalaciones_menu" groups="group_upoferia_manager" action="zona_caseta_list_action" sequence="20" />
+  <menuitem name="Mesas" id="mesa_menu" parent="casetas_instalaciones_menu" groups="group_upoferia_manager" action="mesa_list_action" sequence="30" />
+  <menuitem name="Mobiliario" id="mobiliario_caseta_menu" parent="casetas_instalaciones_menu" groups="group_upoferia_manager" action="mobiliario_caseta_list_action" sequence="40" />
+  <menuitem name="Elementos de seguridad" id="elemento_seguridad_menu" parent="casetas_instalaciones_menu" groups="group_upoferia_manager" action="elemento_seguridad_list_action" sequence="50" />
+  <menuitem name="Licencias" id="licencia_menu" parent="casetas_instalaciones_menu" groups="group_upoferia_manager" action="licencia_list_action" sequence="60" />
+  <menuitem name="Llaves" id="llave_menu" parent="casetas_instalaciones_menu" groups="group_upoferia_manager" action="llave_list_action" sequence="70" />
+  <menuitem name="Copias de llave" id="copia_llave_menu" parent="casetas_instalaciones_menu" groups="group_upoferia_manager" action="copia_llave_list_action" sequence="80" />
+  <menuitem name="Inspecciones" id="inspeccion_menu" parent="inspecciones_incidencias_menu" groups="group_upoferia_manager" action="inspeccion_list_action" sequence="10" />
+  <menuitem name="Puntos de control" id="punto_control_menu" parent="inspecciones_incidencias_menu" groups="group_upoferia_manager" action="punto_control_list_action" sequence="20" />
+  <menuitem name="Inspectores" id="inspector_menu" parent="inspecciones_incidencias_menu" groups="group_upoferia_manager" action="inspector_list_action" sequence="30" />
+  <menuitem name="Inspectores por inspección" id="inspeccion_inspector_menu" parent="inspecciones_incidencias_menu" groups="group_upoferia_manager" action="inspeccion_inspector_list_action" sequence="40" />
+  <menuitem name="Incidencias" id="incidencia_menu" parent="inspecciones_incidencias_menu" groups="group_upoferia_manager" action="incidencia_list_action" sequence="50" />
+  <menuitem name="Mantenimientos" id="mantenimiento_menu" parent="inspecciones_incidencias_menu" groups="group_upoferia_manager" action="mantenimiento_list_action" sequence="60" />
+  <menuitem name="Panel de control" id="panel_casetas_menu" parent="casetas_instalaciones_menu" groups="group_upoferia_manager" action="panel_casetas_action" sequence="5" />
+  <menuitem name="Revisiones de seguridad" id="revisiones_vencidas_menu" parent="casetas_instalaciones_menu" groups="group_upoferia_manager" action="revisiones_vencidas_action" sequence="55" />
+  <menuitem name="Gestor de llaves" id="gestor_llaves_menu" parent="casetas_instalaciones_menu" groups="group_upoferia_manager" action="gestor_llaves_action" sequence="75" />
+  <menuitem name="Resultados de las inspecciones" id="progreso_inspecciones_menu" parent="inspecciones_incidencias_menu" groups="group_upoferia_manager" action="progreso_inspecciones_action" sequence="15" />
+  <menuitem name="Incidencias por prioridad" id="incidencias_prioridad_menu" parent="inspecciones_incidencias_menu" groups="group_upoferia_manager" action="incidencias_prioridad_action" sequence="55" />
+
+  <!-- Eventos, Concursos y Caballos - Adam -->
+  <menuitem id="upoferia_menu_eventos" name="Eventos" parent="main_upoferia_menu"/>
+  <menuitem id="upoferia_menu_evento" name="Eventos" parent="upoferia_menu_eventos" action="upoferia_evento_action" sequence="10"/>
+  <menuitem id="upoferia_menu_actuacion" name="Actuaciones" parent="upoferia_menu_eventos" action="upoferia_actuacion_action" sequence="20"/>
+  <menuitem id="upoferia_menu_concurso" name="Concursos" parent="upoferia_menu_eventos" action="upoferia_concurso_action" sequence="30"/>
+  <menuitem id="upoferia_menu_concurso_abiertos" name="Concursos abiertos" parent="upoferia_menu_eventos" action="upoferia_concurso_abiertos_action" sequence="35"/>
+  <menuitem id="upoferia_menu_reserva" name="Reservas" parent="upoferia_menu_eventos" action="upoferia_reserva_action" sequence="40"/>
+  <menuitem id="upoferia_menu_owl_contador" name="Contador OWL" parent="upoferia_menu_eventos" action="action_ContadorComponente_js" sequence="50"/>
+  <menuitem id="upoferia_menu_owl_concursos" name="Concursos OWL" parent="upoferia_menu_eventos" action="action_ConcursosComponente_js" sequence="60"/>
+  <menuitem id="upoferia_menu_artista" name="Artistas" parent="main_upoferia_menu" action="upoferia_artista_action"/>
+  <menuitem id="upoferia_menu_caballos" name="Caballos y enganches" parent="main_upoferia_menu"/>
+  <menuitem id="upoferia_menu_caballo" name="Caballos" parent="upoferia_menu_caballos" action="upoferia_caballo_action" sequence="10"/>
+  <menuitem id="upoferia_menu_carruaje" name="Carruajes" parent="upoferia_menu_caballos" action="upoferia_carruaje_action" sequence="20"/>
+  <menuitem id="upoferia_menu_salida" name="Salidas" parent="upoferia_menu_caballos" action="upoferia_salida_action" sequence="30"/>
+  <menuitem id="upoferia_menu_config" name="Configuración" parent="main_upoferia_menu"/>
+  <menuitem id="upoferia_menu_tipo_evento" name="Tipos de evento" parent="upoferia_menu_config" action="upoferia_tipo_evento_action" sequence="10"/>
 </odoo>

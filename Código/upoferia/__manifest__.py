@@ -74,7 +74,7 @@
         'views/rrhh/cuadrante_wizard_view.xml',   # antes que turno_view.xml (lo usa el botón de Turno)
         'views/rrhh/turno_view.xml',
         'views/rrhh/cuadrante_web.xml',    # página del cuadrante semanal (la sirve el controlador)
-        'views/rrhh/panel_view.xml',      # después de menu.xml: usa menu_personal como padre
+        'views/rrhh/panel_view.xml',
         # Informes de Tesorería y Barra - Carlos (primero las acciones y después las plantillas)
         'reports/tesoreria/tesoreria_reports.xml',
         'reports/tesoreria/presupuesto_report.xml',
@@ -115,9 +115,6 @@
         'views/material/uso_material_view.xml',
         'views/material/prestamo_view.xml',
         'views/material/prestamo_linea_view.xml',
-        # Menús (al final: referencian las acciones). Primero el raíz común (menu.xml)
-        'views/menu.xml',
-        'views/menu_montaje_material.xml',
         # Compras, Proveedores, Patrocinios, Casetas, Inspecciones, Eventos, Concursos y Caballos - Pablo, Antonio y Adam
         'reports/compras/compras_reports.xml',
         'reports/compras/transaccion_report.xml',
@@ -138,7 +135,6 @@
         'views/patrocinios/servicio_view.xml',
         'views/patrocinios/servicio_proveedor_view.xml',
         'views/patrocinios/tecnico_view.xml',
-        'views/menu_compras_patrocinios.xml',
         'views/casetaEInstalaciones/caseta_view.xml',
         'views/casetaEInstalaciones/zona_caseta_view.xml',
         'views/casetaEInstalaciones/mesa_view.xml',
@@ -153,7 +149,6 @@
         'views/inspeccionesEIncidencias/punto_control_view.xml',
         'views/inspeccionesEIncidencias/incidencia_view.xml',
         'views/inspeccionesEIncidencias/mantenimiento_view.xml',
-        'views/menuCasetasEIncidencias.xml',
         'views/acciones_owl_casetas.xml',
         'reports/inspeccionesEIncidencias/informe_inspeccion.xml',
         'views/programacionEventos/tipo_evento_views.xml',
@@ -166,11 +161,12 @@
         'views/caballosCarruajes/carruaje_views.xml',
         'views/caballosCarruajes/salida_views.xml',
         'views/owl_views.xml',
-        'views/menuEventosCaballos.xml',
         'reports/concursos/concursos_reports.xml',
         'reports/concursos/concurso_report.xml',
         'reports/caballosCarruajes/caballosCarruajes_reports.xml',
         'reports/caballosCarruajes/salida_report.xml',
+        # Menús (al final: referencian las acciones de todas las partes)
+        'views/menu.xml',
         # Corrige datos antiguos al actualizar el módulo - Carlos
         'data/tesoreria/actualizar_datos.xml',
         # Datos de prueba de Socios, Control de accesos, Turnos, Gamificación y RRHH
