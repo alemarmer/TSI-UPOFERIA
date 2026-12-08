@@ -49,7 +49,6 @@ class Mision(models.Model):
             self.dFechaMax = self.registro_xp_id.temporada_pase_id.dFechaFin
 
     def action_completar(self):
-        """Marca la misión como completada y suma su experiencia (con el multiplicador de la racha, si hay)."""
         hoy = fields.Date.context_today(self)
         for record in self:
             if record.bCompletada:
