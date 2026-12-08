@@ -67,10 +67,12 @@ class Prestamo(models.Model):
         self.write({'selEstado': 'devuelto'})
 
     def btn_devolver_todo(self):
-        for linea in self.prestamo_linea_ids:
-            linea.write({'iCantidadDevuelta': linea.iCantidad})
-        self.write({'selEstado': 'devuelto', 'dFechaDevolucion': fields.Date.today()})
-
+        for record in self:
+            for linea in record.prestamo_linea_ids:
+                linea.write({'iCantidadDevuelta': linea.iCantidad})
+            # La devolución no puede ser anterior al inicio del préstamo
+            record.write({'selEstado': 'devuelto', 'dFechaDevolucion': max(fields.Date.today(), record.dFechaInicio)})
+            
     def unlink(self):
         for record in self:
             if record.selEstado == 'en_curso':
