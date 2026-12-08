@@ -14,8 +14,7 @@ class Premio(models.Model):
     iXp_otorgada = fields.Integer(string='XP otorgada')
 
     concurso_id = fields.Many2one('upoferia.concurso', string='Concurso', required=True)
-    # PENDIENTE (Adam, Concursos - Claudia, Gamificación): registro_xp.premio_id apunta a la recompensa, no al premio del concurso
-    # registro_xp_ids = fields.One2many('upoferia.gamificacion.registro_xp', 'premio_id', 'Registros de XP')
+    registro_xp_ids = fields.One2many('upoferia.gamificacion.registro_xp', 'premio_id', 'Registros de XP')
 
     _sql_constraints = [('premio_concurso_puesto_unique', 'UNIQUE ("concurso_id", "iPuesto")', 'Ese concurso ya tiene un premio para ese puesto.')]
 

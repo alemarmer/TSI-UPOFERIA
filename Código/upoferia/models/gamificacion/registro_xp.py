@@ -18,7 +18,7 @@ class RegistroXp(models.Model):
     temporada_pase_id = fields.Many2one('upoferia.gamificacion.temporada_pase', string="Temporada", required=True,
                                         ondelete='cascade')
     socio_id = fields.Many2one('upoferia.socios.socio', string="Socio", required=True, ondelete='cascade')
-    premio_id = fields.Many2one('upoferia.gamificacion.recompensa', string="Premio obtenido")   
+    premio_id = fields.Many2one('upoferia.premio', string="Premio de concurso")  # PREMIO (nombre_concurso, puesto_premio)
     clan_id = fields.Many2one(related='socio_id.clan_id', string="Clan", store=True)
     mision_ids = fields.One2many('upoferia.gamificacion.mision', 'registro_xp_id', string="Misiones")
     racha_ids = fields.One2many('upoferia.gamificacion.racha', 'registro_xp_id', string="Rachas")
