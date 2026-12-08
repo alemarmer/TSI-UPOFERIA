@@ -37,7 +37,7 @@ class RegistroAccesos(models.Model):
     @api.model
     def registrar_acceso_facial(self,persona_id, punto_acceso_id):
         punto_acceso = self.env['upoferia.control_accesos.punto_acceso'].browse(punto_acceso_id)
-        if not punto_acceso.exists() or not punto_acceso.sNombreCaseta:
+        if not punto_acceso.exists() or not punto_acceso.caseta_id:
             return {'ok': False, 'message': 'El punto de acceso no existe o no tiene caseta configurada.'}
         persona = self.env['upoferia.socios.persona'].browse(persona_id)
         if not persona.exists():
@@ -55,7 +55,7 @@ class RegistroAccesos(models.Model):
     def registrar_acceso_qr(self, codigo, punto_acceso_id):
 
         punto_acceso = self.env['upoferia.control_accesos.punto_acceso'].browse(punto_acceso_id)
-        if not punto_acceso.exists() or not punto_acceso.sNombreCaseta:
+        if not punto_acceso.exists() or not punto_acceso.caseta_id:
             return {'ok': False, 'message': 'El punto de acceso no existe o no tiene caseta configurada.'}
         persona = self.env['upoferia.socios.persona'].search([('sCodigoPersona', '=', codigo)], limit=1)
         if not persona.exists():
@@ -70,13 +70,13 @@ class RegistroAccesos(models.Model):
             return self._error_con_incidencia('La persona no tiene acceso a la caseta.', punto_acceso.id, persona.id, metodo)
                 
         sTipoMovimiento = 'salida' if self.env['upoferia.control_accesos.registro_accesos'].search([
-            ('punto_acceso_id.sNombreCaseta', '=', punto_acceso.sNombreCaseta), 
+            ('punto_acceso_id.caseta_id', '=', punto_acceso.caseta_id.id), 
             ('persona_id', '=', persona.id),
             ('bExitoso', '=', True)],                                                    
             order='id desc', limit=1).sTipoMovimiento == 'entrada' else 'entrada'
         
         aforo = self.env['upoferia.control_accesos.control_aforo'].search([
-            ('evento_puerta_id.registro_accesos_ids.punto_acceso_id.sNombreCaseta', '=', punto_acceso.sNombreCaseta)], order='id desc', limit=1)
+            ('evento_puerta_id.registro_accesos_ids.punto_acceso_id.caseta_id', '=', punto_acceso.caseta_id.id)], order='id desc', limit=1)
         if not aforo.exists():
             return self._error_con_incidencia('No se pueden registrar accesos. No hay registros de aforo para esta caseta.', punto_acceso.id, persona.id, metodo)
         

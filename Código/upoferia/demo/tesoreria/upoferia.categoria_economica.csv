@@ -1,0 +1,10 @@
+id,sNombre,selTipo
+categoria_economica_1,Cuotas de socios,ingreso
+categoria_economica_2,Ventas de barra,ingreso
+categoria_economica_3,Patrocinios,ingreso
+categoria_economica_4,Compras de bebida,gasto
+categoria_economica_5,Compras de alimentación,gasto
+categoria_economica_6,Personal,gasto
+categoria_economica_7,Sonido e iluminación,gasto
+categoria_economica_8,Montaje y decoración,gasto
+categoria_economica_9,Carruajes,gasto

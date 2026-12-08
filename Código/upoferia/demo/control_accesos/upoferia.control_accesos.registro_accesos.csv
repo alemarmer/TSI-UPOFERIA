@@ -1,3 +1,3 @@
-id,punto_acceso_id/id,persona_id/id,evento_puerta_id/id,sMetodoAcceso,sTipoMovimiento,bExitoso
-registro_accesos_1,punto_acceso_1,,evento_puerta_1,manual,,1
-registro_accesos_2,punto_acceso_1,persona_7,evento_puerta_2,qr,,0
+id,punto_acceso_id/id,persona_id/id,evento_puerta_id/id,dtFechaHora,sMetodoAcceso,sTipoMovimiento,bExitoso
+registro_accesos_1,punto_acceso_1,persona_1,evento_puerta_1,2026-12-05 19:30:00,manual,entrada,1
+registro_accesos_2,punto_acceso_1,persona_8,evento_puerta_2,2026-12-05 19:45:00,qr,,0

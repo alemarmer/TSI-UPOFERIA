@@ -1,0 +1,12 @@
+id,sReferencia,dFecha,selTipo,selEstado,fImporte,sPeriodo,sConcepto,metodo_pago_id/id,caja_id/id,cuenta_bancaria_id/id,categoria_economica_id/id,cuota_id/id,ticket_id/id,socio_id/id,empleado_id/id,transaccion_id/id,linea_presupuesto_id/id,liquidacion_id/id
+movimiento_1,MOV-2026-001,2026-01-20,cuota_socio,borrador,120.0,,Cuota anual 2026,metodo_pago_4,,cuenta_bancaria_1,categoria_economica_1,cuota_1,,socio_1,,,,
+movimiento_2,MOV-2026-002,2026-01-22,cuota_socio,borrador,96.0,,Cuota anual 2026 con descuento de familia numerosa,metodo_pago_2,,cuenta_bancaria_1,categoria_economica_1,cuota_2,,socio_2,,,,
+movimiento_9,MOV-2026-009,2026-12-31,liquidacion_cuenta,borrador,26.0,Diciembre 2026,Liquidación de la cuenta de barra,metodo_pago_3,,cuenta_bancaria_1,categoria_economica_2,,,socio_2,,,,
+movimiento_3,MOV-2026-003,2026-12-05,consumo_barra,borrador,26.0,,Consumo en barra del concurso de villancicos,metodo_pago_1,caja_1,,categoria_economica_2,,ticket_1,socio_2,,,,movimiento_9
+movimiento_4,MOV-2026-004,2026-12-31,nomina,borrador,1450.0,Diciembre 2026,Nómina de la encargada,metodo_pago_4,,cuenta_bancaria_2,categoria_economica_6,,,,empleado_1,,,
+movimiento_5,MOV-2026-005,2026-12-31,nomina,borrador,820.0,Diciembre 2026,Nómina del camarero de barra,metodo_pago_4,,cuenta_bancaria_2,categoria_economica_6,,,,empleado_2,,,
+movimiento_6,MOV-2026-006,2026-04-12,pago_proveedor,borrador,1300.0,,Pago de la factura FAC-2026-001,metodo_pago_4,,cuenta_bancaria_1,categoria_economica_4,,,,,transaccion_4,,
+movimiento_7,MOV-2026-007,2026-04-18,pago_proveedor,borrador,160.0,,Pago de la factura FAC-2026-002 (hielo),metodo_pago_4,,cuenta_bancaria_1,categoria_economica_4,,,,,transaccion_6,,
+movimiento_8,MOV-2026-008,2026-12-03,gasto_adelantado,borrador,35.5,,Velas y espumillón para el belén,metodo_pago_1,caja_2,,categoria_economica_8,,,,empleado_1,,,
+movimiento_10,MOV-2026-010,2026-04-10,cobro_cliente,borrador,1500.0,,Aportación de Cervezas del Sur al concurso de sevillanas,metodo_pago_4,,cuenta_bancaria_1,categoria_economica_3,,,,,,,
+movimiento_11,MOV-2026-011,2026-12-06,consumo_barra,borrador,22.5,,Consumo en barra,metodo_pago_2,caja_1,,categoria_economica_2,,ticket_2,socio_1,,,,

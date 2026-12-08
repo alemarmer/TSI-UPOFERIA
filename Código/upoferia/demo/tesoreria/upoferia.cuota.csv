@@ -1,0 +1,7 @@
+id,sReferencia,socio_id/id,tipo_cuota_id/id,iEjercicio,dFechaEmision,dFechaVencimiento,selPeriodicidad,fImporteBase,bonificacion_id/id
+cuota_1,CUO-2026-001,socio_1,tipo_cuota_1,2026,2026-01-15,2026-02-14,anual,120.0,
+cuota_2,CUO-2026-002,socio_2,tipo_cuota_1,2026,2026-01-15,2026-02-14,anual,120.0,bonificacion_2
+cuota_3,CUO-2026-003,socio_3,tipo_cuota_1,2026,2026-01-15,2026-02-14,anual,120.0,bonificacion_3
+cuota_4,CUO-2026-004,socio_1,tipo_cuota_2,2026,2026-03-01,2026-03-31,unica,60.0,
+cuota_5,CUO-2026-005,socio_3,tipo_cuota_3,2026,2026-11-15,2026-12-15,unica,50.0,
+cuota_6,CUO-2026-006,socio_2,tipo_cuota_2,2026,2026-12-01,2026-12-31,mensual,60.0,bonificacion_1

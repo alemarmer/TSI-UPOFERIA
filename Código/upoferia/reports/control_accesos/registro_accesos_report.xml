@@ -162,7 +162,7 @@
                                         <td><span t-esc="f.id"/></td>
                                         <td><span t-esc="f.evento_puerta_id.iEventoPuertaId"/></td>
                                         <td><span t-if="f.dFechaTurno" t-field="f.dFechaTurno"/><span t-else="">-</span></td>
-                                        <td><span t-esc="f.sReferenciaNomina or '-'"/></td>
+                                        <td><span t-esc="f.nomina_id.sReferencia or '-'"/></td>
                                     </tr>
                                 </t>
                             </tbody>
@@ -188,7 +188,7 @@
                                     <tr style="page-break-inside: avoid;">
                                         <td><span t-esc="p.id"/></td>
                                         <td><span t-field="p.sNombre"/></td>
-                                        <td><span t-field="p.sNombreCaseta"/></td>
+                                        <td><span t-field="p.caseta_id"/> / <span t-field="p.zona_caseta_id"/></td>
                                         <td><span t-field="p.sTipoDispositivo"/></td>
                                         <td><span t-field="p.sIpDispositivo"/></td>
                                         <td><span t-esc="len(p.registro_accesos_ids &amp; registros)"/></td>

@@ -1,0 +1,4 @@
+id,sNombre,sUbicacion,bActiva
+caja_1,Caja de la barra,Barra de la caseta,1
+caja_2,Caja de secretaría,Secretaría de la asociación,1
+caja_3,Caja de la taquilla,Entrada de la caseta,0

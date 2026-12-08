@@ -1,3 +1,4 @@
-id,evento_id/id,fCache_pactado,artista_ids/id
-actuacion_1,evento_4,1500,"artista_1,artista_3"
-actuacion_2,evento_5,1200,artista_2
+id,evento_id/id,fCache_pactado,artista_ids/id,servicio_ids/id,transaccion_id/id
+actuacion_1,evento_4,1500,"artista_1,artista_3","servicio_1,servicio_2",transaccion_12
+actuacion_2,evento_5,1200,artista_2,"servicio_1,servicio_2,servicio_5",transaccion_12
+actuacion_3,evento_8,900,artista_4,servicio_1,transaccion_11

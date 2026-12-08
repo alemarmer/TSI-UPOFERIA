@@ -1,0 +1,5 @@
+id,sNombre,fPorcentajeDescuento,bActiva
+bonificacion_1,Jubilado,30.0,1
+bonificacion_2,Familia numerosa,20.0,1
+bonificacion_3,Joven menor de 25 años,15.0,1
+bonificacion_4,Promoción de apertura,50.0,0

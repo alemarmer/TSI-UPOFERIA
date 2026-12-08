@@ -9,7 +9,6 @@
                 <field name="iEventoPuertaId"/>
                 <field name="turno_id"/>
                 <field name="dFechaTurno"/>
-                <field name="sReferenciaNomina"/>
                 <field name="nomina_id"/>
             </list>
         </field>
@@ -26,7 +25,6 @@
                         <field name="iEventoPuertaId" readonly="1"/>
                         <field name="turno_id"/>
                         <field name="dFechaTurno"/>
-                        <field name="sReferenciaNomina"/>
                         <field name="nomina_id"/>
                     </group>
                 </sheet>
@@ -41,7 +39,7 @@
         <field name="arch" type="xml">
             <calendar string="Fichajes" date_start="dFechaTurno" date_stop="dFechaTurno" color="iEventoPuertaId">
                 <field name="iEventoPuertaId"/>
-                <field name="sReferenciaNomina"/>
+                <field name="nomina_id"/>
             </calendar>
         </field>
     </record>

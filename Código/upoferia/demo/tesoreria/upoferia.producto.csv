@@ -1,0 +1,10 @@
+id,sCodigoInterno,sNombre,tipo_producto_id/id,sAlergenos,fPrecioSocio,iXpOtorgada,bActivo,marca_id/id
+producto_1,CERVEZA-CANA,Caña de cerveza,tipo_producto_2,gluten,2.0,5,1,marca_1
+producto_2,REFRESCO,Refresco,tipo_producto_3,,2.2,5,1,marca_2
+producto_3,AGUA,Agua mineral,tipo_producto_3,,1.5,2,1,
+producto_4,REBUJITO-JARRA,Jarra de rebujito,tipo_producto_4,sulfitos,12.0,20,1,marca_2
+producto_5,JAMON-RACION,Ración de jamón ibérico,tipo_producto_6,,18.0,25,1,marca_4
+producto_6,QUESO-RACION,Ración de queso curado,tipo_producto_6,lacteos,12.0,15,1,
+producto_7,PESCAITO,Ración de pescaíto frito,tipo_producto_6,"pescado,gluten,huevo",14.0,15,1,
+producto_8,MONTADITO-LOMO,Montadito de lomo,tipo_producto_7,gluten,3.5,5,1,
+producto_9,VINO-FINO,Copa de fino,tipo_producto_4,sulfitos,2.5,5,0,

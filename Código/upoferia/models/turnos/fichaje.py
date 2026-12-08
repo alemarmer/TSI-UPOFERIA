@@ -9,7 +9,6 @@ class Fichaje(models.Model):
     turno_id = fields.Many2one('upoferia.rrhh.turno', string="Turno")  # TURNO (fecha_turno, hora_inicio_turno)
     dFechaTurno = fields.Date("Fecha del turno", related='turno_id.dFecha', store=True)
 
-    sReferenciaNomina = fields.Char("Referencia a la nomina del trabajador")
     nomina_id = fields.Many2one('upoferia.movimiento', string="Nómina")  # MOVIMIENTO (referencia_nomina)
 
     empleado_id = fields.Many2one('upoferia.rrhh.empleado', string="Empleado")

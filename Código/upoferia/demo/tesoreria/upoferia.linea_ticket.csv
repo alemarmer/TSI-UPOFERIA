@@ -1,0 +1,7 @@
+id,ticket_id/id,iNumeroLinea,producto_id/id,iCantidad,fPrecioUnitario,registro_xp_id/id
+linea_ticket_1,ticket_1,1,producto_1,4,2.0,registro_xp_4
+linea_ticket_2,ticket_1,2,producto_5,1,18.0,registro_xp_4
+linea_ticket_3,ticket_2,1,producto_4,1,12.0,registro_xp_3
+linea_ticket_4,ticket_2,2,producto_8,3,3.5,registro_xp_3
+linea_ticket_5,ticket_3,1,producto_2,2,2.2,
+linea_ticket_6,ticket_3,2,producto_3,1,1.5,

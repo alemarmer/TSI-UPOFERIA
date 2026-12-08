@@ -1,0 +1,6 @@
+id,sNombre,fComisionPorcentaje,bActivo
+metodo_pago_1,Efectivo,0.0,1
+metodo_pago_2,Tarjeta,1.5,1
+metodo_pago_3,Bizum,0.0,1
+metodo_pago_4,Transferencia,0.0,1
+metodo_pago_5,Cheque,0.0,0

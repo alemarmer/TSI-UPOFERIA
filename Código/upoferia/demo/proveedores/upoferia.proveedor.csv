@@ -1,6 +1,7 @@
-id,sNombre,sDni,sTelefono,sEmail,sDireccionCiudad,sCif,categoria_ids/id
-proveedor_1,"Distribuciones Guadalquivir S.L.",41203581R,954111222,pedidos@guadalquivir.es,Sevilla,B41234567,"categoria_proveedor_1,categoria_proveedor_2,categoria_proveedor_3"
-proveedor_2,"Hielos Paco S.L.",41598742E,954222333,paco@hielospaco.es,Sevilla,B41765432,categoria_proveedor_4
-proveedor_3,"Ibéricos La Dehesa S.A.",41377260F,959333444,ventas@ladehesa.es,Aracena,A41998877,categoria_proveedor_5
-proveedor_4,"Sonido Triana S.L.",41902215X,954444555,info@sonidotriana.es,Sevilla,B91223344,categoria_proveedor_6
-proveedor_5,"Farolillos y Lonas Macarena S.L.",41655078P,954555666,hola@farolillosmacarena.es,Sevilla,B90556677,categoria_proveedor_7
+id,sNombre,sDni,sTelefono,sEmail,sDireccionCalle,sDireccionCiudad,sDireccionCodigoPostal,sCif,categoria_ids/id
+proveedor_1,"Distribuciones Guadalquivir S.L.",41203581R,954111222,pedidos@guadalquivir.es,"Polígono Store, nave 12",Sevilla,41008,B41234567,"categoria_proveedor_1,categoria_proveedor_2,categoria_proveedor_3"
+proveedor_2,"Hielos Paco S.L.",41598742E,954222333,paco@hielospaco.es,"Calle Industria 4",Sevilla,41007,B41765432,categoria_proveedor_4
+proveedor_3,"Ibéricos La Dehesa S.A.",41377260F,959333444,ventas@ladehesa.es,"Carretera de Cortegana km 2",Aracena,21200,A41998877,categoria_proveedor_5
+proveedor_4,"Sonido Triana S.L.",41902215X,954444555,info@sonidotriana.es,"Calle Castilla 88",Sevilla,41010,B91223344,categoria_proveedor_6
+proveedor_5,"Farolillos y Lonas Macarena S.L.",41655078P,954555666,hola@farolillosmacarena.es,"Calle Feria 120",Sevilla,41003,B90556677,"categoria_proveedor_7,categoria_proveedor_6"
+proveedor_6,"Coches de Caballos Hermanos Rivas S.L.",42617385H,954666777,reservas@cochesrivas.es,"Calle Torneo 25",Sevilla,41002,B41887766,categoria_proveedor_8

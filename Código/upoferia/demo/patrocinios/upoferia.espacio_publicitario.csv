@@ -1,5 +1,5 @@
-id,sCodigoLugar,sTipo,sUbicacionExacta,fAltoM,fAnchoM,bIluminado
-espacio_publicitario_1,LONA-01,lona,"Fachada principal, sobre la puerta",2.0,4.0,1
-espacio_publicitario_2,VALLA-01,valla,"Valla de la entrada",1.0,3.5,0
-espacio_publicitario_3,PANT-01,pantalla,"Pantalla encima de la barra",1.2,2.1,1
-espacio_publicitario_4,PHOTO-01,photocall,"Fondo del salón",2.5,3.0,1
+id,sCodigoLugar,sTipo,sUbicacionExacta,fAltoM,fAnchoM,bIluminado,zona_caseta_id/id
+espacio_publicitario_1,LONA-01,lona,"Fachada principal, sobre la puerta",2.0,4.0,1,zona_caseta_1
+espacio_publicitario_2,VALLA-01,valla,"Valla de la entrada",1.0,3.5,0,zona_caseta_1
+espacio_publicitario_3,PANT-01,pantalla,"Pantalla encima de la barra",1.2,2.1,1,zona_caseta_2
+espacio_publicitario_4,PHOTO-01,photocall,"Fondo del salón",2.5,3.0,1,zona_caseta_3

@@ -9,7 +9,7 @@
                 <field name="sNombre"/>
                 <field name="sIpDispositivo"/>
                 <field name="sTipoDispositivo"/>
-                <field name="sNombreCaseta"/>
+                <field name="caseta_id"/>
                 <field name="zona_caseta_id"/>
             </list>
         </field>
@@ -26,8 +26,8 @@
                         <field name="sNombre"/>
                         <field name="sIpDispositivo"/>
                         <field name="sTipoDispositivo"/>
-                        <field name="sNombreCaseta"/>
                         <field name="zona_caseta_id"/>
+                        <field name="caseta_id"/>
                     </group>
                 </sheet>
             </form>

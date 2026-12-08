@@ -1,0 +1,4 @@
+id,sNombre,sMoneda,fPorcentajeAjuste,bActiva
+tarifa_1,General,EUR,0.0,1
+tarifa_2,Feria de Abril,EUR,15.0,1
+tarifa_3,Invitados,EUR,5.0,0

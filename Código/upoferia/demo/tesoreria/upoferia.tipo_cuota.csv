@@ -1,0 +1,5 @@
+id,sNombre,fImporte,bActivo
+tipo_cuota_1,Cuota anual de socio,120.0,1
+tipo_cuota_2,Cuota de Feria de Abril,60.0,1
+tipo_cuota_3,Cuota de alta,50.0,1
+tipo_cuota_4,Cuota de mantenimiento 2024,30.0,0

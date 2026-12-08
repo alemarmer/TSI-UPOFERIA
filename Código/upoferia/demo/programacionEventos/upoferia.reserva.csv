@@ -2,4 +2,5 @@ id,mesa_id/id,socio_id/id,dHora_llegada,iNum_personas,sEstado
 reserva_1,mesa_1,socio_1,2027-04-22 21:30:00,6,confirmada
 reserva_2,mesa_1,socio_2,2027-04-23 14:00:00,10,pendiente
 reserva_3,mesa_2,socio_3,2027-04-24 20:00:00,4,cancelada
-reserva_4,mesa_2,socio_1,2027-04-21 15:30:00,8,no_presentado
+reserva_4,mesa_2,socio_1,2026-04-15 15:30:00,8,no_presentado
+reserva_5,mesa_2,socio_2,2026-12-18 20:30:00,6,confirmada

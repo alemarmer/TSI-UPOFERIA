@@ -174,28 +174,23 @@
         'views/menu.xml',
         # Corrige datos antiguos al actualizar el módulo - Carlos
         'data/tesoreria/actualizar_datos.xml',
-        # Datos de prueba de Socios, Control de accesos, Turnos, Gamificación y RRHH
+        # Datos de prueba (ordenados por dependencias: cada fichero va después de los que referencia)
+        # Socios
         'demo/socios/upoferia.socios.tipo_socio.csv',
         'demo/socios/upoferia.socios.persona.csv',
         'demo/socios/upoferia.socios.socio.csv',
         'demo/socios/upoferia.socios.beneficiario.csv',
         'demo/socios/upoferia.socios.invitacion_acceso.csv',
         'demo/socios/upoferia.socios.consentimiento_biometrico.csv',
-        'demo/control_accesos/upoferia.control_accesos.punto_acceso.csv',
-        'demo/control_accesos/upoferia.control_accesos.evento_puerta.csv',
-        'demo/control_accesos/upoferia.control_accesos.control_aforo.csv',
-        'demo/control_accesos/upoferia.control_accesos.registro_accesos.csv',
-        'demo/control_accesos/upoferia.control_accesos.incidencia_puerta.csv',
-        'demo/turnos/upoferia.turnos.fichaje.csv',
+        # Gamificación
         'demo/gamificacion/upoferia.gamificacion.clan.csv',
         'demo/gamificacion/upoferia.gamificacion.temporada_pase.csv',
         'demo/gamificacion/upoferia.gamificacion.recompensa.csv',
-        'demo/gamificacion/upoferia.gamificacion.registro_xp.csv',
-        'demo/gamificacion/upoferia.gamificacion.mision.csv',
-        'demo/gamificacion/upoferia.gamificacion.mision_descubrimiento.csv',
-        'demo/gamificacion/upoferia.gamificacion.mision_evento.csv',
-        'demo/gamificacion/upoferia.gamificacion.mision_social.csv',
-        'demo/gamificacion/upoferia.gamificacion.racha.csv',
+        # Control de accesos
+        'demo/control_accesos/upoferia.control_accesos.evento_puerta.csv',
+        'demo/control_accesos/upoferia.control_accesos.control_aforo.csv',
+        'demo/control_accesos/upoferia.control_accesos.incidencia_puerta.csv',
+        # RRHH
         'demo/rrhh/upoferia.rrhh.taquilla.csv',
         'demo/rrhh/upoferia.rrhh.curso_formacion.csv',
         'demo/rrhh/upoferia.rrhh.empleado.csv',
@@ -208,45 +203,57 @@
         'demo/rrhh/upoferia.rrhh.formacion_empleado.csv',
         'demo/rrhh/upoferia.rrhh.turno.csv',
         'demo/rrhh/upoferia.rrhh.ausencia.csv',
-        # Datos de prueba de Montaje y Material - Elias (después de RRHH: las cuadrillas usan sus empleados)
+        # Casetas e instalaciones
+        'demo/casetaEInstalaciones/upoferia.caseta.csv',
+        'demo/casetaEInstalaciones/upoferia.zona_caseta.csv',
+        'demo/casetaEInstalaciones/upoferia.mesa.csv',
+        'demo/casetaEInstalaciones/upoferia.mobiliario_caseta.csv',
+        'demo/casetaEInstalaciones/upoferia.elemento_seguridad.csv',
+        'demo/casetaEInstalaciones/upoferia.llave.csv',
+        'demo/casetaEInstalaciones/upoferia.copia_llave.csv',
+        # Control de accesos
+        'demo/control_accesos/upoferia.control_accesos.punto_acceso.csv',
+        'demo/control_accesos/upoferia.control_accesos.registro_accesos.csv',
+        # Montaje
         'demo/montaje/upoferia.montaje.cuadrilla.csv',
         'demo/montaje/upoferia.montaje.cuadrilla_empleado.csv',
         'demo/montaje/upoferia.montaje.plan_montaje.csv',
         'demo/montaje/upoferia.montaje.fase_montaje.csv',
         'demo/montaje/upoferia.montaje.tarea_montaje.csv',
         'demo/montaje/upoferia.montaje.transporte.csv',
+        # Material
         'demo/material/upoferia.material.categoria_material.csv',
         'demo/material/upoferia.material.material.csv',
         'demo/material/upoferia.material.uso_material.csv',
-        'demo/material/upoferia.material.prestamo.csv',
-        'demo/material/upoferia.material.prestamo_linea.csv',
-        # Datos de prueba de Casetas - Antonio (antes que Eventos: los eventos y reservas usan casetas y mesas)
-        'demo/casetaEInstalaciones/upoferia.caseta.csv',
-        'demo/casetaEInstalaciones/upoferia.zona_caseta.csv',
-        'demo/casetaEInstalaciones/upoferia.mesa.csv',
-        'demo/casetaEInstalaciones/upoferia.mobiliario_caseta.csv',
-        'demo/casetaEInstalaciones/upoferia.elemento_seguridad.csv',
-        # Datos de prueba de Eventos, Concursos y Caballos - Adam (después de Socios: usan personas y socios)
+        # Eventos
         'demo/programacionEventos/upoferia.tipo_evento.csv',
         'demo/programacionEventos/upoferia.evento.csv',
+        'demo/programacionEventos/upoferia.artista.csv',
+        'demo/programacionEventos/upoferia.artista_disciplina.csv',
+        'demo/programacionEventos/upoferia.reserva.csv',
+        # Concursos
         'demo/concursos/upoferia.concurso.csv',
         'demo/concursos/upoferia.premio.csv',
         'demo/concursos/upoferia.jurado.csv',
         'demo/concursos/upoferia.participacion_concurso.csv',
-        'demo/programacionEventos/upoferia.artista.csv',
-        'demo/programacionEventos/upoferia.artista_disciplina.csv',
-        'demo/programacionEventos/upoferia.actuacion.csv',
-        'demo/programacionEventos/upoferia.reserva.csv',
+        # Gamificación
+        'demo/gamificacion/upoferia.gamificacion.registro_xp.csv',
+        'demo/gamificacion/upoferia.gamificacion.mision.csv',
+        'demo/gamificacion/upoferia.gamificacion.mision_descubrimiento.csv',
+        'demo/gamificacion/upoferia.gamificacion.mision_evento.csv',
+        'demo/gamificacion/upoferia.gamificacion.mision_social.csv',
+        'demo/gamificacion/upoferia.gamificacion.racha.csv',
+        # Caballos y carruajes
         'demo/caballosCarruajes/upoferia.caballo.csv',
         'demo/caballosCarruajes/upoferia.carruaje.csv',
-        'demo/caballosCarruajes/upoferia.salida.csv',
-        # Licencias y llaves - Antonio (después de Caballos: las licencias usan carruajes)
+        # Casetas e instalaciones
         'demo/casetaEInstalaciones/upoferia.licencia.csv',
-        'demo/casetaEInstalaciones/upoferia.llave.csv',
-        # Datos de prueba de Compras, Proveedores y Patrocinios - Pablo (después de Eventos: los patrocinios usan eventos)
-        'demo/compras/upoferia.tipo_transaccion.csv',
+        # Proveedores
         'demo/proveedores/upoferia.categoria_proveedor.csv',
         'demo/proveedores/upoferia.proveedor.csv',
+        # Compras
+        'demo/compras/upoferia.tipo_transaccion.csv',
+        # Patrocinios
         'demo/patrocinios/upoferia.servicio.csv',
         'demo/patrocinios/upoferia.servicio_proveedor.csv',
         'demo/patrocinios/upoferia.tecnico.csv',
@@ -254,15 +261,43 @@
         'demo/patrocinios/upoferia.espacio_publicitario.csv',
         'demo/patrocinios/upoferia.exhibicion_marca.csv',
         'demo/patrocinios/upoferia.patrocinio.csv',
-        'demo/compras/upoferia.transaccion.csv',
-        'demo/compras/upoferia.linea_transaccion.csv',
-        # Datos de prueba de Inspecciones e Incidencias - Antonio (después de Compras: los mantenimientos usan técnicos)
+        # Inspecciones e incidencias
         'demo/inspeccionesEIncidencias/upoferia.inspector.csv',
         'demo/inspeccionesEIncidencias/upoferia.inspeccion.csv',
         'demo/inspeccionesEIncidencias/upoferia.inspeccion_inspector.csv',
         'demo/inspeccionesEIncidencias/upoferia.punto_control.csv',
         'demo/inspeccionesEIncidencias/upoferia.incidencia.csv',
+        # Tesorería
+        'demo/tesoreria/upoferia.bonificacion.csv',
+        'demo/tesoreria/upoferia.caja.csv',
+        'demo/tesoreria/upoferia.categoria_economica.csv',
+        'demo/tesoreria/upoferia.cuenta_bancaria.csv',
+        'demo/tesoreria/upoferia.metodo_pago.csv',
+        'demo/tesoreria/upoferia.presupuesto.csv',
+        'demo/tesoreria/upoferia.linea_presupuesto.csv',
+        'demo/tesoreria/upoferia.tarifa.csv',
+        'demo/tesoreria/upoferia.ticket.csv',
+        'demo/tesoreria/upoferia.tipo_cuota.csv',
+        'demo/tesoreria/upoferia.cuota.csv',
+        'demo/tesoreria/upoferia.tipo_producto.csv',
+        'demo/tesoreria/upoferia.producto.csv',
+        'demo/tesoreria/upoferia.linea_ticket.csv',
+        # Compras
+        'demo/compras/upoferia.transaccion.csv',
+        'demo/compras/upoferia.linea_transaccion.csv',
+        # Material
+        'demo/material/upoferia.material.prestamo.csv',
+        'demo/material/upoferia.material.prestamo_linea.csv',
+        # Eventos
+        'demo/programacionEventos/upoferia.actuacion.csv',
+        # Caballos y carruajes
+        'demo/caballosCarruajes/upoferia.salida.csv',
+        # Inspecciones e incidencias
         'demo/inspeccionesEIncidencias/upoferia.mantenimiento.csv',
+        # Tesorería
+        'demo/tesoreria/upoferia.movimiento.csv',
+        # Turnos
+        'demo/turnos/upoferia.turnos.fichaje.csv',
     ],
     'assets': {
         'web.assets_backend': [

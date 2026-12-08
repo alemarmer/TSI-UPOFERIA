@@ -1,0 +1,10 @@
+id,presupuesto_id/id,sConcepto,selTipo,fImportePrevisto,categoria_economica_id/id
+linea_presupuesto_1,presupuesto_1,Cuotas de los socios,ingreso,6000.0,categoria_economica_1
+linea_presupuesto_2,presupuesto_1,Ventas de la barra en la Feria,ingreso,15000.0,categoria_economica_2
+linea_presupuesto_3,presupuesto_1,Patrocinios de marcas,ingreso,3000.0,categoria_economica_3
+linea_presupuesto_4,presupuesto_1,Bebida para la Feria,gasto,7000.0,categoria_economica_4
+linea_presupuesto_5,presupuesto_1,Ibéricos y comida,gasto,3000.0,categoria_economica_5
+linea_presupuesto_6,presupuesto_1,Nóminas del personal,gasto,8000.0,categoria_economica_6
+linea_presupuesto_7,presupuesto_1,Sonido e iluminación,gasto,2500.0,categoria_economica_7
+linea_presupuesto_8,presupuesto_1,Lonas y decoración,gasto,2000.0,categoria_economica_8
+linea_presupuesto_9,presupuesto_1,Coches de caballos,gasto,1500.0,categoria_economica_9

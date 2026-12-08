@@ -1,0 +1,8 @@
+id,sNombre,padre_id/id
+tipo_producto_1,Bebidas,
+tipo_producto_2,Cervezas,tipo_producto_1
+tipo_producto_3,Refrescos y agua,tipo_producto_1
+tipo_producto_4,Vinos y rebujito,tipo_producto_1
+tipo_producto_5,Comida,
+tipo_producto_6,Raciones,tipo_producto_5
+tipo_producto_7,Tapas y montaditos,tipo_producto_5

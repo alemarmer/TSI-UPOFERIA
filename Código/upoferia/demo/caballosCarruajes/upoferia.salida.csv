@@ -1,5 +1,5 @@
-id,carruaje_id/id,dFecha_hora_salida,dFecha_hora_vuelta,iNum_pasajeros,sEstado,caballo_ids/id
-salida_1,carruaje_1,2027-04-22 12:00:00,2027-04-22 14:00:00,6,programada,"caballo_1,caballo_2"
-salida_2,carruaje_1,2027-04-23 11:00:00,2027-04-23 13:00:00,8,en_curso,"caballo_1,caballo_2,caballo_4"
-salida_3,carruaje_2,2027-04-21 17:00:00,2027-04-21 18:30:00,3,finalizada,caballo_3
-salida_4,carruaje_2,2027-04-24 12:00:00,,2,cancelada,
+id,carruaje_id/id,dFecha_hora_salida,dFecha_hora_vuelta,iNum_pasajeros,sEstado,caballo_ids/id,transaccion_id/id
+salida_1,carruaje_1,2027-04-22 12:00:00,2027-04-22 14:00:00,6,programada,"caballo_1,caballo_2",transaccion_13
+salida_2,carruaje_1,2027-04-23 11:00:00,2027-04-23 13:00:00,8,programada,"caballo_1,caballo_2,caballo_4",transaccion_13
+salida_3,carruaje_2,2026-04-15 17:00:00,2026-04-15 18:30:00,3,finalizada,caballo_3,transaccion_16
+salida_4,carruaje_2,2027-04-24 12:00:00,,2,cancelada,,

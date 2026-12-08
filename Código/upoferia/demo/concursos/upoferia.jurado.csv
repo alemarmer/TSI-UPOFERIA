@@ -1,7 +1,9 @@
 id,concurso_id/id,persona_id/id,sRol
-jurado_1,concurso_1,persona_1,presidente
-jurado_2,concurso_1,persona_2,vocal
-jurado_3,concurso_1,persona_3,secretario
-jurado_4,concurso_2,persona_1,presidente
-jurado_5,concurso_3,persona_2,presidente
-jurado_6,concurso_3,persona_3,vocal
+jurado_1,concurso_1,persona_14,presidente
+jurado_2,concurso_1,persona_15,vocal
+jurado_3,concurso_1,persona_16,secretario
+jurado_4,concurso_2,persona_14,presidente
+jurado_5,concurso_3,persona_15,presidente
+jurado_6,concurso_3,persona_16,vocal
+jurado_7,concurso_4,persona_16,presidente
+jurado_8,concurso_4,persona_4,vocal
