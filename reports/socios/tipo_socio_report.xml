@@ -53,7 +53,7 @@
                                     <tr style="page-break-inside: avoid;">
                                         <td><span t-esc="s.sNombre or '-'"/></td>
                                         <td><span t-esc="s.sDni or '-'"/></td>
-                                        <td><span t-esc="s.sClan or '-'"/></td>
+                                        <td><span t-esc="s.clan_id or '-'"/></td>
                                         <td><span t-esc="len(s.beneficiarios_ids)"/></td>
                                         <td><span t-esc="len(s.invitaciones_ids)"/></td>
                                         <td t-att-style="'color: green;' if s.bTieneRostro else 'color: red;'"><span t-esc="'Sí' if s.bTieneRostro else 'No'"/></td>
