@@ -60,7 +60,7 @@ export class IdentificacionAcceso extends Component {
         if (code && code.data) {
             this.ultimaLectura = ahora;
             this.registrar("registrar_acceso_qr", code.data);
-        } else if (this.state.facialListo && this.matcher && !this.detectando && ahora - this.ultimaDeteccion > 600) {
+        } else if (this.state.facialListo && !this.detectando && ahora - this.ultimaDeteccion > 600) {
             // Si no hay código QR, miramos si hay una cara usando face-api.js y la comprobamos. Si la hay, procesamos la cara.
             this.reconocerCara(canvas);
 
@@ -87,7 +87,8 @@ export class IdentificacionAcceso extends Component {
                 this.desconocidas = 0;
                 return;
             }
-            const mejor = this.matcher.findBestMatch(deteccion.descriptor);
+            // Sin caras registradas no hay matcher: cualquier cara detectada es desconocida
+            const mejor = this.matcher ? this.matcher.findBestMatch(deteccion.descriptor) : { label: "unknown" };
             if (mejor.label === "unknown") {
                 this.desconocidas += 1;
                 if (this.desconocidas >= 3) { //si lo intenta alguien no reconocido no aparece nada, asi al poco de que lo intente in poco salta un no registrada
