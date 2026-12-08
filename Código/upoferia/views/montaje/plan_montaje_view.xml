@@ -31,7 +31,7 @@
               <field name="sNombre"/>
               <field name="sEdicion"/>
               <field name="sResponsable"/>
-              <!-- PENDIENTE DE MERGE (Antonio, Caseta): <field name="zona_caseta_id"/> -->
+              <field name="zona_caseta_id"/>
             </group>
             <group string="Fechas">
               <field name="dFechaInicio"/>

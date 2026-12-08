@@ -17,7 +17,7 @@ class Proveedor(models.Model):
      categoria_ids = fields.Many2many("upoferia.categoria_proveedor", string="Categorías")
      marca_ids = fields.One2many("upoferia.marca", 'proveedor_id', "Marcas")
      servicio_proveedor_ids = fields.One2many("upoferia.servicio_proveedor", 'proveedor_id', "Servicios que ofrece")
-     prestamo_ids = fields.One2many("upoferia.prestamo", 'proveedor_id', "Préstamos")
+     prestamo_ids = fields.One2many("upoferia.material.prestamo", 'proveedor_id', "Préstamos")
 
      _sql_constraints = [('proveedor_cif_unique', 'UNIQUE ("sCif")', 'Ya existe un proveedor con ese CIF')]
 

@@ -21,8 +21,7 @@ class PlanMontaje(models.Model):
 
     # Relaciones
     # Relación con Caseta e instalaciones (Antonio)
-    # PENDIENTE DE MERGE (Antonio, Caseta): descomentar cuando exista el modelo de zona de caseta
-    # zona_caseta_id = fields.Many2one('upoferia.zona_caseta', string='Zona de caseta')
+    zona_caseta_id = fields.Many2one('upoferia.zona_caseta', string='Zona de caseta')
     fase_montaje_ids = fields.One2many('upoferia.montaje.fase_montaje', 'plan_montaje_id', string='Fases')
 
     _sql_constraints = [

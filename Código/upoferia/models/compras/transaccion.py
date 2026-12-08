@@ -41,7 +41,7 @@ class Transaccion(models.Model):
      actuacion_ids = fields.One2many("upoferia.actuacion", 'transaccion_id', "Actuaciones")
      salida_ids = fields.One2many("upoferia.salida", 'transaccion_id', "Salidas")
      caseta_id = fields.Many2one("upoferia.caseta", string="Caseta")
-     prestamo_ids = fields.One2many("upoferia.prestamo", 'transaccion_id', "Préstamos")
+     prestamo_ids = fields.One2many("upoferia.material.prestamo", 'transaccion_id', "Préstamos")
      mantenimiento_ids = fields.One2many("upoferia.mantenimiento", 'transaccion_id', "Mantenimientos")
      fImporteFacturado = fields.Float(compute='_importeFacturado', string="Importe facturado")
      sCodigoTipo = fields.Char(related='tipo_transaccion_id.sCodigo', string="Código del tipo")

@@ -23,9 +23,8 @@ class Prestamo(models.Model):
 
     # Relaciones
     # Relaciones con Compras (Pablo)
-    # PENDIENTE DE MERGE (Pablo, Compras): descomentar cuando existan los modelos de proveedor y transacción
-    # proveedor_id = fields.Many2one('upoferia.proveedor', string='Proveedor')
-    # transaccion_id = fields.Many2one('upoferia.transaccion', string='Transacción (contrato)')
+    proveedor_id = fields.Many2one('upoferia.proveedor', string='Proveedor')
+    transaccion_id = fields.Many2one('upoferia.transaccion', string='Transacción (contrato)')
     prestamo_linea_ids = fields.One2many('upoferia.material.prestamo_linea', 'prestamo_id', string='Líneas')
 
     _sql_constraints = [

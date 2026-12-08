@@ -86,6 +86,21 @@
         'reports/material/material_reports.xml',
         'reports/material/prestamo_report.xml',
         'reports/material/material_report.xml',
+        # Informes de Compras, Proveedores y Patrocinios - Pablo (primero las acciones y después las plantillas)
+        'reports/compras/compras_reports.xml',
+        'reports/compras/transaccion_report.xml',
+        'reports/proveedores/proveedores_reports.xml',
+        'reports/proveedores/proveedor_report.xml',
+        'reports/patrocinios/patrocinios_reports.xml',
+        'reports/patrocinios/marca_report.xml',
+        'reports/patrocinios/espacio_publicitario_report.xml',
+        # Informes de Casetas e Inspecciones - Antonio
+        'reports/inspeccionesEIncidencias/informe_inspeccion.xml',
+        # Informes de Eventos, Concursos y Caballos - Adam (primero las acciones y después las plantillas)
+        'reports/concursos/concursos_reports.xml',
+        'reports/concursos/concurso_report.xml',
+        'reports/caballosCarruajes/caballosCarruajes_reports.xml',
+        'reports/caballosCarruajes/salida_report.xml',
         # Tesorería - Carlos
         'views/tesoreria/movimiento_view.xml',
         'views/tesoreria/cuota_view.xml',
@@ -115,14 +130,7 @@
         'views/material/uso_material_view.xml',
         'views/material/prestamo_view.xml',
         'views/material/prestamo_linea_view.xml',
-        # Compras, Proveedores, Patrocinios, Casetas, Inspecciones, Eventos, Concursos y Caballos - Pablo, Antonio y Adam
-        'reports/compras/compras_reports.xml',
-        'reports/compras/transaccion_report.xml',
-        'reports/proveedores/proveedores_reports.xml',
-        'reports/proveedores/proveedor_report.xml',
-        'reports/patrocinios/patrocinios_reports.xml',
-        'reports/patrocinios/marca_report.xml',
-        'reports/patrocinios/espacio_publicitario_report.xml',
+        # Compras, Proveedores y Patrocinios - Pablo
         'views/compras/tipo_transaccion_view.xml',
         'views/compras/transaccion_view.xml',
         'views/compras/linea_transaccion_view.xml',
@@ -135,6 +143,7 @@
         'views/patrocinios/servicio_view.xml',
         'views/patrocinios/servicio_proveedor_view.xml',
         'views/patrocinios/tecnico_view.xml',
+        # Casetas e Inspecciones - Antonio
         'views/casetaEInstalaciones/caseta_view.xml',
         'views/casetaEInstalaciones/zona_caseta_view.xml',
         'views/casetaEInstalaciones/mesa_view.xml',
@@ -149,8 +158,7 @@
         'views/inspeccionesEIncidencias/punto_control_view.xml',
         'views/inspeccionesEIncidencias/incidencia_view.xml',
         'views/inspeccionesEIncidencias/mantenimiento_view.xml',
-        'views/acciones_owl_casetas.xml',
-        'reports/inspeccionesEIncidencias/informe_inspeccion.xml',
+        # Eventos, Concursos y Caballos - Adam
         'views/programacionEventos/tipo_evento_views.xml',
         'views/programacionEventos/evento_views.xml',
         'views/programacionEventos/actuacion_views.xml',
@@ -161,10 +169,7 @@
         'views/caballosCarruajes/carruaje_views.xml',
         'views/caballosCarruajes/salida_views.xml',
         'views/owl_views.xml',
-        'reports/concursos/concursos_reports.xml',
-        'reports/concursos/concurso_report.xml',
-        'reports/caballosCarruajes/caballosCarruajes_reports.xml',
-        'reports/caballosCarruajes/salida_report.xml',
+        'views/acciones_owl_casetas.xml',
         # Menús (al final: referencian las acciones de todas las partes)
         'views/menu.xml',
         # Corrige datos antiguos al actualizar el módulo - Carlos
@@ -215,45 +220,49 @@
         'demo/material/upoferia.material.uso_material.csv',
         'demo/material/upoferia.material.prestamo.csv',
         'demo/material/upoferia.material.prestamo_linea.csv',
-        # Datos de prueba de Pablo, Antonio y Adam (después de Socios: usan sus personas)
-        'demo/casetaEInstalaciones/upoferia.caseta.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/casetaEInstalaciones/upoferia.zona_caseta.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/casetaEInstalaciones/upoferia.mesa.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/casetaEInstalaciones/upoferia.mobiliario_caseta.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/casetaEInstalaciones/upoferia.elemento_seguridad.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/casetaEInstalaciones/upoferia.licencia.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/casetaEInstalaciones/upoferia.llave.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/programacionEventos/upoferia.tipo_evento.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/programacionEventos/upoferia.evento.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/concursos/upoferia.concurso.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/concursos/upoferia.premio.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/concursos/upoferia.jurado.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/concursos/upoferia.participacion_concurso.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/programacionEventos/upoferia.artista.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/programacionEventos/upoferia.artista_disciplina.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/programacionEventos/upoferia.actuacion.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/programacionEventos/upoferia.reserva.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/caballosCarruajes/upoferia.caballo.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/caballosCarruajes/upoferia.carruaje.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/caballosCarruajes/upoferia.salida.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/compras/upoferia.tipo_transaccion.csv', # Los tipos de transaccion (PED, ALB, FAC, ABO, CON) se cargan siempre porque los necesita el modulo.
-        'demo/proveedores/upoferia.categoria_proveedor.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/proveedores/upoferia.proveedor.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/patrocinios/upoferia.servicio.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/patrocinios/upoferia.servicio_proveedor.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/patrocinios/upoferia.tecnico.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/patrocinios/upoferia.marca.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/patrocinios/upoferia.espacio_publicitario.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/patrocinios/upoferia.exhibicion_marca.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/patrocinios/upoferia.patrocinio.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/compras/upoferia.transaccion.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/compras/upoferia.linea_transaccion.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/inspeccionesEIncidencias/upoferia.inspector.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/inspeccionesEIncidencias/upoferia.inspeccion.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/inspeccionesEIncidencias/upoferia.inspeccion_inspector.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/inspeccionesEIncidencias/upoferia.punto_control.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/inspeccionesEIncidencias/upoferia.incidencia.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
-        'demo/inspeccionesEIncidencias/upoferia.mantenimiento.csv', # Colocar el fichero de carga aqui siempre y cuando no hayas cargado los datos demo al instalar la BD de Odoo.
+        # Datos de prueba de Casetas - Antonio (antes que Eventos: los eventos y reservas usan casetas y mesas)
+        'demo/casetaEInstalaciones/upoferia.caseta.csv',
+        'demo/casetaEInstalaciones/upoferia.zona_caseta.csv',
+        'demo/casetaEInstalaciones/upoferia.mesa.csv',
+        'demo/casetaEInstalaciones/upoferia.mobiliario_caseta.csv',
+        'demo/casetaEInstalaciones/upoferia.elemento_seguridad.csv',
+        # Datos de prueba de Eventos, Concursos y Caballos - Adam (después de Socios: usan personas y socios)
+        'demo/programacionEventos/upoferia.tipo_evento.csv',
+        'demo/programacionEventos/upoferia.evento.csv',
+        'demo/concursos/upoferia.concurso.csv',
+        'demo/concursos/upoferia.premio.csv',
+        'demo/concursos/upoferia.jurado.csv',
+        'demo/concursos/upoferia.participacion_concurso.csv',
+        'demo/programacionEventos/upoferia.artista.csv',
+        'demo/programacionEventos/upoferia.artista_disciplina.csv',
+        'demo/programacionEventos/upoferia.actuacion.csv',
+        'demo/programacionEventos/upoferia.reserva.csv',
+        'demo/caballosCarruajes/upoferia.caballo.csv',
+        'demo/caballosCarruajes/upoferia.carruaje.csv',
+        'demo/caballosCarruajes/upoferia.salida.csv',
+        # Licencias y llaves - Antonio (después de Caballos: las licencias usan carruajes)
+        'demo/casetaEInstalaciones/upoferia.licencia.csv',
+        'demo/casetaEInstalaciones/upoferia.llave.csv',
+        # Datos de prueba de Compras, Proveedores y Patrocinios - Pablo (después de Eventos: los patrocinios usan eventos)
+        'demo/compras/upoferia.tipo_transaccion.csv',
+        'demo/proveedores/upoferia.categoria_proveedor.csv',
+        'demo/proveedores/upoferia.proveedor.csv',
+        'demo/patrocinios/upoferia.servicio.csv',
+        'demo/patrocinios/upoferia.servicio_proveedor.csv',
+        'demo/patrocinios/upoferia.tecnico.csv',
+        'demo/patrocinios/upoferia.marca.csv',
+        'demo/patrocinios/upoferia.espacio_publicitario.csv',
+        'demo/patrocinios/upoferia.exhibicion_marca.csv',
+        'demo/patrocinios/upoferia.patrocinio.csv',
+        'demo/compras/upoferia.transaccion.csv',
+        'demo/compras/upoferia.linea_transaccion.csv',
+        # Datos de prueba de Inspecciones e Incidencias - Antonio (después de Compras: los mantenimientos usan técnicos)
+        'demo/inspeccionesEIncidencias/upoferia.inspector.csv',
+        'demo/inspeccionesEIncidencias/upoferia.inspeccion.csv',
+        'demo/inspeccionesEIncidencias/upoferia.inspeccion_inspector.csv',
+        'demo/inspeccionesEIncidencias/upoferia.punto_control.csv',
+        'demo/inspeccionesEIncidencias/upoferia.incidencia.csv',
+        'demo/inspeccionesEIncidencias/upoferia.mantenimiento.csv',
     ],
     'assets': {
         'web.assets_backend': [

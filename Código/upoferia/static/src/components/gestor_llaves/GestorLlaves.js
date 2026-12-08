@@ -28,7 +28,7 @@ class GestorLlaves extends Component {
         });
 
         onWillStart(async () => {
-            this.state.taquillas = await this.orm.searchRead("upoferia.taquilla", [], ["display_name"]);
+            this.state.taquillas = await this.orm.searchRead("upoferia.rrhh.taquilla", [], ["display_name"]);
             await this.cargar();
         });
     }

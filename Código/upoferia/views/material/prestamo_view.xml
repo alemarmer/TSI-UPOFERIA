@@ -36,10 +36,8 @@
               <field name="sReferencia"/>
               <field name="sResponsable"/>
               <field name="fImporte"/>
-              <!-- PENDIENTE DE MERGE (Pablo, Compras):
               <field name="proveedor_id"/>
               <field name="transaccion_id"/>
-              -->
             </group>
             <group string="Fechas">
               <field name="dFechaInicio"/>

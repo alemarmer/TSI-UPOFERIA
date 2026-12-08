@@ -26,7 +26,7 @@ class LineaPresupuesto(models.Model):
     movimiento_ids = fields.One2many('upoferia.movimiento', 'linea_presupuesto_id', string="Movimientos")
     # Relaciones con modelos de otro grupo
     # PENDIENTE DE MERGE (Pablo, Compras): descomentar cuando exista el modelo de transacción
-    # transaccion_ids = fields.One2many('upoferia.transaccion', 'linea_presupuesto_id', string="Transacciones")  # TRANSACCION (ejercicio_presupuesto, concepto_linea_presupuesto)
+    transaccion_ids = fields.One2many('upoferia.transaccion', 'linea_presupuesto_id', string="Transacciones")  # TRANSACCION (ejercicio_presupuesto, concepto_linea_presupuesto)
 
     _sql_constraints = [
         ('concepto_presupuesto_unique', 'UNIQUE("presupuesto_id", "sConcepto")',

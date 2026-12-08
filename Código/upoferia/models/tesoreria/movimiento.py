@@ -62,7 +62,7 @@ class Movimiento(models.Model):
     # Relaciones con modelos de otro grupo
     socio_id = fields.Many2one('upoferia.socios.socio', string="Socio")  # SOCIO (dni_socio)
     # PENDIENTE DE MERGE (Pablo, Compras): descomentar cuando exista el modelo de transacción
-    # transaccion_id = fields.Many2one('upoferia.transaccion', string="Transacción")  # TRANSACCION (id_transaccion)
+    transaccion_id = fields.Many2one('upoferia.transaccion', string="Transacción")  # TRANSACCION (id_transaccion)
     empleado_id = fields.Many2one('upoferia.rrhh.empleado', string="Empleado")  # EMPLEADO (dni_empleado)
     # FICHAJE (referencia_nomina): pendiente de que upoferia.turnos.fichaje tenga un Many2one nomina_id
     # hacia upoferia.movimiento; hoy solo tiene referencia_nomina (Char) y el One2many rompería la instalación.

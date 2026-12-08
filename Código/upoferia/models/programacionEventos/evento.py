@@ -49,10 +49,10 @@ class Evento(models.Model):
             else:
                 record.fDuracion = 0
 
-    @api.depends('caseta_id.iAforo_autorizado', 'iAforo_reservado')
+    @api.depends('caseta_id.iAforoAutorizado', 'iAforo_reservado')
     def _plazasLibres(self):
         for record in self:
-            record.iPlazas_libres = record.caseta_id.iAforo_autorizado - record.iAforo_reservado
+            record.iPlazas_libres = record.caseta_id.iAforoAutorizado - record.iAforo_reservado
 
     @api.constrains('sNombre_evento')
     def _check_sNombre_evento(self):
@@ -79,7 +79,7 @@ class Evento(models.Model):
         for record in self:
             if record.iAforo_reservado < 0:
                 raise models.ValidationError('El aforo reservado no puede ser negativo.')
-            if record.iAforo_reservado > record.caseta_id.iAforo_autorizado:
+            if record.iAforo_reservado > record.caseta_id.iAforoAutorizado:
                 raise models.ValidationError('El aforo reservado no puede superar el aforo autorizado de la caseta.')
 
     @api.onchange('dFecha_hora_inicio', 'dFecha_hora_fin')
