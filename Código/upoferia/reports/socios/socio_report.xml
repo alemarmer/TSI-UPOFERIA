@@ -11,7 +11,7 @@
                                 <h2 style="font-size: 22px; color: #1a237e; border-bottom: 1px solid #cccccc;"> <span t-field="o.sNombre"/></h2>
                                 <p><strong>DNI: </strong><span t-field="o.sDni"/></p>
                                 <p><strong>Tipo de socio: </strong><span t-field="o.tipo_socio_id.sName"/></p>
-                                <p><strong>Clan: </strong><span t-field="o.clan_id.sName"/></p>
+                                <p><strong>Clan: </strong><span t-field="o.clan_id"/></p>
                             </div>
                         <table style="width: 100%; border-collapse: collapse; margin-bottom: 15px;">
                             <tr>
