@@ -10,15 +10,15 @@ class Persona(models.Model):
     _description = 'Persona'
     
     name = fields.Char(string="DNI", size=9, required=True)
-    sNombre = fields.Char("Nombre")
+    sNombre = fields.Char("Nombre", size=100)
     sTelefono = fields.Char("Teléfono", size=9, required=True)
-    sCodigoPersona = fields.Char("Código Persona", compute='_compute_codigo_persona', store=True, readonly=True)
-    sQrNombre = fields.Char("Nombre QR", readonly=True)
+    sCodigoPersona = fields.Char("Código Persona", size=12, compute='_compute_codigo_persona', store=True, readonly=True)
+    sQrNombre = fields.Char("Nombre QR", size=30, readonly=True)
     binImagenQR = fields.Binary("Código QR", attachment=True, readonly=True, store=False, compute='_compute_qr_imagen')
-    sEmail = fields.Char("Correo", required=True)
-    sDireccionCalle = fields.Char("Calle")
-    sDireccionCiudad = fields.Char("Ciudad")
-    sDireccionCodigoPostal = fields.Char("Código Postal")
+    sEmail = fields.Char("Correo", size=100, required=True)
+    sDireccionCalle = fields.Char("Calle", size=150)
+    sDireccionCiudad = fields.Char("Ciudad", size=60)
+    sDireccionCodigoPostal = fields.Char("Código Postal", size=5)
     
     invitaciones_recibidas_ids = fields.One2many('upoferia.socios.invitacion_acceso', 'persona_id', string="Invitaciones recibidas")
     consentimiento_biometrico_ids = fields.One2many('upoferia.socios.consentimiento_biometrico', 'persona_id', string="Consentimientos biométricos")

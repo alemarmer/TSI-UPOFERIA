@@ -3,7 +3,7 @@ class TipoSocio(models.Model):
     _name = 'upoferia.socios.tipo_socio'
     _description = 'Tipo de socio'
 
-    sName = fields.Char("Nombre", required=True)
+    sName = fields.Char("Nombre", size=50, required=True)
     fMultiplicadorXP = fields.Float("Multiplicador de XP")
     fCuota = fields.Float("Cuota mensual")
     iNumBeneficiarios = fields.Integer("Número máximo de beneficiarios")

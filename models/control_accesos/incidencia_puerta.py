@@ -7,5 +7,5 @@ class IncidenciaPuerta(models.Model):
 
     evento_puerta_id = fields.Many2one('upoferia.control_accesos.evento_puerta', string='Evento de puerta', required=True, ondelete='cascade')
     
-    sMotivo = fields.Char("Motivo")
+    sMotivo = fields.Char("Motivo", size=150)
     

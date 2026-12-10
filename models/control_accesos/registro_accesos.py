@@ -4,7 +4,7 @@ class RegistroAccesos(models.Model):
     _name = 'upoferia.control_accesos.registro_accesos'
     _description = 'Registro de accesos'
 
-    name = fields.Char('Referencia', compute='_compute_name', store=True, readonly=True)
+    name = fields.Char('Referencia', size=20, compute='_compute_name', store=True, readonly=True)
 
     punto_acceso_id = fields.Many2one('upoferia.control_accesos.punto_acceso', string='Punto de acceso', required=True, ondelete='cascade')
     

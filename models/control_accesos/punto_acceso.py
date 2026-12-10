@@ -5,8 +5,8 @@ class PuntoAcceso(models.Model):
     _name = 'upoferia.control_accesos.punto_acceso'
     _description = 'Punto de acceso'
 
-    name = fields.Char("Nombre", required=True)
-    sIpDispositivo = fields.Char("IP del dispositivo")
+    name = fields.Char("Nombre", size=50, required=True)
+    sIpDispositivo = fields.Char("IP del dispositivo", size=15)
     sTipoDispositivo = fields.Selection(selection=[('camara', 'Cámara'), ('lector', 'Lector de tarjetas'), ('puerta', 'Puerta')], string="Tipo de dispositivo")
     zona_caseta_id = fields.Many2one('upoferia.zona_caseta', string="Zona de caseta", required=True)  # ZONA_CASETA (nombre_caseta, nombre_zona_caseta)
     caseta_id = fields.Many2one(related='zona_caseta_id.caseta_id', string="Caseta", store=True)
