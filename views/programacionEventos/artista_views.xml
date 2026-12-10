@@ -5,7 +5,7 @@
     <field name="model">upoferia.artista</field>
     <field name="arch" type="xml">
       <list string="Artistas">
-        <field name="sDni"/>
+        <field name="name"/>
         <field name="fCache_base"/>
       </list>
     </field>
@@ -19,7 +19,7 @@
         <sheet>
           <group>
             <group>
-              <field name="sDni"/>
+              <field name="name"/>
               <field name="fCache_base"/>
             </group>
             <group string="Necesidades técnicas">

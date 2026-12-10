@@ -8,7 +8,7 @@
         <field name="arch" type="xml">
             <list decoration-muted="not bActivo">
                 <field name="sNombre"/>
-                <field name="sDni"/>
+                <field name="name"/>
                 <field name="sRol"/>
                 <field name="sPuesto"/>
                 <field name="sTipoPersonal"/>
@@ -33,7 +33,7 @@
                     <group>
                         <!-- Teléfono y correo son obligatorios en Persona: sin ellos no se podría dar de alta al empleado -->
                         <group string="Datos personales">
-                            <field name="sDni" required="1"/>
+                            <field name="name" required="1"/>
                             <field name="sTelefono"/>
                             <field name="sEmail"/>
                             <field name="bActivo"/>
@@ -139,7 +139,7 @@
         <field name="arch" type="xml">
             <search>
                 <field name="sNombre"/>
-                <field name="sDni"/>
+                <field name="name"/>
                 <field name="sPuesto"/>
                 <filter string="Activos" name="activos" domain="[('bActivo', '=', True)]"/>
                 <filter string="De baja" name="de_baja" domain="[('bActivo', '=', False)]"/>

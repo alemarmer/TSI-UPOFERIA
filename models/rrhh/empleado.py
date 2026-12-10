@@ -10,7 +10,7 @@ class Empleado(models.Model):
     _rec_name = 'sNombre'
     _order = 'sNombre'
 
-    # La clave (sDni) y los datos personales se heredan de Persona (especialización)
+    # La clave (name, el DNI) y los datos personales se heredan de Persona (especialización)
     persona_id = fields.Many2one('upoferia.socios.persona', string="Persona", required=True, ondelete='cascade')
     sRol = fields.Selection([('encargado', 'Encargado de caseta'),
                             ('camarero', 'Camarero/a'),
@@ -48,10 +48,10 @@ class Empleado(models.Model):
         ('persona_unique', 'UNIQUE(persona_id)', 'Esa persona ya tiene el perfil de empleado.'),
     ]
 
-    @api.depends('sNombre', 'sDni')
+    @api.depends('sNombre', 'name')
     def _compute_display_name(self):
         for record in self:
-            record.display_name = '%s (%s)' % (record.sNombre or '?', record.sDni or '?')
+            record.display_name = '%s (%s)' % (record.sNombre or '?', record.name or '?')
 
     @api.depends('asignacion_taquilla_ids.dFechaFin')
     def _compute_taquilla_actual(self):

@@ -9,7 +9,7 @@
                 <sheet>
                     <group>
                         <group string="Datos Personales">
-                            <field name="sDni"/>
+                            <field name="name"/>
                             <field name="sNombre"/>
                             <field name="sTelefono"/>
                             <field name="sCodigoPersona" readonly="1"/>

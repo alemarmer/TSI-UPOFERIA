@@ -4,9 +4,8 @@ from odoo import models, fields, api
 class PuntoAcceso(models.Model):
     _name = 'upoferia.control_accesos.punto_acceso'
     _description = 'Punto de acceso'
-    _rec_name = 'sNombre'
 
-    sNombre = fields.Char("Nombre", required=True)
+    name = fields.Char("Nombre", required=True)
     sIpDispositivo = fields.Char("IP del dispositivo")
     sTipoDispositivo = fields.Selection(selection=[('camara', 'Cámara'), ('lector', 'Lector de tarjetas'), ('puerta', 'Puerta')], string="Tipo de dispositivo")
     zona_caseta_id = fields.Many2one('upoferia.zona_caseta', string="Zona de caseta", required=True)  # ZONA_CASETA (nombre_caseta, nombre_zona_caseta)

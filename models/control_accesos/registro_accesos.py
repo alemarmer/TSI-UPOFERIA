@@ -3,7 +3,8 @@ from odoo import models, fields, api
 class RegistroAccesos(models.Model):
     _name = 'upoferia.control_accesos.registro_accesos'
     _description = 'Registro de accesos'
-    _rec_name = 'id'
+
+    name = fields.Char('Referencia', compute='_compute_name', store=True, readonly=True)
 
     punto_acceso_id = fields.Many2one('upoferia.control_accesos.punto_acceso', string='Punto de acceso', required=True, ondelete='cascade')
     
@@ -15,6 +16,11 @@ class RegistroAccesos(models.Model):
     persona_id = fields.Many2one('upoferia.socios.persona', string='Persona', ondelete='cascade')
     evento_puerta_id = fields.Many2one('upoferia.control_accesos.evento_puerta', string='Evento de puerta', required=True, ondelete='cascade')
     
+    @api.depends('evento_puerta_id')
+    def _compute_name(self):
+        for record in self:
+            record.name = str(record.id) if record.id else False
+
     def _error_con_incidencia(self, motivo, punto_acceso_id,persona_id,metodo):
             incidencia = self.env['upoferia.control_accesos.incidencia_puerta'].create({ 
                 'sMotivo': motivo

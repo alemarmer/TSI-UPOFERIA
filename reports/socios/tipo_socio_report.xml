@@ -52,7 +52,7 @@
                                 <t t-foreach="o.socio_ids" t-as="s">
                                     <tr style="page-break-inside: avoid;">
                                         <td><span t-esc="s.sNombre or '-'"/></td>
-                                        <td><span t-esc="s.sDni or '-'"/></td>
+                                        <td><span t-esc="s.name or '-'"/></td>
                                         <td><span t-esc="s.clan_id or '-'"/></td>
                                         <td><span t-esc="len(s.beneficiarios_ids)"/></td>
                                         <td><span t-esc="len(s.invitaciones_ids)"/></td>

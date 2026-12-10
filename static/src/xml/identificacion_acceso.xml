@@ -34,7 +34,7 @@
 
             <select t-model="state.puntoId" class="form-select w-auto mb-2">
                 <option t-foreach="state.puntos" t-as="punto" t-key="punto.id" t-att-value="punto.id">
-                    <t t-esc="punto.sNombre"/>
+                    <t t-esc="punto.name"/>
                 </option>
             </select>
         </div>

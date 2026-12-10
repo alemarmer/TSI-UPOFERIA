@@ -49,7 +49,7 @@
                             <field name="empleado_ids">
                                 <list>
                                     <field name="sNombre"/>
-                                    <field name="sDni"/>
+                                    <field name="name"/>
                                     <field name="sRol"/>
                                     <field name="sPuesto"/>
                                 </list>
