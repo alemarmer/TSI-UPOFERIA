@@ -45,11 +45,11 @@
                         <h2>Informe de gamificación</h2>
                         <p>
                             <strong>Socio:</strong>
-                            <span t-field="o.socio_id.sNombre"/>
+                            <span t-field="o.socio_id.name"/>
                         </p>
                         <p>
                             <strong>Temporada:</strong>
-                            <span t-field="o.temporada_pase_id.sNombre"/>
+                            <span t-field="o.temporada_pase_id.name"/>
                         </p>
                         <p>
                             <strong>Nivel alcanzado:</strong>
@@ -89,7 +89,7 @@
                         <h3>Recompensas pendientes de canjear</h3>
                         <ul t-if="o.recompensa_ids">
                             <li t-foreach="o.recompensa_ids" t-as="recompensa">
-                                <span t-field="recompensa.sNombre"/>
+                                <span t-field="recompensa.name"/>
                                 (nivel <span t-field="recompensa.iNivelRequerido"/>)
                             </li>
                         </ul>

@@ -6,7 +6,7 @@
         <field name="model">upoferia.gamificacion.temporada_pase</field>
         <field name="arch" type="xml">
             <list string="Temporadas de Pase">
-                <field name="sNombre" />
+                <field name="name" />
                 <field name="dFechaInicio" />
                 <field name="dFechaFin" />
                 <field name="registro_xp_ids" />
@@ -23,7 +23,7 @@
             <form string="Temporadas de Pase">
                 <sheet>
                     <group>
-                        <field name="sNombre" />
+                        <field name="name" />
                         <field name="dFechaInicio" />
                         <field name="dFechaFin" />
                         <field name="registro_xp_ids" />
@@ -42,7 +42,7 @@
             <calendar string="Temporadas de pase"
                     date_start="dFechaInicio"
                     date_stop="dFechaFin">
-                <field name="sNombre"/>
+                <field name="name"/>
             </calendar>
         </field>
     </record>
@@ -53,7 +53,7 @@
         <field name="model">upoferia.gamificacion.temporada_pase</field>
         <field name="arch" type="xml">
             <search string="Buscar temporadas">
-                <field name="sNombre"/>
+                <field name="name"/>
                 <group expand="0" string="Agrupar por">
                     <filter name="agrupar_por_anio" string="Año de inicio"
                             context="{'group_by': 'dFechaInicio:year'}"/>

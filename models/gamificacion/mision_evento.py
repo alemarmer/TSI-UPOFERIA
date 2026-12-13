@@ -25,7 +25,7 @@ class MisionEvento(models.Model):
         for record in self:
             temporada = record.registro_xp_id.temporada_pase_id
             if record.dFecha and not (temporada.dFechaInicio <= record.dFecha <= temporada.dFechaFin):
-                raise models.ValidationError('La fecha del evento debe estar dentro de la temporada «%s».' % temporada.sNombre)
+                raise models.ValidationError('La fecha del evento debe estar dentro de la temporada «%s».' % temporada.name)
 
     @api.onchange('dFecha')
     def onchange_dFecha(self):

@@ -6,7 +6,7 @@
         <field name="model">upoferia.gamificacion.clan</field>
         <field name="arch" type="xml">
             <list string="Clanes">
-                <field name="sNombre"/>
+                <field name="name"/>
                 <field name="dFechaCreacion"/>
                 <field name="iExperienciaTotal"/>
             </list>
@@ -21,7 +21,7 @@
             <form string="Clanes">
                 <sheet>
                     <group>
-                        <field name="sNombre"/>
+                        <field name="name"/>
                         <field name="dFechaCreacion"/>
                         <field name="lider_id"/>
                         <field name="socio_ids"/>
@@ -38,7 +38,7 @@
         <field name="model">upoferia.gamificacion.clan</field>
         <field name="arch" type="xml">
             <graph string="Experiencia por clan" type="bar">
-                <field name="sNombre" type="row"/>
+                <field name="name" type="row"/>
                 <field name="iExperienciaTotal" type="measure"/>
             </graph>
         </field>
@@ -50,7 +50,7 @@
         <field name="model">upoferia.gamificacion.clan</field>
         <field name="arch" type="xml">
             <search string="Buscar clanes">
-                <field name="sNombre"/>
+                <field name="name"/>
                 <filter name="con_experiencia" string="Con experiencia"
                         domain="[('iExperienciaTotal', '>', 0)]"/>
             </search>

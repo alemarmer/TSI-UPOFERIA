@@ -6,7 +6,7 @@
         <field name="model">upoferia.gamificacion.recompensa</field>
         <field name="arch" type="xml">
             <list string="Recompensas">
-                <field name="sNombre"/>
+                <field name="name"/>
                 <field name="sDescripcion"/>
                 <field name="iNivelRequerido"/>
                 <field name="registro_xp_ids"/>
@@ -22,7 +22,7 @@
             <form string="Recompensas">
                 <sheet>
                     <group>
-                        <field name="sNombre"/>
+                        <field name="name"/>
                         <field name="sDescripcion"/>
                         <field name="iNivelRequerido"/>
                         <field name="registro_xp_ids"/>
@@ -38,7 +38,7 @@
         <field name="model">upoferia.gamificacion.recompensa</field>
         <field name="arch" type="xml">
             <search string="Buscar recompensas">
-                <field name="sNombre"/>
+                <field name="name"/>
                 <field name="iNivelRequerido"/>
                 <group expand="0" string="Agrupar por">
                     <filter name="agrupar_por_nivel" string="Nivel requerido"
