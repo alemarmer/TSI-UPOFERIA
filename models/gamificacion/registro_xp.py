@@ -52,13 +52,13 @@ class RegistroXp(models.Model):
         for record in self:
             record.iNivel = record.iExperienciaAcumulada // self.XP_POR_NIVEL + 1
 
-        @api.depends('socio_id.sNombre', 'temporada_pase_id.name')
-        def _compute_name(self):
-            for record in self:
-                record.name = '%s · %s' % (
-                    record.socio_id.sNombre or '',
-                    record.temporada_pase_id.name or ''
-                )
+    @api.depends('socio_id.sNombre', 'temporada_pase_id.name')
+    def _compute_name(self):
+        for record in self:
+            record.name = '%s · %s' % (
+                record.socio_id.sNombre or '',
+                record.temporada_pase_id.name or ''
+            )
 
     def sumar_xp(self, cantidad):
         """Suma XP y concede las recompensas de los niveles que se alcanzan."""

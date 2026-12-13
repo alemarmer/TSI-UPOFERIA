@@ -30,9 +30,9 @@ class Racha(models.Model):
             if record.fMultiplicadorExp > self.MULTIPLICADOR_MAX:
                 raise models.ValidationError('El multiplicador no puede superar x%.2f.' % self.MULTIPLICADOR_MAX)
 
-        @api.depends('fMultiplicadorExp', 'iDuracion')
-        def _compute_name(self):
-            for record in self:
-                record.name = 'x%.2f durante %s días' % (
-                    record.fMultiplicadorExp, record.iDuracion
-                )
+    @api.depends('fMultiplicadorExp', 'iDuracion')
+    def _compute_name(self):
+        for record in self:
+            record.name = 'x%.2f durante %s días' % (
+                record.fMultiplicadorExp, record.iDuracion
+            )

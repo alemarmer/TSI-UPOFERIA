@@ -7,7 +7,7 @@ class TemporadaPase(models.Model):
     _name = 'upoferia.gamificacion.temporada_pase'
     _description = 'Temporada del pase de feria'
 
-    nombre = fields.Char(string="Nombre", required=True, help="Nombre de la edición, por ejemplo «Feria 2026»")
+    name = fields.Char(string="Nombre", required=True, help="Nombre de la edición, por ejemplo «Feria 2026»")
     dFechaInicio = fields.Date(string="Fecha de inicio", required=True)
     dFechaFin = fields.Date(string="Fecha de fin", required=True)
 
@@ -17,14 +17,14 @@ class TemporadaPase(models.Model):
                                 'temporada_pase_id', 'clan_id', string="Clanes participantes")
 
     _sql_constraints = [
-        ('nombre_unique', 'UNIQUE("nombre")', 'Ya existe una temporada con ese nombre.'),
+        ('name_unique', 'UNIQUE("name")', 'Ya existe una temporada con ese nombre.'),
         ('fechas_orden', 'CHECK("dFechaFin" >= "dFechaInicio")', 'La fecha de fin no puede ser anterior a la de inicio.'),
     ]
 
-    @api.constrains('nombre')
-    def _check_nombre(self):
+    @api.constrains('name')
+    def _check_name(self):
         for record in self:
-            if not record.nombre.strip():
+            if not record.name.strip():
                 raise models.ValidationError('El nombre de la temporada no puede estar vacío.')
 
     @api.constrains('dFechaInicio', 'dFechaFin')
@@ -34,7 +34,7 @@ class TemporadaPase(models.Model):
                                     ('dFechaInicio', '<=', record.dFechaFin),
                                     ('dFechaFin', '>=', record.dFechaInicio)], limit=1)
             if solapada:
-                raise models.ValidationError('La temporada se solapa con «%s».' % solapada.nombre)
+                raise models.ValidationError('La temporada se solapa con «%s».' % solapada.name)
 
     @api.onchange('dFechaInicio')
     def onchange_dFechaInicio(self):
