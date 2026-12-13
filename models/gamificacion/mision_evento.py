@@ -6,7 +6,6 @@ class MisionEvento(models.Model):
     _name = 'upoferia.gamificacion.mision_evento'
     _description = 'Misión de evento'
     _inherits = {'upoferia.gamificacion.mision': 'mision_id'}
-    _rec_name = 'sTitulo'
 
     mision_id = fields.Many2one('upoferia.gamificacion.mision', string="Misión", required=True, ondelete='cascade')
     sTipoEvento = fields.Selection([('actuacion', 'Actuación'), ('concurso', 'Concurso'),

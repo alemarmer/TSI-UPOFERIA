@@ -6,6 +6,7 @@ class Racha(models.Model):
     _description = 'Racha de experiencia del socio'
 
     MULTIPLICADOR_MAX = 5.0
+    name = fields.Char(string="Nombre", compute='_compute_name', store=True)
 
     fMultiplicadorExp = fields.Float(string="Multiplicador de experiencia", digits=(5, 2), default=1.25,
                                      help="Factor por el que se multiplica la XP de las misiones completadas")
@@ -29,7 +30,9 @@ class Racha(models.Model):
             if record.fMultiplicadorExp > self.MULTIPLICADOR_MAX:
                 raise models.ValidationError('El multiplicador no puede superar x%.2f.' % self.MULTIPLICADOR_MAX)
 
-    @api.depends('fMultiplicadorExp', 'iDuracion')
-    def _compute_display_name(self):
-        for record in self:
-            record.display_name = 'x%.2f durante %s días' % (record.fMultiplicadorExp, record.iDuracion)
+        @api.depends('fMultiplicadorExp', 'iDuracion')
+        def _compute_name(self):
+            for record in self:
+                record.name = 'x%.2f durante %s días' % (
+                    record.fMultiplicadorExp, record.iDuracion
+                )

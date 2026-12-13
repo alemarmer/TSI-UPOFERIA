@@ -6,7 +6,6 @@ class MisionDescubrimiento(models.Model):
     _name = 'upoferia.gamificacion.mision_descubrimiento'
     _description = 'Misión de descubrimiento'
     _inherits = {'upoferia.gamificacion.mision': 'mision_id'}
-    _rec_name = 'sTitulo'
 
     mision_id = fields.Many2one('upoferia.gamificacion.mision', string="Misión", required=True, ondelete='cascade')
     sTipoBusqueda = fields.Selection([('objeto', 'Objeto'), ('lugar', 'Lugar'), ('persona', 'Persona')],

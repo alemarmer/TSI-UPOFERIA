@@ -6,7 +6,6 @@ class MisionSocial(models.Model):
     _name = 'upoferia.gamificacion.mision_social'
     _description = 'Misión social'
     _inherits = {'upoferia.gamificacion.mision': 'mision_id'}
-    _rec_name = 'sTitulo'
 
     mision_id = fields.Many2one('upoferia.gamificacion.mision', string="Misión", required=True, ondelete='cascade')
     sTipoReto = fields.Selection([('invitar', 'Invitar amigos'), ('clan', 'Reunir al clan'),

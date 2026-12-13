@@ -4,9 +4,8 @@ class Clan(models.Model):
 
     _name = 'upoferia.gamificacion.clan'
     _description = 'Clan del pase de feria'
-    _rec_name = 'sNombre'
 
-    sNombre = fields.Char(string="Nombre", required=True, help="Nombre único del clan")
+    name = fields.Char(string="Nombre", required=True, help="Nombre único del clan")
     dFechaCreacion = fields.Date(string="Fecha de creación", default=fields.Date.context_today)
     iExperienciaTotal = fields.Integer(string="Experiencia total", compute='_compute_experiencia_total', store=True,
                                        help="Suma de la experiencia ganada por los socios del clan")
@@ -19,14 +18,14 @@ class Clan(models.Model):
                                           'clan_id', 'temporada_pase_id', string="Temporadas")
 
     _sql_constraints = [
-        ('sNombre_unique', 'UNIQUE("sNombre")', 'Ya existe un clan con ese nombre.'),
+        ('name_unique', 'UNIQUE("name")', 'Ya existe un clan con ese nombre.'),
         ('lider_id_uniq', 'UNIQUE(lider_id)', 'Ese socio ya es líder de otro clan.'),
     ]
 
-    @api.constrains('sNombre')
-    def _check_sNombre(self):
+    @api.constrains('name')
+    def _check_name(self):
         for record in self:
-            if not record.sNombre.strip():
+            if not record.name.strip():
                 raise models.ValidationError('El nombre del clan no puede estar vacío.')
 
     @api.depends('registro_xp_ids.iXpGanada')

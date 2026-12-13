@@ -6,7 +6,8 @@ class RegistroXp(models.Model):
     _name = 'upoferia.gamificacion.registro_xp'
     _description = 'Registro de experiencia de un socio en una temporada'
 
-    XP_POR_NIVEL = 100  # Provisional hasta cerrar TA-18
+    XP_POR_NIVEL = 100  
+    name = fields.Char(string="Nombre", compute='_compute_name', store=True)
 
     iExperienciaAcumulada = fields.Integer(string="Experiencia acumulada", default=0,
                                            help="XP total del socio, incluyendo temporadas anteriores")
@@ -44,20 +45,20 @@ class RegistroXp(models.Model):
             for recompensa in record.recompensa_ids:
                 if recompensa.iNivelRequerido > record.iNivel:
                     raise models.ValidationError('«%s» requiere el nivel %s y el socio está en el nivel %s.'
-                                          % (recompensa.sNombre, recompensa.iNivelRequerido, record.iNivel))
+                                          % (recompensa.name, recompensa.iNivelRequerido, record.iNivel))
 
     @api.depends('iExperienciaAcumulada')
     def _compute_nivel(self):
         for record in self:
             record.iNivel = record.iExperienciaAcumulada // self.XP_POR_NIVEL + 1
 
-    @api.depends('socio_id.sNombre', 'temporada_pase_id.sNombre')
-    def _compute_display_name(self):
-        for record in self:
-            record.display_name = '%s · %s' % (
-                record.socio_id.sNombre or '',
-                record.temporada_pase_id.sNombre or ''
-            )
+        @api.depends('socio_id.sNombre', 'temporada_pase_id.name')
+        def _compute_name(self):
+            for record in self:
+                record.name = '%s · %s' % (
+                    record.socio_id.sNombre or '',
+                    record.temporada_pase_id.name or ''
+                )
 
     def sumar_xp(self, cantidad):
         """Suma XP y concede las recompensas de los niveles que se alcanzan."""
