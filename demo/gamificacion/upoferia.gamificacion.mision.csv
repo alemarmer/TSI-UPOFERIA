@@ -1,4 +1,4 @@
-id,registro_xp_id/id,sTitulo,sDescripcion,iExpAdquirida,dFechaMax,bCompletada
+id,registro_xp_id/id,name,sDescripcion,iExpAdquirida,dFechaMax,bCompletada
 mision_1,registro_xp_1,Encontrar la caseta,Localiza la caseta en el real de la feria.,50,2026-04-19,True
 mision_2,registro_xp_1,Ver el alumbrado,Asiste al encendido de la portada el lunes del pescaíto.,30,2026-04-13,True
 mision_3,registro_xp_1,Invitar a tres amigos,Trae a tres amigos a la caseta durante la feria.,100,2026-04-19,True

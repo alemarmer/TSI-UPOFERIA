@@ -75,7 +75,7 @@
                             </thead>
                             <tbody>
                                 <tr t-foreach="o.mision_ids" t-as="mision">
-                                    <td><span t-field="mision.sTitulo"/></td>
+                                    <td><span t-field="mision.name"/></td>
                                     <td><span t-field="mision.iExpAdquirida"/></td>
                                     <td>
                                         <span t-if="mision.bCompletada">Completada</span>

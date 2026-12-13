@@ -6,7 +6,7 @@
         <field name="model">upoferia.gamificacion.mision</field>
         <field name="arch" type="xml">
             <list string="Misiones">
-                <field name="sTitulo"/>
+                <field name="name"/>
                 <field name="sDescripcion" widget="upoferia_detalle_mision"/>
                 <field name="dFechaMax"/>
                 <field name="iExpAdquirida"/>
@@ -31,7 +31,7 @@
 
                 <sheet>
                     <group>
-                        <field name="sTitulo"/>
+                        <field name="name"/>
                         <field name="sDescripcion"/>
                         <field name="registro_xp_id"/>
                         <field name="dFechaMax"/>
@@ -49,7 +49,7 @@
         <field name="model">upoferia.gamificacion.mision</field>
         <field name="arch" type="xml">
             <calendar string="Vencimiento de misiones" date_start="dFechaMax">
-                <field name="sTitulo"/>
+                <field name="name"/>
                 <field name="iExpAdquirida"/>
             </calendar>
         </field>
@@ -61,7 +61,7 @@
         <field name="model">upoferia.gamificacion.mision</field>
         <field name="arch" type="xml">
             <search string="Buscar misiones">
-                <field name="sTitulo"/>
+                <field name="name"/>
                 <filter name="pendientes"
                         string="Pendientes"
                         domain="[('bCompletada', '=', False)]"/>

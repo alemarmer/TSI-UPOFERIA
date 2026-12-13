@@ -56,7 +56,7 @@
         <field name="model">upoferia.gamificacion.mision_evento</field>
         <field name="arch" type="xml">
             <search string="Buscar misiones de evento">
-                <field name="sTitulo"/>
+                <field name="name"/>
                 <field name="sTipoEvento"/>
                 <filter name="pendientes" string="Pendientes"
                         domain="[('bCompletada', '=', False)]"/>

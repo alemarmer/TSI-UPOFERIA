@@ -44,7 +44,7 @@
         <field name="model">upoferia.gamificacion.mision_descubrimiento</field>
         <field name="arch" type="xml">
             <search string="Buscar misiones de descubrimiento">
-                <field name="sTitulo"/>
+                <field name="name"/>
                 <field name="sTipoBusqueda"/>
                 <filter name="pendientes" string="Pendientes"
                         domain="[('bCompletada', '=', False)]"/>

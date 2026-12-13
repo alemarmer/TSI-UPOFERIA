@@ -44,7 +44,7 @@
         <field name="model">upoferia.gamificacion.mision_social</field>
         <field name="arch" type="xml">
             <search string="Buscar misiones sociales">
-                <field name="sTitulo"/>
+                <field name="name"/>
                 <field name="sTipoReto"/>
                 <filter name="pendientes" string="Pendientes"
                         domain="[('bCompletada', '=', False)]"/>
