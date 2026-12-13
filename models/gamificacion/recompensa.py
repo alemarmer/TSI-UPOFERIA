@@ -6,7 +6,7 @@ class Recompensa(models.Model):
     _description = 'Recompensa del pase de feria'
 
     name = fields.Char(string="Nombre", required=True, help="Nombre único de la recompensa")
-    sDescription = fields.Text(string="Descripción")
+    sDescripcion = fields.Text(string="Descripción")
     iNivelRequerido = fields.Integer(string="Nivel requerido", default=1,
                                     help="Nivel del pase que hay que alcanzar para obtenerla")
 
