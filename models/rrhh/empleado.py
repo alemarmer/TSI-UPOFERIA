@@ -7,7 +7,7 @@ class Empleado(models.Model):
     _name = 'upoferia.rrhh.empleado'
     _description = 'Empleado'
     _inherits = {'upoferia.socios.persona': 'persona_id'}
-    _rec_name = 'sNombre'
+    _rec_names_search = ['name', 'sNombre']
     _order = 'sNombre'
 
     # La clave (name, el DNI) y los datos personales se heredan de Persona (especialización)

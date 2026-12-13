@@ -92,7 +92,7 @@
                         <page string="Certificaciones" name="certificaciones">
                             <field name="certificacion_ids">
                                 <list editable="bottom">
-                                    <field name="sTitulo"/>
+                                    <field name="name"/>
                                     <field name="dFechaExpedicion"/>
                                 </list>
                             </field>

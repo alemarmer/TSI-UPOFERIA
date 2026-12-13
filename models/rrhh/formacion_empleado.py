@@ -23,10 +23,10 @@ class FormacionEmpleado(models.Model):
         ('nota_maxima', 'CHECK("fNota" IS NULL OR "fNota" <= 10)', 'La nota no puede ser superior a 10.'),
     ]
 
-    @api.depends('curso_formacion_id.sNombreCurso', 'empleado_id.sNombre')
+    @api.depends('curso_formacion_id.name', 'empleado_id.sNombre')
     def _compute_display_name(self):
         for record in self:
-            record.display_name = '%s – %s' % (record.empleado_id.sNombre or '?', record.curso_formacion_id.sNombreCurso or '?')
+            record.display_name = '%s – %s' % (record.empleado_id.sNombre or '?', record.curso_formacion_id.name or '?')
 
     @api.depends('fNota')
     def _compute_aprobado(self):
@@ -45,7 +45,7 @@ class FormacionEmpleado(models.Model):
         for record in self:
             if record.fNota and not record.curso_formacion_id.iDuracion:
                 raise models.ValidationError('No se puede poner nota en un curso sin duración definida (%s).'
-                                      % record.curso_formacion_id.sNombreCurso)
+                                      % record.curso_formacion_id.name)
 
     @api.onchange('fNota')
     def onchange_nota(self):
