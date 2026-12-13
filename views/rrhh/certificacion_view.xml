@@ -7,7 +7,7 @@
         <field name="model">upoferia.rrhh.certificacion</field>
         <field name="arch" type="xml">
             <list>
-                <field name="sTitulo"/>
+                <field name="name"/>
                 <field name="empleado_id"/>
                 <field name="dFechaExpedicion"/>
             </list>
@@ -21,7 +21,7 @@
             <form string="Certificación">
                 <sheet>
                     <div class="oe_title">
-                        <h1><field name="sTitulo" placeholder="Título de la certificación"/></h1>
+                        <h1><field name="name" placeholder="Título de la certificación"/></h1>
                     </div>
                     <group>
                         <group>
@@ -41,7 +41,7 @@
         <field name="model">upoferia.rrhh.certificacion</field>
         <field name="arch" type="xml">
             <search>
-                <field name="sTitulo"/>
+                <field name="name"/>
                 <field name="empleado_id"/>
                 <filter string="Fecha de expedición" name="filter_fecha_expedicion" date="dFechaExpedicion"/>
                 <filter string="Sin fecha" name="sin_fecha" domain="[('dFechaExpedicion', '=', False)]"/>
@@ -59,7 +59,7 @@
         <field name="arch" type="xml">
             <calendar string="Certificaciones" date_start="dFechaExpedicion" color="empleado_id"
                       mode="month" quick_create="0">
-                <field name="sTitulo"/>
+                <field name="name"/>
                 <field name="empleado_id"/>
             </calendar>
         </field>

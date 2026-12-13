@@ -7,7 +7,6 @@ class Artista(models.Model):
     _name = 'upoferia.artista'
     _description = 'Artista'
     _inherits = {'upoferia.socios.persona': 'persona_id'}
-    _rec_name = 'sDni'
 
     fCache_base = fields.Float(string='Caché base')
     sMontaje = fields.Char(string='Montaje')

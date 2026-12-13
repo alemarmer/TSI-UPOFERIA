@@ -1,4 +1,4 @@
-id,sDni,sNombre,sTelefono,sEmail,sDireccionCalle,sDireccionCiudad,sDireccionCodigoPostal
+id,name,sNombre,sTelefono,sEmail,sDireccionCalle,sDireccionCiudad,sDireccionCodigoPostal
 persona_1,12345678Z,Lucía Fernández Ruiz,600111222,lucia.fernandez@gmail.com,Calle Sierpes 12,Sevilla,41004
 persona_2,23456789D,Carlos Moreno Gil,600222333,carlos.moreno@hotmail.com,Avenida de la Constitución 5,Sevilla,41001
 persona_3,34567890V,Marta Jiménez Soto,600333444,marta.jimenez@gmail.com,Calle Betis 20,Sevilla,41010

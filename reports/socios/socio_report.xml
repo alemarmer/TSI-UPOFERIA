@@ -9,7 +9,7 @@
                             <h3 style="font-size: 12px; color: #999999; padding-bottom: 5px;"> <span t-field="o.sCodigoPersona"/></h3>
                             <div class="col-9" style="border-left: 5px solid #1a237e; padding-left: 15px; margin-bottom: 20px;">
                                 <h2 style="font-size: 22px; color: #1a237e; border-bottom: 1px solid #cccccc;"> <span t-field="o.sNombre"/></h2>
-                                <p><strong>DNI: </strong><span t-field="o.sDni"/></p>
+                                <p><strong>DNI: </strong><span t-field="o.name"/></p>
                                 <p><strong>Tipo de socio: </strong><span t-field="o.tipo_socio_id.sName"/></p>
                                 <p><strong>Clan: </strong><span t-field="o.clan_id"/></p>
                             </div>
@@ -78,7 +78,7 @@
                                         <t t-foreach="o.beneficiarios_ids" t-as="b">
                                             <tr>
                                                 <td><span t-field="b.beneficiario_id.sNombre"/></td>
-                                                <td><span t-field="b.beneficiario_id.sDni"/></td>
+                                                <td><span t-field="b.beneficiario_id.name"/></td>
                                                 <td><span t-field="b.sParentesco"/></td>
                                             </tr>
                                         </t>
@@ -104,7 +104,7 @@
                                         <t t-foreach="o.invitaciones_ids" t-as="inv">
                                             <tr>
                                                 <td><span t-field="inv.persona_id.sNombre"/></td>
-                                                <td><span t-field="inv.persona_id.sDni"/></td>
+                                                <td><span t-field="inv.persona_id.name"/></td>
                                                 <td><span t-field="inv.dFechaValidez"/></td>
                                             </tr>
                                         </t>

@@ -8,19 +8,17 @@ from odoo import models, fields, api
 class Persona(models.Model):
     _name = 'upoferia.socios.persona'
     _description = 'Persona'
-    _rec_name = 'sDni'
-    _rec_names_search = 'sNombre'
     
-    sDni = fields.Char(string="DNI", size=9, required=True)
-    sNombre = fields.Char("Nombre")
+    name = fields.Char(string="DNI", size=9, required=True)
+    sNombre = fields.Char("Nombre", size=100)
     sTelefono = fields.Char("Teléfono", size=9, required=True)
-    sCodigoPersona = fields.Char("Código Persona", compute='_compute_codigo_persona', store=True, readonly=True)
-    sQrNombre = fields.Char("Nombre QR", readonly=True)
+    sCodigoPersona = fields.Char("Código Persona", size=12, compute='_compute_codigo_persona', store=True, readonly=True)
+    sQrNombre = fields.Char("Nombre QR", size=30, readonly=True)
     binImagenQR = fields.Binary("Código QR", attachment=True, readonly=True, store=False, compute='_compute_qr_imagen')
-    sEmail = fields.Char("Correo", required=True)
-    sDireccionCalle = fields.Char("Calle")
-    sDireccionCiudad = fields.Char("Ciudad")
-    sDireccionCodigoPostal = fields.Char("Código Postal")
+    sEmail = fields.Char("Correo", size=100, required=True)
+    sDireccionCalle = fields.Char("Calle", size=150)
+    sDireccionCiudad = fields.Char("Ciudad", size=60)
+    sDireccionCodigoPostal = fields.Char("Código Postal", size=5)
     
     invitaciones_recibidas_ids = fields.One2many('upoferia.socios.invitacion_acceso', 'persona_id', string="Invitaciones recibidas")
     consentimiento_biometrico_ids = fields.One2many('upoferia.socios.consentimiento_biometrico', 'persona_id', string="Consentimientos biométricos")
@@ -37,11 +35,11 @@ class Persona(models.Model):
                     persona.bTieneRostro = True
                     break
             
-    @api.depends('sDni')
+    @api.depends('name')
     def _compute_codigo_persona(self):
         for persona in self:
-            if persona.sDni:
-                persona.sCodigoPersona = hashlib.md5(persona.sDni.encode()).hexdigest()[:12]
+            if persona.name:
+                persona.sCodigoPersona = hashlib.md5(persona.name.encode()).hexdigest()[:12]
             else:
                 persona.sCodigoPersona = False
 
@@ -65,13 +63,13 @@ class Persona(models.Model):
             persona.binImagenQR = base64.b64encode(buffer.getvalue())
             persona.sQrNombre = f"qr_{persona.sCodigoPersona}.png"
 
-    @api.constrains('sDni')
+    @api.constrains('name')
     def _check_dni(self):
         LETRAS_DNI = "TRWAGMYFPDXBNJZSQVHLCKE"
         for record in self:
-            if not re.match(r"^\d{8}[A-Z]$", record.sDni):
+            if not re.match(r"^\d{8}[A-Z]$", record.name):
                 raise models.ValidationError('El DNI debe tener 8 números y una letra.')
-            elif LETRAS_DNI[int(record.sDni[:8]) % 23] != record.sDni[8]:
+            elif LETRAS_DNI[int(record.name[:8]) % 23] != record.name[8]:
                 raise models.ValidationError("La letra del DNI no es válida.")
             
     @api.constrains('sTelefono')
@@ -88,7 +86,7 @@ class Persona(models.Model):
             if record.sEmail and not re.match(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$", record.sEmail):
                 raise models.ValidationError('El correo no es válido.')
             
-    _sql_constraints = [('dni_unique', 'UNIQUE("sDni")', 'Ya existe un registro con este DNI.'),('codigo_persona_unique', 'UNIQUE("sCodigoPersona")', 'Ya existe un registro con este Código Persona.')]
+    _sql_constraints = [('dni_unique', 'UNIQUE("name")', 'Ya existe un registro con este DNI.'),('codigo_persona_unique', 'UNIQUE("sCodigoPersona")', 'Ya existe un registro con este Código Persona.')]
     
     def action_registrar_cara(self):
         self.ensure_one()

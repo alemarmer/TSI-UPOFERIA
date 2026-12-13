@@ -51,7 +51,7 @@
                                 <t t-set="situacion" t-value="'Revocado' if not c.bEstado else ('Caducado' if c.dFechaRenovacion and str(c.dFechaRenovacion) &lt; hoy else 'Vigente')"/>
                                 <tr style="page-break-inside: avoid;">
                                     <td><span t-esc="c.persona_id.sNombre or '-'"/></td>
-                                    <td><span t-esc="c.persona_id.sDni or '-'"/></td>
+                                    <td><span t-esc="c.persona_id.name or '-'"/></td>
                                     <td><span t-if="c.dFechaFirma" t-field="c.dFechaFirma"/><span t-else="">-</span></td>
                                     <td><span t-if="c.dFechaRenovacion" t-field="c.dFechaRenovacion"/><span t-else="">-</span></td>
                                     <td><span t-esc="'Sí' if c.sDatosBiometricos else 'No'"/></td>

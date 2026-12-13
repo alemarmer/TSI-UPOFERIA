@@ -7,7 +7,7 @@
         <field name="model">upoferia.rrhh.curso_formacion</field>
         <field name="arch" type="xml">
             <list>
-                <field name="sNombreCurso"/>
+                <field name="name"/>
                 <field name="sFormador"/>
                 <field name="iDuracion"/>
                 <field name="iNumParticipantes"/>
@@ -23,7 +23,7 @@
             <form string="Curso de formación">
                 <sheet>
                     <div class="oe_title">
-                        <h1><field name="sNombreCurso" placeholder="Nombre del curso"/></h1>
+                        <h1><field name="name" placeholder="Nombre del curso"/></h1>
                     </div>
                     <group>
                         <group string="Curso">
@@ -56,7 +56,7 @@
         <field name="model">upoferia.rrhh.curso_formacion</field>
         <field name="arch" type="xml">
             <search>
-                <field name="sNombreCurso"/>
+                <field name="name"/>
                 <field name="sFormador"/>
                 <filter string="Con participantes" name="con_participantes" domain="[('iNumParticipantes', '&gt;', 0)]"/>
                 <filter string="Sin participantes" name="sin_participantes" domain="[('iNumParticipantes', '=', 0)]"/>
@@ -72,7 +72,7 @@
         <field name="model">upoferia.rrhh.curso_formacion</field>
         <field name="arch" type="xml">
             <graph string="Participantes por curso" type="bar">
-                <field name="sNombreCurso"/>
+                <field name="name"/>
                 <field name="iNumParticipantes" type="measure"/>
             </graph>
         </field>

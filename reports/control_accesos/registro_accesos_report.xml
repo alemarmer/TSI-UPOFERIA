@@ -82,12 +82,12 @@
                                 <t t-foreach="registros" t-as="r">
                                     <tr style="page-break-inside: avoid;">
                                         <td><span t-esc="r.id"/></td>
-                                        <td><span t-esc="r.evento_puerta_id.iEventoPuertaId"/></td>
+                                        <td><span t-esc="r.evento_puerta_id.name"/></td>
                                         <td><span t-field="r.dtFechaHora"/></td>
                                         <td><span t-esc="r.persona_id.sNombre or '-'"/></td>
                                         <td><span t-field="r.sMetodoAcceso"/></td>
                                         <td><span t-if="r.sTipoMovimiento" t-field="r.sTipoMovimiento"/><span t-else="">-</span></td>
-                                        <td><span t-esc="r.punto_acceso_id.sNombre"/></td>
+                                        <td><span t-esc="r.punto_acceso_id.name"/></td>
                                         <td t-att-style="'color: green;' if r.bExitoso else 'color: red;'"><span t-esc="'Correcto' if r.bExitoso else 'Fallido'"/></td>
                                     </tr>
                                 </t>
@@ -109,7 +109,7 @@
                                 <t t-foreach="incidencias" t-as="i">
                                     <tr style="page-break-inside: avoid;">
                                         <td><span t-esc="i.id"/></td>
-                                        <td><span t-esc="i.evento_puerta_id.iEventoPuertaId"/></td>
+                                        <td><span t-esc="i.evento_puerta_id.name"/></td>
                                         <td><span t-field="i.sMotivo"/></td>
                                     </tr>
                                 </t>
@@ -134,7 +134,7 @@
                                 <t t-foreach="aforos" t-as="a">
                                     <tr style="page-break-inside: avoid;">
                                         <td><span t-esc="a.id"/></td>
-                                        <td><span t-esc="a.evento_puerta_id.iEventoPuertaId"/></td>
+                                        <td><span t-esc="a.evento_puerta_id.name"/></td>
                                         <td><span t-field="a.iAforoActual"/></td>
                                         <td><span t-field="a.iAforoMaximo"/></td>
                                         <td><span t-esc="str(a.iAforoActual * 100 // (a.iAforoMaximo or 1)) + ' %'"/></td>
@@ -160,7 +160,7 @@
                                 <t t-foreach="fichajes" t-as="f">
                                     <tr style="page-break-inside: avoid;">
                                         <td><span t-esc="f.id"/></td>
-                                        <td><span t-esc="f.evento_puerta_id.iEventoPuertaId"/></td>
+                                        <td><span t-esc="f.evento_puerta_id.name"/></td>
                                         <td><span t-if="f.dFechaTurno" t-field="f.dFechaTurno"/><span t-else="">-</span></td>
                                         <td><span t-esc="f.nomina_id.sReferencia or '-'"/></td>
                                     </tr>
@@ -187,7 +187,7 @@
                                 <t t-foreach="puntos" t-as="p">
                                     <tr style="page-break-inside: avoid;">
                                         <td><span t-esc="p.id"/></td>
-                                        <td><span t-field="p.sNombre"/></td>
+                                        <td><span t-field="p.name"/></td>
                                         <td><span t-field="p.caseta_id"/> / <span t-field="p.zona_caseta_id"/></td>
                                         <td><span t-field="p.sTipoDispositivo"/></td>
                                         <td><span t-field="p.sIpDispositivo"/></td>

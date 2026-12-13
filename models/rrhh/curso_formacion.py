@@ -6,10 +6,9 @@ class CursoFormacion(models.Model):
 
     _name = 'upoferia.rrhh.curso_formacion'
     _description = 'Curso de formación'
-    _rec_name = 'sNombreCurso'
-    _order = 'sNombreCurso'
+    _order = 'name'
 
-    sNombreCurso = fields.Char(string="Nombre del curso", size=100, required=True, help="Identificador único del curso")
+    name = fields.Char(string="Nombre del curso", size=100, required=True, help="Identificador único del curso")
     iDuracion = fields.Integer(string="Duración (horas)")
     sFormador = fields.Char(string="Formador", size=100)
 
@@ -21,7 +20,7 @@ class CursoFormacion(models.Model):
     fNotaMedia = fields.Float(string="Nota media", compute='_compute_estadisticas', store=True, digits=(10, 2))
 
     _sql_constraints = [
-        ('nombre_unique', 'UNIQUE("sNombreCurso")', 'Ya existe un curso con ese nombre.'),
+        ('nombre_unique', 'UNIQUE("name")', 'Ya existe un curso con ese nombre.'),
         ('duracion_positiva', 'CHECK("iDuracion" IS NULL OR "iDuracion" >= 0)', 'La duración del curso no puede ser negativa.'),
     ]
 
@@ -33,10 +32,10 @@ class CursoFormacion(models.Model):
             record.fNotaMedia = sum(notas) / len(notas) if notas else 0.0
 
     # Validaciones
-    @api.constrains('sNombreCurso')
+    @api.constrains('name')
     def _check_nombre(self):
         for record in self:
-            if not record.sNombreCurso.strip():
+            if not record.name.strip():
                 raise models.ValidationError('El nombre del curso no puede estar vacío.')
 
     @api.constrains('iDuracion')
@@ -55,7 +54,7 @@ class CursoFormacion(models.Model):
     def _check_aforo(self):
         for record in self:
             if len(record.formacion_ids) > 50:
-                raise models.ValidationError('El curso «%s» no puede tener más de 50 participantes.' % record.sNombreCurso)
+                raise models.ValidationError('El curso «%s» no puede tener más de 50 participantes.' % record.name)
 
     @api.onchange('iDuracion')
     def onchange_duracion(self):
@@ -65,10 +64,10 @@ class CursoFormacion(models.Model):
                 'warning': {'title': 'Duración negativa', 'message': 'La duración se guarda siempre en positivo.'}
             }
 
-    @api.onchange('sNombreCurso')
+    @api.onchange('name')
     def onchange_nombre(self):
-        if self.sNombreCurso:
-            self.sNombreCurso = self.sNombreCurso.strip()
+        if self.name:
+            self.name = self.name.strip()
 
     # Reglas de negocio (capa ORM)
     @api.model
@@ -81,33 +80,33 @@ class CursoFormacion(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
-            if vals.get('sNombreCurso'):
-                vals['sNombreCurso'] = vals['sNombreCurso'].strip()
+            if vals.get('name'):
+                vals['name'] = vals['name'].strip()
             if vals.get('sFormador'):
                 vals['sFormador'] = vals['sFormador'].strip().title()
         return super().create(vals_list)
 
     def write(self, vals):
-        if vals.get('sNombreCurso'):
-            vals['sNombreCurso'] = vals['sNombreCurso'].strip()
+        if vals.get('name'):
+            vals['name'] = vals['name'].strip()
         if vals.get('sFormador'):
             vals['sFormador'] = vals['sFormador'].strip().title()
         if 'iDuracion' in vals:
             for record in self:
                 if record.iNumParticipantes and vals['iDuracion'] != record.iDuracion:
                     raise models.UserError('No se puede cambiar la duración de «%s»: ya tiene %d participantes.'
-                                    % (record.sNombreCurso, record.iNumParticipantes))
+                                    % (record.name, record.iNumParticipantes))
         return super().write(vals)
 
     def unlink(self):
         for record in self:
             if record.formacion_ids.filtered('fNota'):
-                raise models.UserError('No se puede eliminar el curso «%s»: hay empleados con nota registrada.' % record.sNombreCurso)
+                raise models.UserError('No se puede eliminar el curso «%s»: hay empleados con nota registrada.' % record.name)
         return super().unlink()
 
     def copy_data(self, default=None):
         vals_list = super().copy_data(default=default)
-        if 'sNombreCurso' not in (default or {}):
+        if 'name' not in (default or {}):
             for record, vals in zip(self, vals_list):
-                vals['sNombreCurso'] = '%s (copia)' % record.sNombreCurso
+                vals['name'] = '%s (copia)' % record.name
         return vals_list

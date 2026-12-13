@@ -23,7 +23,7 @@ export class IdentificacionAcceso extends Component {
         onWillStart(async () => {
             await loadJS("/upoferia/static/lib/jsqr/jsQR.js");
             this.cargarFaceApi(); // No uso await porque es un metodo pesado y no quiero bloquear la carga de la pagina
-            this.state.puntos = await this.orm.searchRead("upoferia.control_accesos.punto_acceso", [["sTipoDispositivo", "=", "camara"]], ["sNombre"]);
+            this.state.puntos = await this.orm.searchRead("upoferia.control_accesos.punto_acceso", [["sTipoDispositivo", "=", "camara"]], ["name"]);
             if (this.state.puntos.length) this.state.puntoId = this.state.puntos[0].id;
         });
 

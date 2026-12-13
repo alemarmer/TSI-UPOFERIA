@@ -6,10 +6,9 @@ class Taquilla(models.Model):
 
     _name = 'upoferia.rrhh.taquilla'
     _description = 'Taquilla del personal'
-    _rec_name = 'iNumero'
-    _order = 'iNumero'
+    _order = 'name'
 
-    iNumero = fields.Integer(string="Número", required=True, help="Número identificativo único de la taquilla")
+    name = fields.Integer(string="Número", required=True, help="Número identificativo único de la taquilla")
     sUbicacion = fields.Char(string="Ubicación", size=100)
     sEstado = fields.Selection([('disponible', 'Disponible'),
                                ('ocupada', 'Ocupada'),
@@ -27,14 +26,14 @@ class Taquilla(models.Model):
     iNumAsignaciones = fields.Integer(string="Nº de asignaciones", compute='_compute_num_asignaciones')
 
     _sql_constraints = [
-        ('numero_unique', 'UNIQUE("iNumero")', 'Ya existe una taquilla con ese número.'),
-        ('numero_positivo', 'CHECK("iNumero" > 0)', 'El número de la taquilla debe ser mayor que 0.'),
+        ('numero_unique', 'UNIQUE("name")', 'Ya existe una taquilla con ese número.'),
+        ('numero_positivo', 'CHECK("name" > 0)', 'El número de la taquilla debe ser mayor que 0.'),
     ]
 
-    @api.depends('iNumero', 'sUbicacion')
+    @api.depends('name', 'sUbicacion')
     def _compute_display_name(self):
         for record in self:
-            record.display_name = 'Taquilla %s%s' % (record.iNumero, ' (%s)' % record.sUbicacion if record.sUbicacion else '')
+            record.display_name = 'Taquilla %s%s' % (record.name, ' (%s)' % record.sUbicacion if record.sUbicacion else '')
 
     @api.depends('asignacion_ids.dFechaFin')
     def _compute_asignacion_vigente(self):
@@ -47,10 +46,10 @@ class Taquilla(models.Model):
             record.iNumAsignaciones = len(record.asignacion_ids)
 
     # Validaciones
-    @api.constrains('iNumero')
+    @api.constrains('name')
     def _check_numero_maximo(self):
         for record in self:
-            if record.iNumero > 999:
+            if record.name > 999:
                 raise models.ValidationError('El número de taquilla no puede superar 999.')
 
     @api.constrains('sUbicacion')
@@ -64,9 +63,9 @@ class Taquilla(models.Model):
         for record in self:
             vigentes = record.asignacion_ids.filtered(lambda a: not a.dFechaFin)
             if vigentes and record.sEstado != 'ocupada':
-                raise models.ValidationError('La taquilla %s tiene una asignación vigente: debe estar «Ocupada».' % record.iNumero)
+                raise models.ValidationError('La taquilla %s tiene una asignación vigente: debe estar «Ocupada».' % record.name)
             if not vigentes and record.sEstado == 'ocupada':
-                raise models.ValidationError('La taquilla %s no puede estar «Ocupada» sin una asignación vigente.' % record.iNumero)
+                raise models.ValidationError('La taquilla %s no puede estar «Ocupada» sin una asignación vigente.' % record.name)
 
     @api.onchange('sEstado')
     def onchange_estado(self):
@@ -78,10 +77,10 @@ class Taquilla(models.Model):
                 }
             }
 
-    @api.onchange('iNumero')
+    @api.onchange('name')
     def onchange_numero(self):
-        if self.iNumero and self.iNumero < 0:
-            self.iNumero = abs(self.iNumero)
+        if self.name and self.name < 0:
+            self.name = abs(self.name)
             return {
                 'warning': {'title': 'Número negativo', 'message': 'El número de taquilla debe ser positivo; se ha corregido.'}
             }
@@ -90,8 +89,8 @@ class Taquilla(models.Model):
     @api.model
     def default_get(self, fields_list):
         res = super().default_get(fields_list)
-        if 'iNumero' in fields_list:
-            res['iNumero'] = (self.search([], order='iNumero desc', limit=1).iNumero or 0) + 1
+        if 'name' in fields_list:
+            res['name'] = (self.search([], order='name desc', limit=1).name or 0) + 1
         return res
 
     @api.model_create_multi
@@ -107,35 +106,35 @@ class Taquilla(models.Model):
     def write(self, vals):
         if vals.get('sUbicacion'):
             vals['sUbicacion'] = vals['sUbicacion'].strip()
-        if 'iNumero' in vals:
+        if 'name' in vals:
             for record in self:
-                if record.asignacion_ids and vals['iNumero'] != record.iNumero:
-                    raise models.UserError('No se puede renumerar la taquilla %s: ya tiene asignaciones registradas.' % record.iNumero)
+                if record.asignacion_ids and vals['name'] != record.name:
+                    raise models.UserError('No se puede renumerar la taquilla %s: ya tiene asignaciones registradas.' % record.name)
         return super().write(vals)
 
     def unlink(self):
         for record in self:
             if record.asignacion_ids:
                 raise models.UserError('No se puede eliminar la taquilla %s: tiene historial de asignaciones. '
-                                'Ponla en mantenimiento en su lugar.' % record.iNumero)
+                                'Ponla en mantenimiento en su lugar.' % record.name)
         return super().unlink()
 
     def copy_data(self, default=None):
         default = dict(default or {})
         default.setdefault('sEstado', 'disponible')
         vals_list = super().copy_data(default=default)
-        if 'iNumero' not in default:
+        if 'name' not in default:
             # Números consecutivos para que no se repitan al duplicar varias a la vez
-            siguiente = (self.search([], order='iNumero desc', limit=1).iNumero or 0) + 1
+            siguiente = (self.search([], order='name desc', limit=1).name or 0) + 1
             for i, vals in enumerate(vals_list):
-                vals['iNumero'] = siguiente + i
+                vals['name'] = siguiente + i
         return vals_list
 
     def action_ver_asignaciones(self):
         self.ensure_one()
         return {
             'type': 'ir.actions.act_window',
-            'name': 'Asignaciones de la taquilla %s' % self.iNumero,
+            'name': 'Asignaciones de la taquilla %s' % self.name,
             'res_model': 'upoferia.rrhh.asignacion_taquilla',
             'view_mode': 'list,form,calendar',
             'domain': [('taquilla_id', '=', self.id)],

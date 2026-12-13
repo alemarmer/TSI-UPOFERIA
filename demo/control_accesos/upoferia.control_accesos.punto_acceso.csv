@@ -1,3 +1,3 @@
-id,sNombre,sIpDispositivo,sTipoDispositivo,zona_caseta_id/id
+id,name,sIpDispositivo,sTipoDispositivo,zona_caseta_id/id
 punto_acceso_1,Cámara entrada principal,192.168.1.10,camara,zona_caseta_1
 punto_acceso_2,Lector lateral,192.168.1.11,lector,zona_caseta_2

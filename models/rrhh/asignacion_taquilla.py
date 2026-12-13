@@ -26,10 +26,10 @@ class AsignacionTaquilla(models.Model):
          'La fecha de fin no puede ser anterior a la de inicio (RN-48).'),
     ]
 
-    @api.depends('taquilla_id.iNumero', 'empleado_id.sNombre', 'dFechaInicio')
+    @api.depends('taquilla_id.name', 'empleado_id.sNombre', 'dFechaInicio')
     def _compute_display_name(self):
         for record in self:
-            record.display_name = 'Taquilla %s → %s (%s)' % (record.taquilla_id.iNumero or '?', record.empleado_id.sNombre or '?',
+            record.display_name = 'Taquilla %s → %s (%s)' % (record.taquilla_id.name or '?', record.empleado_id.sNombre or '?',
                                                            record.dFechaInicio or '')
 
     @api.depends('dFechaFin')
@@ -48,7 +48,7 @@ class AsignacionTaquilla(models.Model):
     def _check_taquilla_vigente_unica(self):
         for record in self.filtered(lambda r: not r.dFechaFin):
             if self.search_count([('taquilla_id', '=', record.taquilla_id.id), ('dFechaFin', '=', False), ('id', '!=', record.id)]):
-                raise models.ValidationError('La taquilla %s ya tiene una asignación vigente (RN-48).' % record.taquilla_id.iNumero)
+                raise models.ValidationError('La taquilla %s ya tiene una asignación vigente (RN-48).' % record.taquilla_id.name)
 
     @api.constrains('empleado_id', 'dFechaFin')
     def _check_empleado_vigente_unica(self):
@@ -60,7 +60,7 @@ class AsignacionTaquilla(models.Model):
     def _check_taquilla_operativa(self):
         for record in self.filtered(lambda r: not r.dFechaFin):
             if record.taquilla_id.sEstado == 'mantenimiento':
-                raise models.ValidationError('La taquilla %s está en mantenimiento y no se puede asignar.' % record.taquilla_id.iNumero)
+                raise models.ValidationError('La taquilla %s está en mantenimiento y no se puede asignar.' % record.taquilla_id.name)
 
     @api.constrains('empleado_id')
     def _check_empleado_activo(self):
@@ -82,7 +82,7 @@ class AsignacionTaquilla(models.Model):
                 'warning': {
                     'title': 'Taquilla no disponible',
                     'message': 'La taquilla %s está «%s».' % (
-                        self.taquilla_id.iNumero, dict(self.taquilla_id._fields['sEstado'].selection).get(self.taquilla_id.sEstado))
+                        self.taquilla_id.name, dict(self.taquilla_id._fields['sEstado'].selection).get(self.taquilla_id.sEstado))
                 }
             }
 
@@ -94,7 +94,7 @@ class AsignacionTaquilla(models.Model):
                 return {
                     'warning': {
                         'title': 'Empleado con taquilla',
-                        'message': '%s ya tiene la taquilla %s asignada.' % (self.empleado_id.sNombre, vigente.taquilla_id.iNumero)
+                        'message': '%s ya tiene la taquilla %s asignada.' % (self.empleado_id.sNombre, vigente.taquilla_id.name)
                     }
                 }
 

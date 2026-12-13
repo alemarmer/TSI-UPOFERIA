@@ -1,4 +1,4 @@
-id,sNombre,sDni,sTelefono,sEmail,sDireccionCalle,sDireccionCiudad,sDireccionCodigoPostal,sCif,categoria_ids/id
+id,sNombre,name,sTelefono,sEmail,sDireccionCalle,sDireccionCiudad,sDireccionCodigoPostal,sCif,categoria_ids/id
 proveedor_1,"Distribuciones Guadalquivir S.L.",41203581R,954111222,pedidos@guadalquivir.es,"Polígono Store, nave 12",Sevilla,41008,B41234567,"categoria_proveedor_1,categoria_proveedor_2,categoria_proveedor_3"
 proveedor_2,"Hielos Paco S.L.",41598742E,954222333,paco@hielospaco.es,"Calle Industria 4",Sevilla,41007,B41765432,categoria_proveedor_4
 proveedor_3,"Ibéricos La Dehesa S.A.",41377260F,959333444,ventas@ladehesa.es,"Carretera de Cortegana km 2",Aracena,21200,A41998877,categoria_proveedor_5

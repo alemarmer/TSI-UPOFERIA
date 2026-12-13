@@ -3,9 +3,8 @@ from odoo import models, fields, api
 class EventoPuerta(models.Model):
     _name = 'upoferia.control_accesos.evento_puerta'
     _description = 'Evento de puerta'
-    _rec_name = 'iEventoPuertaId'
 
-    iEventoPuertaId = fields.Integer("ID del evento de puerta", readonly=True,default=0)
+    name = fields.Integer("ID del evento de puerta", readonly=True,default=0)
     
     registro_accesos_ids = fields.One2many('upoferia.control_accesos.registro_accesos', 'evento_puerta_id', string='Registros de accesos')
     incidencia_ids = fields.One2many('upoferia.control_accesos.incidencia_puerta', 'evento_puerta_id', string='Incidencias')
@@ -15,9 +14,9 @@ class EventoPuerta(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
-            if not vals.get('iEventoPuertaId'):
-                ultimo_evento = self.search([], order='iEventoPuertaId desc', limit=1)
-                vals['iEventoPuertaId'] = (ultimo_evento.iEventoPuertaId + 1) if ultimo_evento else 1
+            if not vals.get('name'):
+                ultimo_evento = self.search([], order='name desc', limit=1)
+                vals['name'] = (ultimo_evento.name + 1) if ultimo_evento else 1
         return super().create(vals_list)
     
     
