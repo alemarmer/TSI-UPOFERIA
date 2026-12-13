@@ -324,7 +324,6 @@
             'upoferia/static/src/components/*/*.js',
             'upoferia/static/src/components/*/*.xml',
             'upoferia/static/src/components/*/*.scss',
-            'upoferia/static/src/components/*/*.css',
         ],
         # Estilos de los informes PDF de Tesorería y Barra - Carlos
         'web.report_assets_common': [
